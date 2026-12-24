@@ -1,0 +1,58 @@
+{
+  "case_id": "DEV-02",
+  "split": "development",
+  "category": "explicit_deadline_extension",
+  "title": "Explicit deadline and opening date extension",
+  "tender_reference": "BSRN/2026/NIT-102",
+  "expected_decision": "RESOLVED",
+  "bundle_pdf": "data/development/DEV-02/DEV-02_bundle.pdf",
+  "total_pages": 2,
+  "documents": [
+    "01_original_tender.pdf",
+    "02_corrigendum_1.pdf"
+  ],
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": "05 January 2027 at 15:00 hrs",
+    "bid_opening_date": "06 January 2027 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [
+    {
+      "field_name": "submission_deadline",
+      "category": "deadline",
+      "previous_value": "28 December 2026 at 15:00 hrs",
+      "revised_value": "05 January 2027 at 15:00 hrs",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES"
+    },
+    {
+      "field_name": "bid_opening_date",
+      "category": "deadline",
+      "previous_value": "29 December 2026 at 11:00 hrs",
+      "revised_value": "06 January 2027 at 11:00 hrs",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_missing": []
+}

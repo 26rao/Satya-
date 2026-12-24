@@ -1,0 +1,45 @@
+{
+  "case_id": "TEST-08",
+  "split": "test",
+  "category": "conflicting_amendments",
+  "title": "Conflicting same-day submission deadline amendments",
+  "tender_reference": "KREB/2026/EL-22",
+  "expected_decision": "REVIEW REQUIRED",
+  "bundle_pdf": "data/test/TEST-08/TEST-08_bundle.pdf",
+  "total_pages": 3,
+  "documents": [
+    "01_original_tender.pdf",
+    "02_corrigendum_1.pdf",
+    "03_corrigendum_2.pdf"
+  ],
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": null,
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [],
+  "expected_conflicts": [
+    {
+      "field_name": "submission_deadline",
+      "reason": "Conflicting dates 08 January 2027 and 02 January 2027 issued on 2026-12-21."
+    }
+  ],
+  "expected_missing": []
+}

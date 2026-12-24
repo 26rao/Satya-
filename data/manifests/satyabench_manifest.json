@@ -1,0 +1,327 @@
+{
+  "dataset": "SATYABENCH",
+  "version": "1.0",
+  "watermark": "SYNTHETIC DEMONSTRATION MATERIAL",
+  "total_cases": 21,
+  "development_cases": 5,
+  "test_cases": 16,
+  "cases": [
+    {
+      "case_id": "DEV-01",
+      "split": "development",
+      "category": "clean_no_amendment",
+      "title": "Clean tender without amendments",
+      "tender_reference": "BSRN/2026/NIT-101",
+      "expected_decision": "RESOLVED",
+      "bundle_pdf": "data/development/DEV-01/DEV-01_bundle.pdf",
+      "document_files": [
+        "data/development/DEV-01/01_original_tender.pdf"
+      ],
+      "total_pages": 1,
+      "ground_truth_file": "data/ground_truth/DEV-01.json"
+    },
+    {
+      "case_id": "DEV-02",
+      "split": "development",
+      "category": "explicit_deadline_extension",
+      "title": "Explicit deadline and opening date extension",
+      "tender_reference": "BSRN/2026/NIT-102",
+      "expected_decision": "RESOLVED",
+      "bundle_pdf": "data/development/DEV-02/DEV-02_bundle.pdf",
+      "document_files": [
+        "data/development/DEV-02/01_original_tender.pdf",
+        "data/development/DEV-02/02_corrigendum_1.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/DEV-02.json"
+    },
+    {
+      "case_id": "DEV-03",
+      "split": "development",
+      "category": "sequential_partial_amendments",
+      "title": "Sequential amendments preserving prior deadline change",
+      "tender_reference": "NJVA/2026/W-204",
+      "expected_decision": "RESOLVED",
+      "bundle_pdf": "data/development/DEV-03/DEV-03_bundle.pdf",
+      "document_files": [
+        "data/development/DEV-03/01_original_tender.pdf",
+        "data/development/DEV-03/02_corrigendum_1.pdf",
+        "data/development/DEV-03/03_corrigendum_2.pdf"
+      ],
+      "total_pages": 3,
+      "ground_truth_file": "data/ground_truth/DEV-03.json"
+    },
+    {
+      "case_id": "DEV-04",
+      "split": "development",
+      "category": "conflicting_amendments",
+      "title": "Same-day conflicting EMD amendments",
+      "tender_reference": "NJVA/2026/W-209",
+      "expected_decision": "REVIEW REQUIRED",
+      "bundle_pdf": "data/development/DEV-04/DEV-04_bundle.pdf",
+      "document_files": [
+        "data/development/DEV-04/01_original_tender.pdf",
+        "data/development/DEV-04/02_corrigendum_1.pdf",
+        "data/development/DEV-04/03_corrigendum_2.pdf"
+      ],
+      "total_pages": 3,
+      "ground_truth_file": "data/ground_truth/DEV-04.json"
+    },
+    {
+      "case_id": "DEV-05",
+      "split": "development",
+      "category": "wrong_tender_ref",
+      "title": "Mismatched tender reference in attached corrigendum",
+      "tender_reference": "BSRN/2026/NIT-110",
+      "expected_decision": "REVIEW REQUIRED",
+      "bundle_pdf": "data/development/DEV-05/DEV-05_bundle.pdf",
+      "document_files": [
+        "data/development/DEV-05/01_original_tender.pdf",
+        "data/development/DEV-05/02_corrigendum_wrong_tender.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/DEV-05.json"
+    },
+    {
+      "case_id": "TEST-01",
+      "split": "test",
+      "category": "clean_no_amendment",
+      "title": "Clean smart-city tender with no amendments",
+      "tender_reference": "VSCM/2026/IT-01",
+      "expected_decision": "RESOLVED",
+      "bundle_pdf": "data/test/TEST-01/TEST-01_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-01/01_original_tender.pdf"
+      ],
+      "total_pages": 1,
+      "ground_truth_file": "data/ground_truth/TEST-01.json"
+    },
+    {
+      "case_id": "TEST-02",
+      "split": "test",
+      "category": "revised_emd",
+      "title": "Revised EMD amount and instrument",
+      "tender_reference": "VSCM/2026/IT-02",
+      "expected_decision": "RESOLVED",
+      "bundle_pdf": "data/test/TEST-02/TEST-02_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-02/01_original_tender.pdf",
+        "data/test/TEST-02/02_corrigendum_1.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/TEST-02.json"
+    },
+    {
+      "case_id": "TEST-03",
+      "split": "test",
+      "category": "revised_eligibility",
+      "title": "Increased turnover and experience thresholds",
+      "tender_reference": "KREB/2026/EL-08",
+      "expected_decision": "RESOLVED",
+      "bundle_pdf": "data/test/TEST-03/TEST-03_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-03/01_original_tender.pdf",
+        "data/test/TEST-03/02_corrigendum_1.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/TEST-03.json"
+    },
+    {
+      "case_id": "TEST-04",
+      "split": "test",
+      "category": "additional_document",
+      "title": "Additional ISO 13485 and CPCB certificate required",
+      "tender_reference": "DHIC/2026/MED-12",
+      "expected_decision": "RESOLVED",
+      "bundle_pdf": "data/test/TEST-04/TEST-04_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-04/01_original_tender.pdf",
+        "data/test/TEST-04/02_corrigendum_1.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/TEST-04.json"
+    },
+    {
+      "case_id": "TEST-05",
+      "split": "test",
+      "category": "multiple_sequential_amendments",
+      "title": "Three sequential corrigenda across deadline, EMD, and security",
+      "tender_reference": "KREB/2026/EL-15",
+      "expected_decision": "RESOLVED",
+      "bundle_pdf": "data/test/TEST-05/TEST-05_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-05/01_original_tender.pdf",
+        "data/test/TEST-05/02_corrigendum_1.pdf",
+        "data/test/TEST-05/03_corrigendum_2.pdf",
+        "data/test/TEST-05/04_corrigendum_3.pdf"
+      ],
+      "total_pages": 4,
+      "ground_truth_file": "data/ground_truth/TEST-05.json"
+    },
+    {
+      "case_id": "TEST-06",
+      "split": "test",
+      "category": "partial_amendment",
+      "title": "Partial technical eligibility revision preserving all other fields",
+      "tender_reference": "DHIC/2026/MED-19",
+      "expected_decision": "RESOLVED",
+      "bundle_pdf": "data/test/TEST-06/TEST-06_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-06/01_original_tender.pdf",
+        "data/test/TEST-06/02_corrigendum_1.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/TEST-06.json"
+    },
+    {
+      "case_id": "TEST-07",
+      "split": "test",
+      "category": "semantic_distractor_dates",
+      "title": "Bid opening date changed while submission deadline stays unchanged",
+      "tender_reference": "VSCM/2026/IT-11",
+      "expected_decision": "RESOLVED",
+      "bundle_pdf": "data/test/TEST-07/TEST-07_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-07/01_original_tender.pdf",
+        "data/test/TEST-07/02_corrigendum_1.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/TEST-07.json"
+    },
+    {
+      "case_id": "TEST-08",
+      "split": "test",
+      "category": "conflicting_amendments",
+      "title": "Conflicting same-day submission deadline amendments",
+      "tender_reference": "KREB/2026/EL-22",
+      "expected_decision": "REVIEW REQUIRED",
+      "bundle_pdf": "data/test/TEST-08/TEST-08_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-08/01_original_tender.pdf",
+        "data/test/TEST-08/02_corrigendum_1.pdf",
+        "data/test/TEST-08/03_corrigendum_2.pdf"
+      ],
+      "total_pages": 3,
+      "ground_truth_file": "data/ground_truth/TEST-08.json"
+    },
+    {
+      "case_id": "TEST-09",
+      "split": "test",
+      "category": "ambiguous_revised_date",
+      "title": "Ambiguous tentative deadline postponement",
+      "tender_reference": "DHIC/2026/MED-25",
+      "expected_decision": "REVIEW REQUIRED",
+      "bundle_pdf": "data/test/TEST-09/TEST-09_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-09/01_original_tender.pdf",
+        "data/test/TEST-09/02_corrigendum_1.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/TEST-09.json"
+    },
+    {
+      "case_id": "TEST-10",
+      "split": "test",
+      "category": "wrong_tender_ref",
+      "title": "Corrigendum belongs to VSCM/2026/SWM-77, not VSCM/2026/IT-18",
+      "tender_reference": "VSCM/2026/IT-18",
+      "expected_decision": "REVIEW REQUIRED",
+      "bundle_pdf": "data/test/TEST-10/TEST-10_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-10/01_original_tender.pdf",
+        "data/test/TEST-10/02_corrigendum_wrong_ref.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/TEST-10.json"
+    },
+    {
+      "case_id": "TEST-11",
+      "split": "test",
+      "category": "missing_referenced_amendment",
+      "title": "Corrigendum-2 references missing Corrigendum-1",
+      "tender_reference": "DHIC/2026/MED-30",
+      "expected_decision": "INCOMPLETE",
+      "bundle_pdf": "data/test/TEST-11/TEST-11_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-11/01_original_tender.pdf",
+        "data/test/TEST-11/03_corrigendum_2.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/TEST-11.json"
+    },
+    {
+      "case_id": "TEST-12",
+      "split": "test",
+      "category": "missing_critical_field",
+      "title": "Original tender omits Earnest Money Deposit (EMD)",
+      "tender_reference": "KREB/2026/EL-29",
+      "expected_decision": "INCOMPLETE",
+      "bundle_pdf": "data/test/TEST-12/TEST-12_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-12/01_original_tender.pdf"
+      ],
+      "total_pages": 1,
+      "ground_truth_file": "data/ground_truth/TEST-12.json"
+    },
+    {
+      "case_id": "TEST-13",
+      "split": "test",
+      "category": "revised_submission_method",
+      "title": "Submission shifted from physical box to e-Procurement portal",
+      "tender_reference": "VSCM/2026/IT-24",
+      "expected_decision": "RESOLVED",
+      "bundle_pdf": "data/test/TEST-13/TEST-13_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-13/01_original_tender.pdf",
+        "data/test/TEST-13/02_corrigendum_1.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/TEST-13.json"
+    },
+    {
+      "case_id": "TEST-14",
+      "split": "test",
+      "category": "visually_degraded_legible",
+      "title": "Skewed low-contrast scanned corrigendum extending deadline",
+      "tender_reference": "DHIC/2026/MED-35",
+      "expected_decision": "RESOLVED",
+      "bundle_pdf": "data/test/TEST-14/TEST-14_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-14/01_original_tender.pdf",
+        "data/test/TEST-14/02_corrigendum_scanned.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/TEST-14.json"
+    },
+    {
+      "case_id": "TEST-15",
+      "split": "test",
+      "category": "visually_degraded_obscured",
+      "title": "Stamp-obscured EMD figure in degraded scan",
+      "tender_reference": "KREB/2026/EL-33",
+      "expected_decision": "REVIEW REQUIRED",
+      "bundle_pdf": "data/test/TEST-15/TEST-15_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-15/01_original_tender.pdf",
+        "data/test/TEST-15/02_corrigendum_obscured.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/TEST-15.json"
+    },
+    {
+      "case_id": "TEST-16",
+      "split": "test",
+      "category": "dual_security_eligibility_revision",
+      "title": "Revised performance security and MeitY cloud eligibility",
+      "tender_reference": "VSCM/2026/IT-31",
+      "expected_decision": "RESOLVED",
+      "bundle_pdf": "data/test/TEST-16/TEST-16_bundle.pdf",
+      "document_files": [
+        "data/test/TEST-16/01_original_tender.pdf",
+        "data/test/TEST-16/02_corrigendum_1.pdf"
+      ],
+      "total_pages": 2,
+      "ground_truth_file": "data/ground_truth/TEST-16.json"
+    }
+  ]
+}
