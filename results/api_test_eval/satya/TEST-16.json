@@ -1,0 +1,79 @@
+{
+  "case_id": "TEST-16",
+  "system": "satya",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 2,
+  "total_tokens": 5846,
+  "execution_seconds": 9.17,
+  "parse_error": false,
+  "tender_reference": "VSCM/2026/IT-31",
+  "overall_decision": "RESOLVED",
+  "emd_delta_inr": 0,
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "10% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "MeitY Empanelled Cloud Service Provider with Tier-III Data Center in India",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "performance_security",
+      "category": "financial",
+      "previous_value": "5% of contract value",
+      "revised_value": "10% of contract value",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES",
+      "supporting_quote": "Performance Security is revised from 5% of contract value to 10% of contract value.",
+      "impact_explanation": "Financial obligation 'performance_security' revised from 5% of contract value to 10% of contract value.",
+      "recommended_action": "Arrange the revised instrument/amount (10% of contract value) and verify acceptable payment mode before submission."
+    },
+    {
+      "field_name": "technical_eligibility",
+      "category": "eligibility",
+      "previous_value": "Valid Class-B Electrical / Civil Contractor Registration",
+      "revised_value": "MeitY Empanelled Cloud Service Provider with Tier-III Data Center in India",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES",
+      "supporting_quote": "Technical Eligibility is updated to: MeitY Empanelled Cloud Service Provider with Tier-III Data Center in India.",
+      "impact_explanation": "Qualification criterion 'technical_eligibility' updated from Valid Class-B Electrical / Civil Contractor Registration to MeitY Empanelled Cloud Service Provider with Tier-III Data Center in India.",
+      "recommended_action": "Reassess bidder eligibility and supporting credentials against the revised threshold (MeitY Empanelled Cloud Service Provider with Tier-III Data Center in India)."
+    }
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "evidence_edges": [
+    {
+      "source": "rev_performance_security_p2",
+      "target": "orig_performance_security",
+      "relationship": "SUPERSEDES",
+      "field_name": "performance_security",
+      "page": 2
+    },
+    {
+      "source": "rev_technical_eligibility_p2",
+      "target": "orig_technical_eligibility",
+      "relationship": "SUPERSEDES",
+      "field_name": "technical_eligibility",
+      "page": 2
+    }
+  ]
+}

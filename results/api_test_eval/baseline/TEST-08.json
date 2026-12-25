@@ -1,0 +1,36 @@
+{
+  "tender_reference": "KREB/2026/EL-22",
+  "overall_decision": "REVIEW REQUIRED",
+  "current_requirements": {
+    "submission_deadline": "08 January 2027 at 15:00 hrs",
+    "bid_opening_date": null,
+    "emd_amount": null,
+    "performance_security": null,
+    "minimum_turnover": null,
+    "experience_requirement": null,
+    "technical_eligibility": null,
+    "required_documents": null,
+    "submission_method": null
+  },
+  "confirmed_amendments": [],
+  "unresolved_conflicts": [
+    {
+      "field_name": "bid_opening_date",
+      "reason": "The original tender notice (page 1) lists a Technical Bid Opening Date of 29 December 2026 at 11:00 hrs, but neither the Corrigendum-1 (page 2) nor the Corrigendum-2 (page 3) provides a revised bid opening date, leaving the opening date ambiguous and unconfirmed."
+    }
+  ],
+  "missing_information": [
+    {
+      "field_name": "bid_opening_date",
+      "reason": "The original tender notice (page 1) lists a Technical Bid Opening Date of 29 December 2026 at 11:00 hrs, but neither the Corrigendum-1 (page 2) nor the Corrigendum-2 (page 3) provides a revised bid opening date, leaving the opening date ambiguous and unconfirmed."
+    }
+  ],
+  "case_id": "TEST-08",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 7940,
+  "execution_seconds": 6.86,
+  "parse_error": false
+}

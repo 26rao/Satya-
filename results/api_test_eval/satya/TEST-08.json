@@ -1,0 +1,52 @@
+{
+  "case_id": "TEST-08",
+  "system": "satya",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 2,
+  "total_tokens": 8984,
+  "execution_seconds": 16.61,
+  "parse_error": false,
+  "tender_reference": "KREB/2026/EL-22",
+  "overall_decision": "REVIEW REQUIRED",
+  "emd_delta_inr": 0,
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "current_requirements": {
+    "submission_deadline": null,
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [],
+  "unresolved_conflicts": [
+    {
+      "field_name": "submission_deadline",
+      "reason": "Conflicting claims for 'submission_deadline' without clear precedence: 08 January 2027 at 15:00 hrs. vs 02 January 2027 at 17:00 hrs."
+    }
+  ],
+  "missing_information": [],
+  "evidence_edges": [
+    {
+      "source": "conf_submission_deadline_p3",
+      "target": "conf_submission_deadline_p2",
+      "relationship": "CONTRADICTS",
+      "field_name": "submission_deadline",
+      "page": 3
+    }
+  ]
+}

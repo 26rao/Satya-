@@ -1,0 +1,60 @@
+{
+  "case_id": "TEST-04",
+  "system": "satya",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 2,
+  "total_tokens": 5735,
+  "execution_seconds": 10.75,
+  "parse_error": false,
+  "tender_reference": "DHIC/2026/MED-12",
+  "overall_decision": "RESOLVED",
+  "emd_delta_inr": 0,
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter, a valid ISO 13485 Medical Device Quality Certificate and CPCB Compliance Undertaking",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "required_documents",
+      "category": "documentation",
+      "previous_value": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+      "revised_value": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter, a valid ISO 13485 Medical Device Quality Certificate and CPCB Compliance Undertaking",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES",
+      "supporting_quote": "bidders must submit a valid ISO 13485 Medical Device Quality Certificate and CPCB Compliance Undertaking",
+      "impact_explanation": "Document requirement 'required_documents' updated from PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter to PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter, a valid ISO 13485 Medical Device Quality Certificate and CPCB Compliance Undertaking.",
+      "recommended_action": "Obtain, verify, and attach the required document/certificate (PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter, a valid ISO 13485 Medical Device Quality Certificate and CPCB Compliance Undertaking) in the bid packet."
+    }
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "evidence_edges": [
+    {
+      "source": "rev_required_documents_p2",
+      "target": "orig_required_documents",
+      "relationship": "SUPERSEDES",
+      "field_name": "required_documents",
+      "page": 2
+    }
+  ]
+}

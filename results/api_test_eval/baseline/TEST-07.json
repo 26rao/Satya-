@@ -1,0 +1,45 @@
+{
+  "tender_reference": "VSCM/2026/IT-11",
+  "overall_decision": "RESOLVED",
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "30 December 2026 at 14:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "bid_opening_date",
+      "previous_value": "29 December 2026 at 11:00 hrs",
+      "revised_value": "30 December 2026 at 14:00 hrs",
+      "original_page": 1,
+      "amendment_page": 2,
+      "supporting_quote": "Technical Bid Opening Date is rescheduled from 29 December 2026 at 11:00 hrs to 30 December 2026 at 14:00 hrs due to administrative conference.",
+      "recommended_action": "Update bid opening date to 30 December 2026 at 14:00 hrs"
+    },
+    {
+      "field_name": "submission_deadline",
+      "previous_value": "28 December 2026 at 15:00 hrs",
+      "revised_value": "28 December 2026 at 15:00 hrs",
+      "original_page": 1,
+      "amendment_page": 2,
+      "supporting_quote": "The Bid Submission Deadline (28 December 2026 at 15:00 hrs) remains UNCHANGED.",
+      "recommended_action": "No change required"
+    }
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "case_id": "TEST-07",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 5653,
+  "execution_seconds": 7.35,
+  "parse_error": false
+}

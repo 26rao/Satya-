@@ -1,0 +1,36 @@
+{
+  "tender_reference": "DHIC/2026/MED-12",
+  "overall_decision": "RESOLVED",
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "submission_deadline|bid_opening_date|emd_amount|performance_security|minimum_turnover|experience_requirement|technical_eligibility|required_documents|submission_method",
+      "previous_value": null,
+      "revised_value": null,
+      "original_page": 1,
+      "amendment_page": 2,
+      "supporting_quote": "In addition to existing Mandatory Documents Required, bidders must submit a valid ISO 13485 Medical Device Quality Certificate and CPCB Compliance Undertaking.",
+      "recommended_action": "No change required"
+    }
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "case_id": "TEST-04",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 5539,
+  "execution_seconds": 6.7,
+  "parse_error": false
+}

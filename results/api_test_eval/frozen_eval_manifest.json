@@ -1,0 +1,66 @@
+{
+  "frozen_at": "2026-12-27T00:40:00+05:30",
+  "model": "patram1.5-7B",
+  "provenance": "official_api_export",
+  "held_out_cases": 16,
+  "file_hashes_sha256": {
+    "scripts/satya_auditor.py": "72222f30fc0fbb33c5202038caef9b62eadb3f0fb3ec43fa78f09d75e5a9a167",
+    "scripts/satya_schema.py": "1889066e862cfa74c1d2562bfb8b1c9fdf97f93dbb24a55e7a143a8b6ecf5a51",
+    "scripts/evaluate.py": "e3f2d0784b6c5883a72e89e18355655c407f4c9792bdb9a4595bd2c9be270b21",
+    "workflow/satya-workflow-v4.json": "d0409cb62dab107dfdf3c4a3c794436c1293fdb1d62f98b7d2a3b2847a606553",
+    "data/manifests/satyabench_manifest.json": "5a3d788f37123c37736e4ae66d8c7028d59bff6c6e42b6588e19c57633952111",
+    "results/api_test_eval/api_evaluation_summary.json": "08712a214a8041c4dbeeb6a24893e5010f6f1362ee2b5e3f16f452183830d661"
+  },
+  "audit": {
+    "decision_incorrect_accepted": 0,
+    "requirement_incorrect_accepted": 1,
+    "missed_changes_count": 3,
+    "missed_changes": [
+      {
+        "case_id": "TEST-03",
+        "field_name": "minimum_turnover",
+        "expected": "Rs. 60 Lakhs over the last 3 financial years",
+        "predicted": "Rs. 60 Lakhs"
+      },
+      {
+        "case_id": "TEST-04",
+        "field_name": "required_documents",
+        "expected": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter, ISO 13485 Medical Device Quality Certificate, CPCB Compliance Undertaking",
+        "predicted": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter, a valid ISO 13485 Medical Device Quality Certificate and CPCB Compliance Undertaking"
+      },
+      {
+        "case_id": "TEST-13",
+        "field_name": "submission_method",
+        "expected": "Online strictly via GeM / State e-Procurement Portal with Class-III DSC (physical box discontinued)",
+        "predicted": "strictly online via GeM / State e-Procurement Portal with Class-III DSC"
+      }
+    ],
+    "mismatched_requirements_count": 4,
+    "mismatched_requirements": [
+      {
+        "case_id": "TEST-03",
+        "field_name": "minimum_turnover",
+        "expected": "Rs. 60 Lakhs over the last 3 financial years",
+        "predicted": "Rs. 60 Lakhs"
+      },
+      {
+        "case_id": "TEST-04",
+        "field_name": "required_documents",
+        "expected": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter, ISO 13485 Medical Device Quality Certificate, CPCB Compliance Undertaking",
+        "predicted": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter, a valid ISO 13485 Medical Device Quality Certificate and CPCB Compliance Undertaking"
+      },
+      {
+        "case_id": "TEST-11",
+        "field_name": "emd_amount",
+        "expected": null,
+        "predicted": "Rs. 50,000"
+      },
+      {
+        "case_id": "TEST-13",
+        "field_name": "submission_method",
+        "expected": "Online strictly via GeM / State e-Procurement Portal with Class-III DSC (physical box discontinued)",
+        "predicted": "strictly online via GeM / State e-Procurement Portal with Class-III DSC"
+      }
+    ]
+  }
+}

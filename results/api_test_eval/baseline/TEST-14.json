@@ -1,0 +1,16 @@
+{
+  "case_id": "TEST-14",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 6610,
+  "execution_seconds": 14.87,
+  "parse_error": true,
+  "error_detail": "Unterminated string starting at: line 1 column 5018 (char 5017)",
+  "overall_decision": "PARSE_ERROR",
+  "current_requirements": {},
+  "confirmed_amendments": [],
+  "unresolved_conflicts": [],
+  "missing_information": []
+}

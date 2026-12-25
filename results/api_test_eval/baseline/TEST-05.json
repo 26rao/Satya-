@@ -1,0 +1,54 @@
+{
+  "tender_reference": "KREB/2026/EL-15",
+  "overall_decision": "RESOLVED",
+  "current_requirements": {
+    "submission_deadline": "04 January 2027 at 15:00 hrs",
+    "bid_opening_date": null,
+    "emd_amount": "Rs. 90,000",
+    "performance_security": "3% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "submission_deadline",
+      "previous_value": "28 December 2026 at 15:00 hrs",
+      "revised_value": "04 January 2027 at 15:00 hrs",
+      "original_page": 1,
+      "amendment_page": 2,
+      "supporting_quote": "Bid Submission Deadline is extended to 04 January 2027 at 15:00 hrs. Other terms unchanged.",
+      "recommended_action": "Update all bidders to the new deadline"
+    },
+    {
+      "field_name": "emd_amount",
+      "previous_value": "Rs. 50,000",
+      "revised_value": "Rs. 90,000",
+      "original_page": 1,
+      "amendment_page": 3,
+      "supporting_quote": "EMD is revised to Rs. 90,000. All other terms and earlier deadline extension remain unchanged.",
+      "recommended_action": "Update EMD requirement"
+    },
+    {
+      "field_name": "performance_security",
+      "previous_value": "5% of contract value",
+      "revised_value": "3% of contract value",
+      "original_page": 1,
+      "amendment_page": 4,
+      "supporting_quote": "Performance Security is revised from 5% of contract value to 3% of contract value. Other conditions unchanged.",
+      "recommended_action": "Update performance security requirement"
+    }
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "case_id": "TEST-05",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 10566,
+  "execution_seconds": 13.0,
+  "parse_error": false
+}

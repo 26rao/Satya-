@@ -1,0 +1,36 @@
+{
+  "tender_reference": "VSCM/2026/IT-02",
+  "overall_decision": "RESOLVED",
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 1,25,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "emd_amount",
+      "previous_value": "Rs. 50,000",
+      "revised_value": "Rs. 1,25,000",
+      "original_page": 1,
+      "amendment_page": 2,
+      "supporting_quote": "Earnest Money Deposit (EMD) is increased from Rs. 50,000 to Rs. 1,25,000 (Online NEFT/RTGS or Bank Guarantee).",
+      "recommended_action": "Update EMD amount to Rs. 1,25,000"
+    }
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "case_id": "TEST-02",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 5545,
+  "execution_seconds": 7.89,
+  "parse_error": false
+}

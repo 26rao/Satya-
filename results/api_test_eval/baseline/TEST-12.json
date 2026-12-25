@@ -1,0 +1,31 @@
+{
+  "tender_reference": "KREB/2026/EL-29",
+  "overall_decision": "INCOMPLETE",
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": null,
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [],
+  "unresolved_conflicts": [],
+  "missing_information": [
+    {
+      "field_name": "Earnest Money Deposit (EMD)",
+      "reason": "NOT SPECIFIED IN THIS NOTICE — TO BE CHECKED"
+    }
+  ],
+  "case_id": "TEST-12",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 3009,
+  "execution_seconds": 4.82,
+  "parse_error": false
+}

@@ -1,0 +1,33 @@
+{
+  "note": "Strict scores preserved from frozen evaluation; semantic adjudication applied identically to Baseline and SATYA.",
+  "strict": {
+    "baseline": {
+      "decision": "11/16",
+      "req_acc": "88/144",
+      "change_recall": "7/13"
+    },
+    "satya": {
+      "decision": "16/16",
+      "req_acc": "140/144",
+      "change_recall": "10/13"
+    }
+  },
+  "adjudicated": {
+    "baseline": {
+      "adjudicated_req_correct": 89,
+      "adjudicated_req_total": 144,
+      "adjudicated_req_accuracy": 0.6181,
+      "adjudicated_change_recall_tp": 7,
+      "adjudicated_change_total": 13,
+      "adjudicated_change_recall": 0.5385
+    },
+    "satya": {
+      "adjudicated_req_correct": 142,
+      "adjudicated_req_total": 144,
+      "adjudicated_req_accuracy": 0.9861,
+      "adjudicated_change_recall_tp": 12,
+      "adjudicated_change_total": 13,
+      "adjudicated_change_recall": 0.9231
+    }
+  }
+}

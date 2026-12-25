@@ -1,0 +1,79 @@
+{
+  "case_id": "TEST-03",
+  "system": "satya",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 2,
+  "total_tokens": 5847,
+  "execution_seconds": 11.11,
+  "parse_error": false,
+  "tender_reference": "KREB/2026/EL-08",
+  "overall_decision": "RESOLVED",
+  "emd_delta_inr": 0,
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 60 Lakhs",
+    "experience_requirement": "Minimum 3 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "minimum_turnover",
+      "category": "eligibility",
+      "previous_value": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+      "revised_value": "Rs. 60 Lakhs",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES",
+      "supporting_quote": "Minimum Average Annual Turnover is revised from Rs. 25 Lakhs to Rs. 60 Lakhs over the last 3 financial years.",
+      "impact_explanation": "Qualification criterion 'minimum_turnover' updated from Rs. 25 Lakhs average annual turnover over last 3 financial years to Rs. 60 Lakhs.",
+      "recommended_action": "Reassess bidder eligibility and supporting credentials against the revised threshold (Rs. 60 Lakhs)."
+    },
+    {
+      "field_name": "experience_requirement",
+      "category": "eligibility",
+      "previous_value": "Minimum 2 similar completed works in the last 5 years",
+      "revised_value": "Minimum 3 similar completed works in the last 5 years",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES",
+      "supporting_quote": "Prior Experience Requirement is revised to Minimum 3 similar completed works in the last 5 years.",
+      "impact_explanation": "Qualification criterion 'experience_requirement' updated from Minimum 2 similar completed works in the last 5 years to Minimum 3 similar completed works in the last 5 years.",
+      "recommended_action": "Reassess bidder eligibility and supporting credentials against the revised threshold (Minimum 3 similar completed works in the last 5 years)."
+    }
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "evidence_edges": [
+    {
+      "source": "rev_minimum_turnover_p2",
+      "target": "orig_minimum_turnover",
+      "relationship": "SUPERSEDES",
+      "field_name": "minimum_turnover",
+      "page": 2
+    },
+    {
+      "source": "rev_experience_requirement_p2",
+      "target": "orig_experience_requirement",
+      "relationship": "SUPERSEDES",
+      "field_name": "experience_requirement",
+      "page": 2
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "tender_reference": "VSCM/2026/SWM-77",
+  "overall_decision": "REVIEW REQUIRED",
+  "current_requirements": {
+    "submission_deadline": null,
+    "bid_opening_date": null,
+    "emd_amount": null,
+    "performance_security": null,
+    "minimum_turnover": null,
+    "experience_requirement": null,
+    "technical_eligibility": null,
+    "required_documents": null,
+    "submission_method": null
+  },
+  "confirmed_amendments": [],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "case_id": "TEST-10",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 5322,
+  "execution_seconds": 5.87,
+  "parse_error": false
+}
