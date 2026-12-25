@@ -1,0 +1,30 @@
+{
+  "tender_reference": "NJVA/2026/W-209",
+  "overall_decision": "REVIEW REQUIRED",
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    "EMD Clause: Earnest Money Deposit (EMD) shall be Rs. 80,000.",
+    "EMD Clause: Earnest Money Deposit (EMD) shall be Rs. 1,20,000. Do not refer to any other EMD amount."
+  ],
+  "unresolved_conflicts": [
+    "EMD Clause: Earnest Money Deposit (EMD) shall be Rs. 50,000.",
+    "EMD Clause: Earnest Money Deposit (EMD) shall be Rs. 80,000.",
+    "EMD Clause: Earnest Money Deposit (EMD) shall be Rs. 1,20,000. Do not refer to any other EMD amount."
+  ],
+  "missing_information": [],
+  "case_id": "DEV-04",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "total_tokens": 7832,
+  "execution_seconds": 7.86
+}

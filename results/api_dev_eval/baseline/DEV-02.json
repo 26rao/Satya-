@@ -1,0 +1,16 @@
+{
+  "case_id": "DEV-02",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 5839,
+  "execution_seconds": 7.08,
+  "parse_error": true,
+  "error_detail": "Expecting ',' delimiter: line 1 column 2481 (char 2480)",
+  "overall_decision": "PARSE_ERROR",
+  "current_requirements": {},
+  "confirmed_amendments": [],
+  "unresolved_conflicts": [],
+  "missing_information": []
+}

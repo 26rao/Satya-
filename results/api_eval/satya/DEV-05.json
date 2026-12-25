@@ -1,0 +1,42 @@
+{
+  "case_id": "DEV-05",
+  "system": "satya",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "total_tokens": 5690,
+  "execution_seconds": 17.23,
+  "tender_reference": "BSRN/2026/NIT-110",
+  "overall_decision": "REVIEW REQUIRED",
+  "emd_delta_inr": 0,
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [],
+  "unresolved_conflicts": [
+    {
+      "field_name": "tender_reference",
+      "reason": "Corrigendum on page 2 references 'BSRN/2026/NIT-999' instead of 'BSRN/2026/NIT-110'."
+    }
+  ],
+  "missing_information": [],
+  "evidence_edges": []
+}

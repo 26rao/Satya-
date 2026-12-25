@@ -1,0 +1,79 @@
+{
+  "case_id": "DEV-03",
+  "system": "satya",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 2,
+  "total_tokens": 8386,
+  "execution_seconds": 14.33,
+  "parse_error": false,
+  "tender_reference": "NJVA/2026/W-204",
+  "overall_decision": "RESOLVED",
+  "emd_delta_inr": 25000,
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "current_requirements": {
+    "submission_deadline": "31 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 75,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "submission_deadline",
+      "category": "deadline",
+      "previous_value": "28 December 2026 at 15:00 hrs",
+      "revised_value": "31 December 2026 at 15:00 hrs",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES",
+      "supporting_quote": "The Bid Submission Deadline is revised from 28 December 2026 at 15:00 hrs to 31 December 2026 at 15:00 hrs.",
+      "impact_explanation": "Schedule window for 'submission_deadline' changed from 28 December 2026 at 15:00 hrs to 31 December 2026 at 15:00 hrs.",
+      "recommended_action": "Update internal bid calendar and portal submission schedule to reflect 31 December 2026 at 15:00 hrs."
+    },
+    {
+      "field_name": "emd_amount",
+      "category": "financial",
+      "previous_value": "Rs. 50,000",
+      "revised_value": "Rs. 75,000",
+      "original_page": 1,
+      "amendment_page": 3,
+      "relationship": "SUPERSEDES",
+      "supporting_quote": "Earnest Money Deposit (EMD) is revised from Rs. 50,000 to Rs. 75,000 via Demand Draft or Bank Guarantee.",
+      "impact_explanation": "Financial obligation 'emd_amount' revised from Rs. 50,000 to Rs. 75,000.",
+      "recommended_action": "Arrange the revised instrument/amount (Rs. 75,000) and verify acceptable payment mode before submission."
+    }
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "evidence_edges": [
+    {
+      "source": "rev_submission_deadline_p2",
+      "target": "orig_submission_deadline",
+      "relationship": "SUPERSEDES",
+      "field_name": "submission_deadline",
+      "page": 2
+    },
+    {
+      "source": "rev_emd_amount_p3",
+      "target": "orig_emd_amount",
+      "relationship": "SUPERSEDES",
+      "field_name": "emd_amount",
+      "page": 3
+    }
+  ]
+}

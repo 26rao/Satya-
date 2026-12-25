@@ -1,0 +1,25 @@
+{
+  "tender_reference": "BSRN/2026/NIT-110",
+  "overall_decision": "REVIEW REQUIRED",
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [],
+  "unresolved_conflicts": [
+    "The corrigendum (BSRN/2026/NIT-999) references a different tender reference (NIT-999) than the original tender (NIT-110), and the corrigendum's EMD (Rs. 2,00,000) does not match the original EMD (Rs. 50,000)."
+  ],
+  "missing_information": [],
+  "case_id": "DEV-05",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "total_tokens": 5330,
+  "execution_seconds": 7.59
+}

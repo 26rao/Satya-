@@ -1,0 +1,26 @@
+{
+  "tender_reference": "NJVA/2026/W-204",
+  "overall_decision": "REVIEW REQUIRED",
+  "current_requirements": {
+    "submission_deadline": "31 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 75,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    "Submission Deadline revised from 28 December 2026 at 15:00 hrs to 31 December 2026 at 15:00 hrs",
+    "EMD revised from Rs. 50,000 to Rs. 75,000 via Demand Draft or Bank Guarantee"
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "case_id": "DEV-03",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "total_tokens": 7753,
+  "execution_seconds": 9.19
+}

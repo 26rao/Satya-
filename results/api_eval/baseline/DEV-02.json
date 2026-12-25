@@ -1,0 +1,26 @@
+{
+  "tender_reference": "BSRN/2026/NIT-102",
+  "overall_decision": "REVIEW REQUIRED",
+  "current_requirements": {
+    "submission_deadline": "05 January 2027 at 15:00 hrs",
+    "bid_opening_date": "06 January 2027 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    "Bid Submission Deadline extended from 28 December 2026 at 15:00 hrs to 05 January 2027 at 15:00 hrs",
+    "Technical Bid Opening Date revised to 06 January 2027 at 11:00 hrs"
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "case_id": "DEV-02",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "total_tokens": 5311,
+  "execution_seconds": 6.84
+}
