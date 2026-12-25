@@ -1,0 +1,382 @@
+{
+  "id": "satya03",
+  "name": "SATYA v3 — Smart Tender Amendment Auditor",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Tender & corrigenda bundle",
+      "type": "document",
+      "expected": "Indian government tender notice and associated corrigenda",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Tender bundle PDF (max 8 pages)",
+      "after": []
+    },
+    {
+      "id": "e1",
+      "title": "Original tender baseline",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "tender_reference",
+          "kind": "str",
+          "hint": "Tender Reference No as printed on page 1, with slashes"
+        },
+        {
+          "key": "issue_date",
+          "kind": "date",
+          "hint": "Issue date of the original tender"
+        },
+        {
+          "key": "submission_deadline",
+          "kind": "date",
+          "hint": "Original bid submission deadline date; leave empty if marked NOT SPECIFIED"
+        },
+        {
+          "key": "submission_deadline_text",
+          "kind": "str",
+          "hint": "Exact original submission deadline with time; empty if marked NOT SPECIFIED"
+        },
+        {
+          "key": "bid_opening_date",
+          "kind": "date",
+          "hint": "Original technical bid opening date"
+        },
+        {
+          "key": "bid_opening_date_text",
+          "kind": "str",
+          "hint": "Exact original technical bid opening date and time"
+        },
+        {
+          "key": "emd_amount",
+          "kind": "money",
+          "hint": "Original Earnest Money Deposit (EMD) numeric amount in INR; empty if marked NOT SPECIFIED"
+        },
+        {
+          "key": "emd_text",
+          "kind": "str",
+          "hint": "Exact original EMD clause; empty if marked NOT SPECIFIED"
+        },
+        {
+          "key": "performance_security",
+          "kind": "str",
+          "hint": "Original performance security requirement"
+        },
+        {
+          "key": "minimum_turnover",
+          "kind": "str",
+          "hint": "Original minimum average annual turnover requirement"
+        },
+        {
+          "key": "experience_requirement",
+          "kind": "str",
+          "hint": "Original prior experience requirement"
+        },
+        {
+          "key": "technical_eligibility",
+          "kind": "str",
+          "hint": "Original technical eligibility requirement"
+        },
+        {
+          "key": "required_documents",
+          "kind": "str",
+          "hint": "Original mandatory documents required"
+        },
+        {
+          "key": "submission_method",
+          "kind": "str",
+          "hint": "Original bid submission procedure"
+        }
+      ],
+      "tables": [],
+      "when": null
+    },
+    {
+      "id": "e2",
+      "title": "Corrigenda & amendment scan",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "has_corrigenda",
+          "kind": "num",
+          "hint": "1 if corrigendum pages exist after page 1; 0 if only original tender is present"
+        },
+        {
+          "key": "amendment_tender_ref",
+          "kind": "str",
+          "hint": "Tender Reference No printed on corrigendum pages (pages 2+); empty if no corrigenda"
+        },
+        {
+          "key": "revised_submission_deadline",
+          "kind": "date",
+          "hint": "Revised submission deadline date only if changed on pages 2+; empty if unchanged"
+        },
+        {
+          "key": "revised_bid_opening_date",
+          "kind": "date",
+          "hint": "Revised bid opening date only if changed on pages 2+; empty if unchanged"
+        },
+        {
+          "key": "revised_emd_amount",
+          "kind": "money",
+          "hint": "Revised EMD amount in INR only if changed on pages 2+; empty if unchanged"
+        },
+        {
+          "key": "has_conflict_or_ambiguity",
+          "kind": "num",
+          "hint": "1 if corrigenda contradict each other or a revised value is ambiguous or obscured; 0 otherwise"
+        },
+        {
+          "key": "has_missing_evidence",
+          "kind": "num",
+          "hint": "1 if a referenced corrigendum is missing or a critical field is NOT SPECIFIED; 0 otherwise"
+        },
+        {
+          "key": "amendment_summary",
+          "kind": "str",
+          "hint": "Short summary of explicit changes on pages 2+, or 'No amendments' if none"
+        }
+      ],
+      "tables": [],
+      "when": null
+    },
+    {
+      "id": "c1",
+      "title": "Tender integrity & precedence checks",
+      "after": [
+        "e1",
+        "e2"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "satya3_e1_ref",
+          "field": "e1.tender_reference",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "satya3_e1_deadline",
+          "field": "e1.submission_deadline",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "satya3_e2_ran",
+          "field": "e2.amendment_summary",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "satya3_e2_ok",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "e2.has_corrigenda > 0 || e2.has_corrigenda == 0",
+          "key": "e2_ok",
+          "label": "Amendment scan completed"
+        },
+        {
+          "id": "satya3_ref_valid",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(e2.has_corrigenda > 0, e2.amendment_tender_ref == e1.tender_reference, 1 == 1)",
+          "key": "ref_valid",
+          "label": "Corrigenda match original tender reference"
+        },
+        {
+          "id": "satya3_no_conflict",
+          "field": "e2.has_conflict_or_ambiguity",
+          "op": "at_most",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "satya3_no_missing",
+          "field": "e2.has_missing_evidence",
+          "op": "at_most",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "satya3_effective_emd",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(e2.revised_emd_amount > 0, e2.revised_emd_amount, if(e1.emd_amount > 0, e1.emd_amount, 0))",
+          "key": "effective_emd",
+          "label": "Current effective EMD (INR)"
+        },
+        {
+          "id": "satya3_emd_delta",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(e2.revised_emd_amount > 0, if(e1.emd_amount > 0, e2.revised_emd_amount - e1.emd_amount, 0), 0)",
+          "key": "emd_delta_inr",
+          "label": "EMD change in INR"
+        },
+        {
+          "id": "satya3_route",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(not(c1.e2_ok), \"incomplete\", if(e2.has_missing_evidence > 0 || not(c1.effective_emd > 0), \"incomplete\", if(e2.has_conflict_or_ambiguity > 0 || not(c1.ref_valid), \"review\", \"resolved\")))",
+          "key": "route",
+          "label": "Audit decision route"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "r1",
+      "title": "Procurement officer triage",
+      "after": [
+        "c1"
+      ],
+      "type": "review",
+      "instruction": "Verify original baseline, amendment scan, effective EMD, and decision route. Correct any misread value and approve to route or reject.",
+      "editable": true,
+      "ports": true,
+      "when": null
+    },
+    {
+      "id": "r2",
+      "title": "RESOLVED — Bid checklist ready",
+      "after": [
+        "r1"
+      ],
+      "type": "review",
+      "instruction": "All applicable amendments are evidenced and consistent (or no amendments exist and baseline is complete). Proceed with current requirements. Note: RESOLVED does not certify bidder legal eligibility.",
+      "editable": true,
+      "when": {
+        "block": "",
+        "mode": "all",
+        "items": [
+          {
+            "block": "c1",
+            "field": "route",
+            "op": "equals",
+            "value": "resolved"
+          },
+          {
+            "block": "r1",
+            "field": "outcome",
+            "op": "not_equals",
+            "value": "reject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r3",
+      "title": "REVIEW REQUIRED — Human escalation",
+      "after": [
+        "r1"
+      ],
+      "type": "review",
+      "instruction": "Conflicting corrigenda, ambiguous revision, obscured value, or mismatched tender reference detected. Escalate to procurement officer and seek formal clarification.",
+      "editable": true,
+      "when": {
+        "block": "",
+        "mode": "all",
+        "items": [
+          {
+            "block": "c1",
+            "field": "route",
+            "op": "equals",
+            "value": "review"
+          },
+          {
+            "block": "r1",
+            "field": "outcome",
+            "op": "not_equals",
+            "value": "reject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r4",
+      "title": "INCOMPLETE — Missing document or failed extraction",
+      "after": [
+        "r1"
+      ],
+      "type": "review",
+      "instruction": "A referenced corrigendum, critical requirement (e.g. EMD), or extraction step is missing. Obtain the missing document/page before finalizing the bid.",
+      "editable": true,
+      "when": {
+        "block": "",
+        "mode": "all",
+        "items": [
+          {
+            "block": "c1",
+            "field": "route",
+            "op": "equals",
+            "value": "incomplete"
+          },
+          {
+            "block": "r1",
+            "field": "outcome",
+            "op": "not_equals",
+            "value": "reject"
+          }
+        ]
+      }
+    }
+  ],
+  "version": 2,
+  "real": [
+    "Verify the latest corrigendum PDFs on the official CPPP / GeM / State e-Procurement portal",
+    "Confirm EMD payment instrument (DD / BG / NEFT) and validity against effective_emd",
+    "Re-check bidder turnover, experience, and mandatory certificates against revised thresholds",
+    "Update internal bid calendar and complete portal upload at least 24 hours before the effective deadline"
+  ]
+}
