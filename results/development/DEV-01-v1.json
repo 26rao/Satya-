@@ -1,0 +1,161 @@
+{
+  "workflow": "SATYA — Smart Tender Amendment Auditor",
+  "ranAt": "2026-12-26T13:29:17.454Z",
+  "decision": {
+    "outcome": {
+      "status": "reject",
+      "title": "Does not pass",
+      "summary": "1 of 8 checks failed: Audit decision route: worked out."
+    },
+    "rules": [
+      {
+        "id": "satya_r_ref_present",
+        "label": "Original tender baseline: tender_reference was read",
+        "status": "pass",
+        "detail": "Original tender baseline: tender_reference was read: BSRN/2026/NIT-101."
+      },
+      {
+        "id": "satya_r_ref_match",
+        "label": "Amendment resolution & current requirements: corrigendum_tender_ref matches Original tender baseline: tender_reference",
+        "status": "flag",
+        "detail": "Amendment resolution & current requirements: corrigendum_tender_ref was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "satya_r_emd_present",
+        "label": "Amendment resolution & current requirements: current_emd_amount was read",
+        "status": "flag",
+        "detail": "Amendment resolution & current requirements: current_emd_amount was not found on the page."
+      },
+      {
+        "id": "satya_r_deadline_present",
+        "label": "Amendment resolution & current requirements: current_submission_deadline_text was read",
+        "status": "flag",
+        "detail": "Amendment resolution & current requirements: current_submission_deadline_text was not found on the page."
+      },
+      {
+        "id": "satya_r_no_conflict",
+        "label": "Amendment resolution & current requirements: has_conflicting_revisions does not equal true",
+        "status": "flag",
+        "detail": "Amendment resolution & current requirements: has_conflicting_revisions was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "satya_r_no_ambig",
+        "label": "Amendment resolution & current requirements: has_ambiguous_revision does not equal true",
+        "status": "flag",
+        "detail": "Amendment resolution & current requirements: has_ambiguous_revision was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "satya_r_emd_delta",
+        "label": "EMD change in INR (positive = increase): worked out",
+        "status": "flag",
+        "detail": "EMD change in INR (positive = increase) was not found on the page."
+      },
+      {
+        "id": "satya_r_route",
+        "label": "Audit decision route: worked out",
+        "status": "fail",
+        "detail": "Audit decision route was not found on the page."
+      }
+    ],
+    "figures": [
+      {
+        "label": "EMD change in INR (positive = increase)",
+        "value": "not read"
+      },
+      {
+        "label": "Audit decision route",
+        "value": "not read"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Tender & corrigenda bundle",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Original tender baseline",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "tender_reference": "BSRN/2026/NIT-101",
+        "issue_date": "15/11/2026",
+        "submission_deadline": "28/12/2026",
+        "submission_deadline_text": "28 December 2026 at 15:00 hrs",
+        "bid_opening_date": "29/12/2026",
+        "bid_opening_date_text": "29 December 2026 at 11:00 hrs",
+        "emd_amount": 50000,
+        "emd_text": "Rs. 50,000",
+        "performance_security": "5% of contract value",
+        "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+        "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+        "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+        "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+        "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+      },
+      "text": "{\"tender_reference\": \"BSRN/2026/NIT-101\", \"issue_date\": \"15/11/2026\", \"submission_deadline\": \"28/12/2026\", \"submission_deadline_text\": \"28 December 2026 at 15:00 hrs\", \"bid_opening_date\": \"29/12/2026\", \"bid_opening_date_text\": \"29 December 2026 at 11:00 hrs\", \"emd_amount\": 50000, \"emd_text\": \"Rs. 50,000\", \"performance_security\": \"5% of contract value\", \"minimum_turnover\": \"Rs. 25 Lakhs average annual turnover over last 3 financial years\", \"experience_requirement\": \"Minimum 2 similar completed works in the last 5 years\", \"technical_eligibility\": \"Valid Class-B Electrical / Civil Contractor Registration\", \"required_documents\": \"PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter\", \"submission_method\": \"Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e2",
+      "title": "Amendment resolution & current requirements",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "corrigendum_count": null,
+        "corrigendum_tender_ref": null,
+        "referenced_missing_doc": null,
+        "has_conflicting_revisions": null,
+        "has_ambiguous_revision": null,
+        "conflict_or_missing_reason": null,
+        "current_submission_deadline": null,
+        "current_submission_deadline_text": null,
+        "current_bid_opening_date": null,
+        "current_bid_opening_date_text": null,
+        "current_emd_amount": null,
+        "current_emd_text": null,
+        "current_performance_security": null,
+        "current_minimum_turnover": null,
+        "current_experience_requirement": null,
+        "current_technical_eligibility": null,
+        "current_required_documents": null,
+        "current_submission_method": null,
+        "amendments": []
+      },
+      "text": "null",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c1",
+      "title": "Tender integrity & precedence checks",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "emd_delta_inr": null,
+        "route": null
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r1",
+      "title": "Procurement officer triage",
+      "type": "review",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Stopped.",
+      "error": null
+    }
+  ]
+}
