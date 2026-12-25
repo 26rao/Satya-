@@ -1,0 +1,463 @@
+{
+  "id": "satya01",
+  "name": "SATYA — Smart Tender Amendment Auditor",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Tender & corrigenda bundle",
+      "type": "document",
+      "expected": "Indian government tender notice and associated corrigenda",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Tender bundle PDF (max 8 pages)",
+      "after": []
+    },
+    {
+      "id": "e1",
+      "title": "Original tender baseline",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "tender_reference",
+          "kind": "str",
+          "hint": "Tender Reference No as printed on page 1, with slashes"
+        },
+        {
+          "key": "issue_date",
+          "kind": "date",
+          "hint": "Issue date of the original tender"
+        },
+        {
+          "key": "submission_deadline",
+          "kind": "date",
+          "hint": "Original bid submission deadline date; leave empty if marked NOT SPECIFIED"
+        },
+        {
+          "key": "submission_deadline_text",
+          "kind": "str",
+          "hint": "Exact original submission deadline with time; empty if marked NOT SPECIFIED"
+        },
+        {
+          "key": "bid_opening_date",
+          "kind": "date",
+          "hint": "Original technical bid opening date"
+        },
+        {
+          "key": "bid_opening_date_text",
+          "kind": "str",
+          "hint": "Exact original technical bid opening date and time"
+        },
+        {
+          "key": "emd_amount",
+          "kind": "money",
+          "hint": "Original Earnest Money Deposit (EMD) numeric amount in INR; empty if marked NOT SPECIFIED"
+        },
+        {
+          "key": "emd_text",
+          "kind": "str",
+          "hint": "Exact original EMD clause; empty if marked NOT SPECIFIED"
+        },
+        {
+          "key": "performance_security",
+          "kind": "str",
+          "hint": "Original performance security requirement"
+        },
+        {
+          "key": "minimum_turnover",
+          "kind": "str",
+          "hint": "Original minimum average annual turnover requirement"
+        },
+        {
+          "key": "experience_requirement",
+          "kind": "str",
+          "hint": "Original prior experience requirement"
+        },
+        {
+          "key": "technical_eligibility",
+          "kind": "str",
+          "hint": "Original technical eligibility requirement"
+        },
+        {
+          "key": "required_documents",
+          "kind": "str",
+          "hint": "Original mandatory documents required"
+        },
+        {
+          "key": "submission_method",
+          "kind": "str",
+          "hint": "Original bid submission procedure"
+        }
+      ],
+      "tables": [],
+      "when": null
+    },
+    {
+      "id": "e2",
+      "title": "Amendment resolution & current requirements",
+      "after": [
+        "d1",
+        "e1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "corrigendum_count",
+          "kind": "num",
+          "hint": "Number of corrigendum documents after page 1; 0 if none"
+        },
+        {
+          "key": "corrigendum_tender_ref",
+          "kind": "str",
+          "hint": "Tender reference printed on corrigendum pages (pages 2+). If a corrigendum has a different tender reference, return that mismatched reference. If no corrigenda exist, copy page 1 tender reference."
+        },
+        {
+          "key": "referenced_missing_doc",
+          "kind": "str",
+          "hint": "Name of any earlier corrigendum referenced in the text as missing from this bundle (e.g. Corrigendum-1); empty if all referenced documents are present"
+        },
+        {
+          "key": "has_conflicting_revisions",
+          "kind": "str",
+          "hint": "Return 'true' if two corrigenda contradict each other without clear precedence, or if a revised figure is obscured/illegible; otherwise 'false'"
+        },
+        {
+          "key": "has_ambiguous_revision",
+          "kind": "str",
+          "hint": "Return 'true' if any revised date or amount is tentative, vague, or 'to be notified separately'; otherwise 'false'"
+        },
+        {
+          "key": "conflict_or_missing_reason",
+          "kind": "str",
+          "hint": "Brief explanation of any tender ref mismatch, contradiction, obscured value, ambiguous date, or missing referenced document; empty if none"
+        },
+        {
+          "key": "current_submission_deadline",
+          "kind": "date",
+          "hint": "Final effective submission deadline date after applying valid same-tender corrigenda, preserving earlier corrigendum changes when later corrigenda say other conditions unchanged; empty if conflicted, ambiguous, or missing"
+        },
+        {
+          "key": "current_submission_deadline_text",
+          "kind": "str",
+          "hint": "Final effective submission deadline with time; empty if conflicted, ambiguous, or missing"
+        },
+        {
+          "key": "current_bid_opening_date",
+          "kind": "date",
+          "hint": "Final effective technical bid opening date; empty if conflicted, ambiguous, or missing"
+        },
+        {
+          "key": "current_bid_opening_date_text",
+          "kind": "str",
+          "hint": "Final effective bid opening date and time"
+        },
+        {
+          "key": "current_emd_amount",
+          "kind": "money",
+          "hint": "Final effective EMD numeric amount in INR after valid same-tender corrigenda; empty if conflicted, obscured, or missing"
+        },
+        {
+          "key": "current_emd_text",
+          "kind": "str",
+          "hint": "Final effective EMD amount and payment instrument"
+        },
+        {
+          "key": "current_performance_security",
+          "kind": "str",
+          "hint": "Final effective performance security requirement"
+        },
+        {
+          "key": "current_minimum_turnover",
+          "kind": "str",
+          "hint": "Final effective minimum annual turnover requirement"
+        },
+        {
+          "key": "current_experience_requirement",
+          "kind": "str",
+          "hint": "Final effective prior experience requirement"
+        },
+        {
+          "key": "current_technical_eligibility",
+          "kind": "str",
+          "hint": "Final effective technical eligibility requirement"
+        },
+        {
+          "key": "current_required_documents",
+          "kind": "str",
+          "hint": "Final effective list of mandatory documents (combine original list with newly added documents)"
+        },
+        {
+          "key": "current_submission_method",
+          "kind": "str",
+          "hint": "Final effective bid submission procedure"
+        }
+      ],
+      "tables": [
+        {
+          "key": "amendments",
+          "columns": [
+            {
+              "key": "field_name",
+              "kind": "str",
+              "hint": "One of: submission_deadline, bid_opening_date, emd_amount, performance_security, minimum_turnover, experience_requirement, technical_eligibility, required_documents, submission_method"
+            },
+            {
+              "key": "category",
+              "kind": "str",
+              "hint": "One of: deadline, financial, eligibility, documentation, submission"
+            },
+            {
+              "key": "previous_value",
+              "kind": "str",
+              "hint": "Value before this amendment"
+            },
+            {
+              "key": "revised_value",
+              "kind": "str",
+              "hint": "New value stated in the corrigendum"
+            },
+            {
+              "key": "original_page",
+              "kind": "num",
+              "hint": "Page number in bundle where original value appears"
+            },
+            {
+              "key": "amendment_page",
+              "kind": "num",
+              "hint": "Page number in bundle where corrigendum appears"
+            },
+            {
+              "key": "relationship",
+              "kind": "str",
+              "hint": "SUPERSEDES, UNCHANGED, CONTRADICTS, DIFFERENT_FIELD, or UNRESOLVED"
+            },
+            {
+              "key": "supporting_quote",
+              "kind": "str",
+              "hint": "Verbatim quote from the corrigendum supporting this change"
+            },
+            {
+              "key": "bidder_impact",
+              "kind": "str",
+              "hint": "Practical consequence for the bidder"
+            },
+            {
+              "key": "recommended_action",
+              "kind": "str",
+              "hint": "Actionable step for the bidder"
+            }
+          ],
+          "hint": "One row per confirmed or flagged amendment across all corrigendum pages; empty if no corrigenda"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "c1",
+      "title": "Tender integrity & precedence checks",
+      "after": [
+        "e1",
+        "e2"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "satya_r_ref_present",
+          "field": "e1.tender_reference",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "satya_r_ref_match",
+          "field": "e2.corrigendum_tender_ref",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e1.tender_reference",
+          "severity": "fail"
+        },
+        {
+          "id": "satya_r_emd_present",
+          "field": "e2.current_emd_amount",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "satya_r_deadline_present",
+          "field": "e2.current_submission_deadline_text",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "satya_r_no_conflict",
+          "field": "e2.has_conflicting_revisions",
+          "op": "not_equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "satya_r_no_ambig",
+          "field": "e2.has_ambiguous_revision",
+          "op": "not_equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "satya_r_emd_delta",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(e2.current_emd_amount > 0, if(e1.emd_amount > 0, e2.current_emd_amount - e1.emd_amount, 0), 0)",
+          "key": "emd_delta_inr",
+          "label": "EMD change in INR (positive = increase)"
+        },
+        {
+          "id": "satya_r_route",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(e2.referenced_missing_doc != \"\", \"incomplete\", if(e2.has_conflicting_revisions == \"true\", \"review\", if(e2.has_ambiguous_revision == \"true\", \"review\", if(e2.corrigendum_tender_ref != e1.tender_reference, \"review\", if(e2.current_emd_amount > 0, if(e2.current_submission_deadline_text != \"\", \"resolved\", \"incomplete\"), \"incomplete\")))))",
+          "key": "route",
+          "label": "Audit decision route"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "r1",
+      "title": "Procurement officer triage",
+      "after": [
+        "c1"
+      ],
+      "type": "review",
+      "instruction": "Verify extracted original and revised tender requirements, check page references, correct any misread value, and approve to route or reject.",
+      "editable": true,
+      "ports": true,
+      "when": null
+    },
+    {
+      "id": "r2",
+      "title": "RESOLVED — Bid checklist ready",
+      "after": [
+        "r1"
+      ],
+      "type": "review",
+      "instruction": "All applicable amendments are evidenced and consistent. Proceed using the current requirements and bidder action items above. Note: RESOLVED does not certify bidder legal eligibility.",
+      "editable": true,
+      "when": {
+        "block": "",
+        "mode": "all",
+        "items": [
+          {
+            "block": "c1",
+            "field": "route",
+            "op": "equals",
+            "value": "resolved"
+          },
+          {
+            "block": "r1",
+            "field": "outcome",
+            "op": "not_equals",
+            "value": "reject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r3",
+      "title": "REVIEW REQUIRED — Human escalation",
+      "after": [
+        "r1"
+      ],
+      "type": "review",
+      "instruction": "Conflicting corrigenda, ambiguous revision, obscured value, or mismatched tender reference detected. Escalate to procurement officer and seek formal clarification from the tendering authority.",
+      "editable": true,
+      "when": {
+        "block": "",
+        "mode": "all",
+        "items": [
+          {
+            "block": "c1",
+            "field": "route",
+            "op": "equals",
+            "value": "review"
+          },
+          {
+            "block": "r1",
+            "field": "outcome",
+            "op": "not_equals",
+            "value": "reject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r4",
+      "title": "INCOMPLETE — Missing document or critical field",
+      "after": [
+        "r1"
+      ],
+      "type": "review",
+      "instruction": "A referenced corrigendum or critical requirement (such as EMD or submission deadline) is missing. Obtain the missing document/page before finalizing the bid.",
+      "editable": true,
+      "when": {
+        "block": "",
+        "mode": "all",
+        "items": [
+          {
+            "block": "c1",
+            "field": "route",
+            "op": "equals",
+            "value": "incomplete"
+          },
+          {
+            "block": "r1",
+            "field": "outcome",
+            "op": "not_equals",
+            "value": "reject"
+          }
+        ]
+      }
+    }
+  ],
+  "version": 2,
+  "real": [
+    "Verify the latest corrigendum PDFs on the official CPPP / GeM / State e-Procurement portal",
+    "Confirm EMD payment instrument (DD / BG / NEFT) and validity against the revised amount",
+    "Re-check bidder turnover, experience, and mandatory certificates against revised thresholds",
+    "Update internal bid calendar and complete portal upload at least 24 hours before the revised deadline"
+  ]
+}
