@@ -1,0 +1,69 @@
+{
+  "case_id": "TEST-05",
+  "split": "test",
+  "category": "multiple_sequential_amendments",
+  "title": "Three sequential corrigenda across deadline, EMD, and security",
+  "tender_reference": "KREB/2026/EL-15",
+  "expected_decision": "RESOLVED",
+  "bundle_pdf": "data/test/TEST-05/TEST-05_bundle.pdf",
+  "total_pages": 4,
+  "documents": [
+    "01_original_tender.pdf",
+    "02_corrigendum_1.pdf",
+    "03_corrigendum_2.pdf",
+    "04_corrigendum_3.pdf"
+  ],
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": "04 January 2027 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 90,000",
+    "performance_security": "3% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [
+    {
+      "field_name": "submission_deadline",
+      "category": "deadline",
+      "previous_value": "28 December 2026 at 15:00 hrs",
+      "revised_value": "04 January 2027 at 15:00 hrs",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES"
+    },
+    {
+      "field_name": "emd_amount",
+      "category": "financial",
+      "previous_value": "Rs. 50,000",
+      "revised_value": "Rs. 90,000",
+      "original_page": 1,
+      "amendment_page": 3,
+      "relationship": "SUPERSEDES"
+    },
+    {
+      "field_name": "performance_security",
+      "category": "financial",
+      "previous_value": "5% of contract value",
+      "revised_value": "3% of contract value",
+      "original_page": 1,
+      "amendment_page": 4,
+      "relationship": "SUPERSEDES"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_missing": []
+}
