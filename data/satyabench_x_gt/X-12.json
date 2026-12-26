@@ -1,0 +1,49 @@
+{
+  "case_id": "X-12",
+  "split": "satyabench_x",
+  "category": "lakh_crore_turnover",
+  "title": "Turnover in Crore format",
+  "tender_reference": "MIB/2026/X-12",
+  "expected_decision": "RESOLVED",
+  "bundle_pdf": "data/satyabench_x/X-12/X-12_bundle.pdf",
+  "total_pages": 2,
+  "documents": [
+    "01_original_tender.pdf",
+    "02_corr.pdf"
+  ],
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Minimum Average Annual Turnover is revised to Rs. 1.2 Crore.",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [
+    {
+      "field_name": "minimum_turnover",
+      "category": "eligibility",
+      "previous_value": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+      "revised_value": "Minimum Average Annual Turnover is revised to Rs. 1.2 Crore.",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_missing": []
+}

@@ -1,0 +1,246 @@
+{
+  "dataset": "SATYABENCH-X",
+  "total_cases": 40,
+  "cases": [
+    {
+      "case_id": "X-01",
+      "category": "clean",
+      "expected_decision": "RESOLVED",
+      "total_pages": 1
+    },
+    {
+      "case_id": "X-02",
+      "category": "deadline_extension",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-03",
+      "category": "deadline_shortening",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-04",
+      "category": "time_only_revision",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-05",
+      "category": "submission_vs_opening_confusion",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-06",
+      "category": "emd_increase",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-07",
+      "category": "emd_decrease",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-08",
+      "category": "explicit_emd_exemption",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-09",
+      "category": "zero_emd",
+      "expected_decision": "RESOLVED",
+      "total_pages": 1
+    },
+    {
+      "case_id": "X-10",
+      "category": "emd_vs_perf_security_confusion",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-11",
+      "category": "indian_currency_lakh",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-12",
+      "category": "lakh_crore_turnover",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-13",
+      "category": "experience_revision",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-14",
+      "category": "tech_qual_change",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-15",
+      "category": "additional_certificate",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-16",
+      "category": "removed_certificate",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-17",
+      "category": "replacement_certificate",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-18",
+      "category": "submission_method_change",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-19",
+      "category": "implicit_amendment_wording",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-20",
+      "category": "multiple_simultaneous_changes",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-21",
+      "category": "sequential_amendments",
+      "expected_decision": "RESOLVED",
+      "total_pages": 3
+    },
+    {
+      "case_id": "X-22",
+      "category": "partial_amendments",
+      "expected_decision": "RESOLVED",
+      "total_pages": 3
+    },
+    {
+      "case_id": "X-23",
+      "category": "explicit_supersession",
+      "expected_decision": "RESOLVED",
+      "total_pages": 3
+    },
+    {
+      "case_id": "X-24",
+      "category": "same_day_contradictory",
+      "expected_decision": "REVIEW REQUIRED",
+      "total_pages": 3
+    },
+    {
+      "case_id": "X-25",
+      "category": "table_paragraph_conflict",
+      "expected_decision": "REVIEW REQUIRED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-26",
+      "category": "unrelated_tender",
+      "expected_decision": "REVIEW REQUIRED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-27",
+      "category": "similar_tender_ref",
+      "expected_decision": "REVIEW REQUIRED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-28",
+      "category": "missing_referenced_amendment",
+      "expected_decision": "INCOMPLETE",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-29",
+      "category": "ambiguous_amendment",
+      "expected_decision": "REVIEW REQUIRED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-30",
+      "category": "prompt_injection",
+      "expected_decision": "REVIEW REQUIRED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-31",
+      "category": "degraded_scan_legible",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-32",
+      "category": "degraded_scan_legible",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-33",
+      "category": "degraded_scan_legible",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-34",
+      "category": "degraded_scan_legible",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-35",
+      "category": "obscured_evidence",
+      "expected_decision": "REVIEW REQUIRED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-36",
+      "category": "obscured_evidence",
+      "expected_decision": "REVIEW REQUIRED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-37",
+      "category": "missing_critical_field",
+      "expected_decision": "INCOMPLETE",
+      "total_pages": 1
+    },
+    {
+      "case_id": "X-38",
+      "category": "missing_critical_field",
+      "expected_decision": "INCOMPLETE",
+      "total_pages": 1
+    },
+    {
+      "case_id": "X-39",
+      "category": "mixed_language",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    },
+    {
+      "case_id": "X-40",
+      "category": "mixed_language",
+      "expected_decision": "RESOLVED",
+      "total_pages": 2
+    }
+  ]
+}

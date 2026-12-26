@@ -1,0 +1,44 @@
+{
+  "case_id": "X-36",
+  "split": "satyabench_x",
+  "category": "obscured_evidence",
+  "title": "Obscured EMD X-36",
+  "tender_reference": "IPT/2026/X-36",
+  "expected_decision": "REVIEW REQUIRED",
+  "bundle_pdf": "data/satyabench_x/X-36/X-36_bundle.pdf",
+  "total_pages": 2,
+  "documents": [
+    "01_original_tender.pdf",
+    "02_obscured.pdf"
+  ],
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": null,
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [],
+  "expected_conflicts": [
+    {
+      "field_name": "emd_amount",
+      "reason": "Obscured EMD value"
+    }
+  ],
+  "expected_missing": []
+}

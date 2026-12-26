@@ -1,0 +1,49 @@
+{
+  "case_id": "X-11",
+  "split": "satyabench_x",
+  "category": "indian_currency_lakh",
+  "title": "EMD in Lakhs format",
+  "tender_reference": "MIB/2026/X-11",
+  "expected_decision": "RESOLVED",
+  "bundle_pdf": "data/satyabench_x/X-11/X-11_bundle.pdf",
+  "total_pages": 2,
+  "documents": [
+    "01_original_tender.pdf",
+    "02_corr.pdf"
+  ],
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "EMD is revised to INR 2.5 Lakhs.",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [
+    {
+      "field_name": "emd_amount",
+      "category": "financial",
+      "previous_value": "Rs. 50,000",
+      "revised_value": "EMD is revised to INR 2.5 Lakhs.",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_missing": []
+}
