@@ -1,0 +1,85 @@
+{
+  "suite": "SATYA-Metamorphic-Live-Patram-1.5",
+  "provenance": "genuine_patram_inference",
+  "total": 7,
+  "passed": 7,
+  "experiments": [
+    {
+      "id": "ML-01",
+      "transformation": "harmless_layout_change",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true,
+      "tokens_a": 5712,
+      "tokens_b": 5712
+    },
+    {
+      "id": "ML-02",
+      "transformation": "reordered_pages_explicit_dates",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true,
+      "tokens_a": 8287,
+      "tokens_b": 8300
+    },
+    {
+      "id": "ML-03",
+      "transformation": "counterfactual_emd_value",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true,
+      "tokens_a": 5712,
+      "tokens_b": 5716
+    },
+    {
+      "id": "ML-04",
+      "transformation": "counterfactual_deadline",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true,
+      "tokens_a": 5725,
+      "tokens_b": 5725
+    },
+    {
+      "id": "ML-05",
+      "transformation": "evidence_removal_missing_emd",
+      "invariance_expected": false,
+      "decision_a": "RESOLVED",
+      "decision_b": "INCOMPLETE",
+      "expected_b": "INCOMPLETE",
+      "passed": true,
+      "tokens_a": 2770,
+      "tokens_b": 2764
+    },
+    {
+      "id": "ML-06",
+      "transformation": "unrelated_amendment_insertion",
+      "invariance_expected": false,
+      "decision_a": "RESOLVED",
+      "decision_b": "REVIEW REQUIRED",
+      "expected_b": "REVIEW REQUIRED",
+      "passed": true,
+      "tokens_a": 5712,
+      "tokens_b": 5714
+    },
+    {
+      "id": "ML-07",
+      "transformation": "conflicting_same_day_insertion",
+      "invariance_expected": false,
+      "decision_a": "RESOLVED",
+      "decision_b": "REVIEW REQUIRED",
+      "expected_b": "REVIEW REQUIRED",
+      "passed": true,
+      "tokens_a": 5712,
+      "tokens_b": 8277
+    }
+  ]
+}
