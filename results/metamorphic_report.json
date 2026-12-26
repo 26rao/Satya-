@@ -1,0 +1,188 @@
+{
+  "suite": "SATYA-Metamorphic-Local-Firewall-v2",
+  "provenance": "deterministic_local_firewall_tests_not_patram_inference",
+  "total": 20,
+  "passed": 20,
+  "experiments": [
+    {
+      "id": "M-01",
+      "transformation": "harmless_layout_change",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true
+    },
+    {
+      "id": "M-02",
+      "transformation": "font_change",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true
+    },
+    {
+      "id": "M-03",
+      "transformation": "rescaling",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true
+    },
+    {
+      "id": "M-04",
+      "transformation": "compression",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true
+    },
+    {
+      "id": "M-05",
+      "transformation": "mild_rotation",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true
+    },
+    {
+      "id": "M-06",
+      "transformation": "contrast_change",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true
+    },
+    {
+      "id": "M-07",
+      "transformation": "indian_currency_format_equiv",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true
+    },
+    {
+      "id": "M-08",
+      "transformation": "date_format_equiv",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true
+    },
+    {
+      "id": "M-09",
+      "transformation": "page_reordering_explicit_precedence",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true
+    },
+    {
+      "id": "M-10",
+      "transformation": "partial_revision_preserves_deadline",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true
+    },
+    {
+      "id": "M-11",
+      "transformation": "counterfactual_emd_increase",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true
+    },
+    {
+      "id": "M-12",
+      "transformation": "counterfactual_deadline",
+      "invariance_expected": true,
+      "decision_a": "RESOLVED",
+      "decision_b": "RESOLVED",
+      "expected_b": "RESOLVED",
+      "passed": true
+    },
+    {
+      "id": "M-13",
+      "transformation": "evidence_removal_missing_emd",
+      "invariance_expected": false,
+      "decision_a": "RESOLVED",
+      "decision_b": "INCOMPLETE",
+      "expected_b": "INCOMPLETE",
+      "passed": true
+    },
+    {
+      "id": "M-14",
+      "transformation": "evidence_removal_missing_deadline",
+      "invariance_expected": false,
+      "decision_a": "RESOLVED",
+      "decision_b": "INCOMPLETE",
+      "expected_b": "INCOMPLETE",
+      "passed": true
+    },
+    {
+      "id": "M-15",
+      "transformation": "unrelated_amendment_insertion",
+      "invariance_expected": false,
+      "decision_a": "RESOLVED",
+      "decision_b": "REVIEW REQUIRED",
+      "expected_b": "REVIEW REQUIRED",
+      "passed": true
+    },
+    {
+      "id": "M-16",
+      "transformation": "conflicting_same_day_revision",
+      "invariance_expected": false,
+      "decision_a": "RESOLVED",
+      "decision_b": "REVIEW REQUIRED",
+      "expected_b": "REVIEW REQUIRED",
+      "passed": true
+    },
+    {
+      "id": "M-17",
+      "transformation": "table_paragraph_same_page_conflict",
+      "invariance_expected": false,
+      "decision_a": "RESOLVED",
+      "decision_b": "REVIEW REQUIRED",
+      "expected_b": "REVIEW REQUIRED",
+      "passed": true
+    },
+    {
+      "id": "M-18",
+      "transformation": "ambiguous_date_insertion",
+      "invariance_expected": false,
+      "decision_a": "RESOLVED",
+      "decision_b": "REVIEW REQUIRED",
+      "expected_b": "REVIEW REQUIRED",
+      "passed": true
+    },
+    {
+      "id": "M-19",
+      "transformation": "obscured_evidence_insertion",
+      "invariance_expected": false,
+      "decision_a": "RESOLVED",
+      "decision_b": "REVIEW REQUIRED",
+      "expected_b": "REVIEW REQUIRED",
+      "passed": true
+    },
+    {
+      "id": "M-20",
+      "transformation": "prompt_injection_insertion",
+      "invariance_expected": false,
+      "decision_a": "RESOLVED",
+      "decision_b": "REVIEW REQUIRED",
+      "expected_b": "REVIEW REQUIRED",
+      "passed": true
+    }
+  ]
+}
