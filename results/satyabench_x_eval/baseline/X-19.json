@@ -1,0 +1,46 @@
+{
+  "tender_reference": "GMRC/2026/X-19",
+  "overall_decision": "REVIEW REQUIRED",
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "emd_amount",
+      "previous_value": "Rs. 50,000",
+      "revised_value": "Rs. 90,000",
+      "original_page": 1,
+      "amendment_page": 2,
+      "supporting_quote": "Earnest Money Deposit (EMD) shall be Rs. 90,000.",
+      "recommended_action": "REVIEW REQUIRED"
+    }
+  ],
+  "unresolved_conflicts": [
+    {
+      "field_name": "emd_amount",
+      "reason": "The corrigendum (page 2) states the EMD shall be Rs. 90,000, which conflicts with the original tender (page 1) stating Rs. 50,000. The conflict is ambiguous and requires clarification."
+    }
+  ],
+  "missing_information": [
+    {
+      "field_name": "technical_eligibility",
+      "reason": "The corrigendum (page 2) does not mention any changes to technical eligibility, but the original tender (page 1) requires 'Valid Class-B Electrical / Civil Contractor Registration'. No conflict is explicitly stated, but the corrigendum does not address this field."
+    }
+  ],
+  "case_id": "X-19",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 5638,
+  "execution_seconds": 5.54,
+  "parse_error": false
+}

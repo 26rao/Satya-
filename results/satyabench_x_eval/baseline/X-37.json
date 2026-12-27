@@ -1,0 +1,31 @@
+{
+  "tender_reference": "IPT/2026/X-37",
+  "overall_decision": "REVIEW REQUIRED",
+  "current_requirements": {
+    "submission_deadline": null,
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [],
+  "unresolved_conflicts": [],
+  "missing_information": [
+    {
+      "field_name": "Bid Submission Deadline",
+      "reason": "NOT SPECIFIED IN THIS NOTICE — TO BE CHECKED"
+    }
+  ],
+  "case_id": "X-37",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 2999,
+  "execution_seconds": 3.68,
+  "parse_error": false
+}

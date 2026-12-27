@@ -1,0 +1,16 @@
+{
+  "case_id": "X-20",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 5830,
+  "execution_seconds": 8.02,
+  "parse_error": true,
+  "error_detail": "Expecting ',' delimiter: line 1 column 2002 (char 2001)",
+  "overall_decision": "PARSE_ERROR",
+  "current_requirements": {},
+  "confirmed_amendments": [],
+  "unresolved_conflicts": [],
+  "missing_information": []
+}

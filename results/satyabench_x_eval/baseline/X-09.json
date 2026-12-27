@@ -1,0 +1,16 @@
+{
+  "case_id": "X-09",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 2770,
+  "execution_seconds": 3.3,
+  "parse_error": true,
+  "error_detail": "Not a JSON object",
+  "overall_decision": "PARSE_ERROR",
+  "current_requirements": {},
+  "confirmed_amendments": [],
+  "unresolved_conflicts": [],
+  "missing_information": []
+}

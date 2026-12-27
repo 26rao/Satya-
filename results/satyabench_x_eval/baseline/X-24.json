@@ -1,0 +1,67 @@
+{
+  "tender_reference": "SDM/2026/X-24",
+  "overall_decision": "REVIEW REQUIRED",
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "emd_amount",
+      "previous_value": "Rs. 50,000",
+      "revised_value": "Rs. 80,000",
+      "original_page": 1,
+      "amendment_page": 2,
+      "supporting_quote": "EMD shall be Rs. 80,000.",
+      "recommended_action": "REVIEW REQUIRED"
+    },
+    {
+      "field_name": "emd_amount",
+      "previous_value": "Rs. 80,000",
+      "revised_value": "Rs. 1,40,000",
+      "original_page": 2,
+      "amendment_page": 3,
+      "supporting_quote": "EMD shall be Rs. 1,40,000.",
+      "recommended_action": "REVIEW REQUIRED"
+    }
+  ],
+  "unresolved_conflicts": [
+    {
+      "field_name": "emd_amount",
+      "reason": "Conflicting EMD amounts across Corrigendum-1 (Rs. 80,000), Corrigendum-2 (Rs. 1,40,000), and the original tender (Rs. 50,000)."
+    },
+    {
+      "field_name": "submission_deadline",
+      "reason": "Corrigendum-1 (Page 2) states 'EMD shall be Rs. 80,000' but does not specify a revised submission deadline, creating ambiguity."
+    },
+    {
+      "field_name": "bid_opening_date",
+      "reason": "Corrigendum-1 (Page 2) states 'EMD shall be Rs. 80,000' but does not specify a revised bid opening date."
+    }
+  ],
+  "missing_information": [
+    {
+      "field_name": "submission_deadline",
+      "reason": "Corrigendum-1 (Page 2) does not provide a revised submission deadline, leaving the original deadline (28 December 2026 at 15:00 hrs) ambiguous."
+    },
+    {
+      "field_name": "bid_opening_date",
+      "reason": "Corrigendum-1 (Page 2) does not provide a revised bid opening date, leaving the original date (29 December 2026 at 11:00 hrs) ambiguous."
+    }
+  ],
+  "case_id": "X-24",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 8277,
+  "execution_seconds": 7.61,
+  "parse_error": false
+}

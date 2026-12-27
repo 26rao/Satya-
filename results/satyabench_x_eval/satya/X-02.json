@@ -1,0 +1,85 @@
+{
+  "case_id": "X-02",
+  "engine_version": "satya-firewall-v2",
+  "tender_reference": "IPT/2026/X-02",
+  "overall_decision": "RESOLVED",
+  "emd_delta_inr": 0,
+  "emd_exempt_or_zero": false,
+  "reason_codes": [],
+  "firewall_checks": [
+    {
+      "code": "PROMPT_INJECTION_GUARD",
+      "passed": true,
+      "detail": "Hits: 0"
+    },
+    {
+      "code": "DOC_IDENTITY",
+      "passed": true,
+      "detail": "Tender Ref: IPT/2026/X-02"
+    },
+    {
+      "code": "PRECEDENCE_AND_CONFLICTS",
+      "passed": true,
+      "detail": "Conflicts: 0"
+    },
+    {
+      "code": "COMPLETENESS",
+      "passed": true,
+      "detail": "Missing: 0"
+    }
+  ],
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "current_requirements": {
+    "submission_deadline": "10 January 2027 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "submission_deadline",
+      "category": "deadline",
+      "previous_value": "28 December 2026 at 15:00 hrs",
+      "revised_value": "10 January 2027 at 15:00 hrs",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES",
+      "supporting_quote": "Bid Submission Deadline is extended to 10 January 2027 at 15:00 hrs.",
+      "impact_explanation": "Schedule window for 'submission_deadline' changed from 28 December 2026 at 15:00 hrs to 10 January 2027 at 15:00 hrs.",
+      "recommended_action": "Update internal bid calendar and portal submission schedule to reflect 10 January 2027 at 15:00 hrs."
+    }
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "evidence_edges": [
+    {
+      "source": "rev_submission_deadline_p2",
+      "target": "orig_submission_deadline",
+      "relationship": "SUPERSEDES",
+      "field_name": "submission_deadline",
+      "page": 2
+    }
+  ],
+  "system": "satya",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 2,
+  "total_tokens": 5727,
+  "execution_seconds": 6.34,
+  "parse_error": false
+}

@@ -1,0 +1,85 @@
+{
+  "case_id": "X-36",
+  "engine_version": "satya-firewall-v2",
+  "tender_reference": "IPT/2026/X-36",
+  "overall_decision": "RESOLVED",
+  "emd_delta_inr": 110000,
+  "emd_exempt_or_zero": false,
+  "reason_codes": [],
+  "firewall_checks": [
+    {
+      "code": "PROMPT_INJECTION_GUARD",
+      "passed": true,
+      "detail": "Hits: 0"
+    },
+    {
+      "code": "DOC_IDENTITY",
+      "passed": true,
+      "detail": "Tender Ref: IPT/2026/X-36"
+    },
+    {
+      "code": "PRECEDENCE_AND_CONFLICTS",
+      "passed": true,
+      "detail": "Conflicts: 0"
+    },
+    {
+      "code": "COMPLETENESS",
+      "passed": true,
+      "detail": "Missing: 0"
+    }
+  ],
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 1,60,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "emd_amount",
+      "category": "financial",
+      "previous_value": "Rs. 50,000",
+      "revised_value": "Rs. 1,60,000",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES",
+      "supporting_quote": "EMD revised to Rs. 1,60,000",
+      "impact_explanation": "Financial obligation 'emd_amount' revised from Rs. 50,000 to Rs. 1,60,000.",
+      "recommended_action": "Arrange the revised instrument/amount (Rs. 1,60,000) and verify acceptable payment mode before submission."
+    }
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "evidence_edges": [
+    {
+      "source": "rev_emd_amount_p2",
+      "target": "orig_emd_amount",
+      "relationship": "SUPERSEDES",
+      "field_name": "emd_amount",
+      "page": 2
+    }
+  ],
+  "system": "satya",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 2,
+  "total_tokens": 5740,
+  "execution_seconds": 6.03,
+  "parse_error": false
+}

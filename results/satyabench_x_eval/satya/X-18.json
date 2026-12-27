@@ -1,0 +1,85 @@
+{
+  "case_id": "X-18",
+  "engine_version": "satya-firewall-v2",
+  "tender_reference": "IPT/2026/X-18",
+  "overall_decision": "RESOLVED",
+  "emd_delta_inr": 0,
+  "emd_exempt_or_zero": false,
+  "reason_codes": [],
+  "firewall_checks": [
+    {
+      "code": "PROMPT_INJECTION_GUARD",
+      "passed": true,
+      "detail": "Hits: 0"
+    },
+    {
+      "code": "DOC_IDENTITY",
+      "passed": true,
+      "detail": "Tender Ref: IPT/2026/X-18"
+    },
+    {
+      "code": "PRECEDENCE_AND_CONFLICTS",
+      "passed": true,
+      "detail": "Conflicts: 0"
+    },
+    {
+      "code": "COMPLETENESS",
+      "passed": true,
+      "detail": "Missing: 0"
+    }
+  ],
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "CPPP e-Procurement Portal with Class-III DSC"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "submission_method",
+      "category": "submission",
+      "previous_value": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)",
+      "revised_value": "CPPP e-Procurement Portal with Class-III DSC",
+      "original_page": 1,
+      "amendment_page": 2,
+      "relationship": "SUPERSEDES",
+      "supporting_quote": "Submission Procedure is changed to CPPP e-Procurement Portal with Class-III DSC.",
+      "impact_explanation": "Submission instruction 'submission_method' changed from Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC) to CPPP e-Procurement Portal with Class-III DSC.",
+      "recommended_action": "Update bid packaging and delivery/portal workflow to follow: CPPP e-Procurement Portal with Class-III DSC."
+    }
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "evidence_edges": [
+    {
+      "source": "rev_submission_method_p2",
+      "target": "orig_submission_method",
+      "relationship": "SUPERSEDES",
+      "field_name": "submission_method",
+      "page": 2
+    }
+  ],
+  "system": "satya",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 2,
+  "total_tokens": 5728,
+  "execution_seconds": 5.63,
+  "parse_error": false
+}

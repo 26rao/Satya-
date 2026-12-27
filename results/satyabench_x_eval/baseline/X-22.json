@@ -1,0 +1,45 @@
+{
+  "tender_reference": "SDM/2026/X-22",
+  "overall_decision": "REVIEW REQUIRED",
+  "current_requirements": {
+    "submission_deadline": "09 Jan 2027",
+    "bid_opening_date": null,
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "3%",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "confirmed_amendments": [
+    {
+      "field_name": "submission_deadline",
+      "previous_value": "28 December 2026 at 15:00 hrs",
+      "revised_value": "09 Jan 2027",
+      "original_page": 1,
+      "amendment_page": 2,
+      "supporting_quote": "Submission Deadline extended to 09 Jan 2027.",
+      "recommended_action": "REVIEW REQUIRED"
+    },
+    {
+      "field_name": "performance_security",
+      "previous_value": "5% of contract value",
+      "revised_value": "3%",
+      "original_page": 1,
+      "amendment_page": 3,
+      "supporting_quote": "Performance Security revised to 3%; earlier deadline unchanged.",
+      "recommended_action": "REVIEW REQUIRED"
+    }
+  ],
+  "unresolved_conflicts": [],
+  "missing_information": [],
+  "case_id": "X-22",
+  "system": "baseline",
+  "provenance": "official_api_export",
+  "model": "patram1.5-7B",
+  "model_calls": 1,
+  "total_tokens": 7993,
+  "execution_seconds": 6.16,
+  "parse_error": false
+}
