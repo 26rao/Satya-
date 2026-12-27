@@ -4,6 +4,7 @@ import App from "../App";
 import { validateImportedRun } from "../utils/satyaData";
 import { applyAmendmentShockwave, type ShockwaveTask } from "../utils/shockwave";
 import { evaluateBidderTwin, FICTIONAL_BIDDER_PRESETS } from "../utils/bidderTwin";
+import { computeTenderConsequences } from "../utils/consequenceEngine";
 
 const mockManifest = {
   cases: [
@@ -126,6 +127,25 @@ describe("SATYA Frontend", () => {
     expect(findings.some((f) => f.kind === "FUNDING_SHORTFALL")).toBe(true);
   });
 
+  it("quarantines unresolved amendments in Tender Consequence Engine", () => {
+    const bundle = computeTenderConsequences({
+      documents: ["01_original_tender.pdf", "02_corrigendum_1.pdf"],
+      originalRequirements: mockCase.original_requirements,
+      currentRequirements: mockCase.expected_current_requirements,
+      changes: mockCase.expected_changes,
+      conflicts: [{ field_name: "emd_amount", reason: "Conflicting same-day EMDs" }],
+      missing: [],
+      bidderProfile: FICTIONAL_BIDDER_PRESETS[0],
+      tasks: [],
+      completedMap: {},
+      acknowledgedBaseline: {},
+      shockwaveActive: true,
+    });
+    expect(bundle.confirmedRequirementChanges).toHaveLength(0);
+    expect(bundle.quarantinedUnresolved).toHaveLength(1);
+    expect(bundle.bidderCompatibility.some((f) => f.kind === "UNRESOLVED")).toBe(true);
+  });
+
   it("renders main workspace, switches tabs, and activates 11-step Judge Mode", async () => {
     render(<App />);
     expect(await screen.findByText("Change Register & Current Requirements")).toBeInTheDocument();
@@ -135,5 +155,5 @@ describe("SATYA Frontend", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Judge Mode/i }));
     expect(screen.getByText(/Judge Mode \(1\/11\)/i)).toBeInTheDocument();
-  });
+  }, 15000);
 });

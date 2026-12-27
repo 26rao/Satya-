@@ -12,16 +12,16 @@
 - **Hardened FastAPI Backend (`scripts/api_server.py`):** `/api/health`, `/api/audit/case/{case_id}`, `/api/audit/upload` (`.pdf` + `%PDF-` header + ≤20 MB + 1–8 pages + corrupted/encrypted check + bounded concurrency + rate limiting), and `/api/report/pdf` (ReportLab Bid Readiness PDF).
 - **Supplementary React Workspace (`frontend/`):**
   - Tender Investigation (3-panel PDF viewer, filterable Change Register, Tender Time Machine, Word-level Evidence Redlining).
-  - Change Impact Map (`@xyflow/react` graph, Amendment Shockwave task reopening & history, Bidder Digital Twin, JSON & PDF Bid Readiness Report export).
+  - Tender Consequence Engine & Change Impact Map (`consequenceEngine.ts`, `@xyflow/react` graph, 7-step Evidence-to-Impact Traceability Chain with clickable source-page links, Amendment Shockwave task reopening & history, Bidder Digital Twin, JSON & PDF Bid Readiness Report export).
   - Evidence Lab (before/after comparison slider, Temporal Evidence Graph).
-  - Reliability Observatory (frozen 16-case API evaluation + failure analysis, kept separate from Playground captures).
-  - 11-step Judge Mode (≤3-minute guided journey).
+  - Reliability Observatory (Frozen Held-Out `n=16`, SATYABENCH-X `n=40`, and Native Playground Imports kept strictly separate).
+  - 11-step Judge Mode + Challenge Arena (`DEV-04` Same-Day Conflict, `X-19` Implicit Amendment, `DEV-05` Unrelated Tender Ref, and Live Unfamiliar PDF Upload).
 
 ---
 
 ## 2. Actual Automated Test Counts
-- **Python Unit, Firewall, Metamorphic & API Security Tests (`python -m unittest discover -s tests -v`):** **33/33 passed** (`0.378s`).
-- **Frontend Tests (`cd frontend; npm test`):** **4/4 passed** (Vitest + React Testing Library: import validation, Amendment Shockwave, Bidder Digital Twin, 11-step Judge Mode).
+- **Python Unit, Firewall, Metamorphic & API Security Tests (`python -m unittest discover -s tests -v`):** **33/33 passed**.
+- **Frontend Tests (`cd frontend; npm test`):** **5/5 passed** (Vitest + React Testing Library: import validation, Amendment Shockwave, Bidder Digital Twin, Tender Consequence Engine quarantine, 11-step Judge Mode).
 - **Frontend Production Build (`cd frontend; npm run build`):** `tsc -b && vite build` exited `0`.
 - **Isolated Playwright UI & Screenshot Verification (`scripts/verify_ui_playwright.py`):** Passed at Desktop (`1440×900`) and Mobile (`390×844`) with **0 console errors and 0 page errors**; 5 screenshots saved in `docs/screenshots/`.
 - **Local Deterministic Metamorphic Suite (`results/metamorphic_report.json`):** **20/20 passed** *(deterministic local firewall tests, not model inference)*.

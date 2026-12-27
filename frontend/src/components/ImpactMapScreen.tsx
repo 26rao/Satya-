@@ -5,7 +5,8 @@ import { AlertTriangle, CheckSquare, Download, FileCheck2, History, RotateCcw, S
 import type { ChangeRecord, ChecklistItem, GroundTruthCase, ImportedRunResult } from "../types/satya";
 import { FICTIONAL_BIDDER_PRESETS, type BidderProfile } from "../utils/bidderTwin";
 import { buildChecklist, deriveImpactText, FIELD_LABELS } from "../utils/satyaData";
-import { applyAmendmentShockwave, type ShockwaveTask, type TaskHistoryEntry } from "../utils/shockwave";
+import { computeTenderConsequences } from "../utils/consequenceEngine";
+import { type ShockwaveTask, type TaskHistoryEntry } from "../utils/shockwave";
 import { BidderTwinPanel } from "./BidderTwinPanel";
 
 interface Props {
@@ -73,21 +74,37 @@ export function ImpactMapScreen({ activeCase, importedRun, onJumpToEvidence }: P
     [checklist, activeCase.original_requirements, currentReqs, completed]
   );
 
-  const shockwaveResult = useMemo(() => {
-    if (!shockwaveActive) {
-      return { updatedTasks: baseTasks, newHistory: [] as TaskHistoryEntry[] };
-    }
-    return applyAmendmentShockwave(
+  const consequenceBundle = useMemo(
+    () =>
+      computeTenderConsequences({
+        documents: activeCase.documents,
+        originalRequirements: activeCase.original_requirements,
+        currentRequirements: currentReqs,
+        changes,
+        conflicts,
+        missing,
+        bidderProfile,
+        tasks: baseTasks,
+        completedMap: completed,
+        acknowledgedBaseline: ackBaseline,
+        shockwaveActive,
+      }),
+    [
+      activeCase.documents,
+      activeCase.original_requirements,
+      currentReqs,
+      changes,
+      conflicts,
+      missing,
+      bidderProfile,
       baseTasks,
       completed,
       ackBaseline,
-      changes,
-      conflicts,
-      missing
-    );
-  }, [shockwaveActive, baseTasks, completed, ackBaseline, changes, conflicts, missing]);
+      shockwaveActive,
+    ]
+  );
 
-  const tasks = shockwaveResult.updatedTasks;
+  const tasks = consequenceBundle.updatedTasks;
   const completedCount = tasks.filter((t) => t.status === "completed").length;
   const reopenedCount = tasks.filter((t) => t.status === "reopened").length;
   const flaggedCount = tasks.filter((t) => t.status === "review_flagged").length;
@@ -221,7 +238,7 @@ export function ImpactMapScreen({ activeCase, importedRun, onJumpToEvidence }: P
       unresolved_issues: [...conflicts, ...missing],
       bidder_profile: bidderProfile.name,
       checklist: tasks,
-      history: [...shockwaveResult.newHistory, ...history],
+      history: [...consequenceBundle.newHistory, ...history],
       limitations:
         "Advisory bid readiness report only. Does not constitute official government certification or guaranteed legal eligibility.",
     };
@@ -246,8 +263,9 @@ export function ImpactMapScreen({ activeCase, importedRun, onJumpToEvidence }: P
       bidder_profile: bidderProfile.name,
       checklist: tasks,
     };
+    const apiBase = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "http://127.0.0.1:8000";
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/report/pdf", {
+      const res = await fetch(`${apiBase}/api/report/pdf`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -265,10 +283,47 @@ export function ImpactMapScreen({ activeCase, importedRun, onJumpToEvidence }: P
     }
   };
 
-  const combinedHistory = [...shockwaveResult.newHistory, ...history];
+  const combinedHistory = [...consequenceBundle.newHistory, ...history];
 
   return (
     <div className="space-y-4">
+      {/* Tender Consequence Engine Summary */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="rounded-lg border border-[#263244] bg-[#111827] p-3 text-xs">
+          <div className="text-slate-400">Confirmed Req Changes</div>
+          <div className="mt-1 font-mono text-lg font-semibold text-[#2DD4BF]">
+            {consequenceBundle.confirmedRequirementChanges.length}
+          </div>
+          <div className="text-[11px] text-slate-500">
+            {consequenceBundle.quarantinedUnresolved.length} quarantined
+          </div>
+        </div>
+        <div className="rounded-lg border border-[#263244] bg-[#111827] p-3 text-xs">
+          <div className="text-slate-400">Bidder Compatibility</div>
+          <div className="mt-1 font-mono text-lg font-semibold text-[#34D399]">
+            {consequenceBundle.bidderCompatibility.filter((f) => f.kind === "COMPATIBLE").length}/
+            {consequenceBundle.bidderCompatibility.length}
+          </div>
+          <div className="text-[11px] text-slate-500">Checks vs confirmed reqs</div>
+        </div>
+        <div className="rounded-lg border border-[#263244] bg-[#111827] p-3 text-xs">
+          <div className="text-slate-400">Actual Financial Shortfall</div>
+          <div className="mt-1 font-mono text-lg font-semibold text-[#FB7185]">
+            {consequenceBundle.financialShortfalls.length}
+          </div>
+          <div className="text-[11px] text-slate-500">Budget / threshold gaps</div>
+        </div>
+        <div className="rounded-lg border border-[#263244] bg-[#111827] p-3 text-xs">
+          <div className="text-slate-400">Operational Tasks</div>
+          <div className="mt-1 font-mono text-lg font-semibold text-[#FBBF24]">
+            {tasks.length - completedCount} active
+          </div>
+          <div className="text-[11px] text-slate-500">
+            {reopenedCount} reopened · {completedCount} done
+          </div>
+        </div>
+      </div>
+
       {/* Bidder Digital Twin */}
       <BidderTwinPanel
         profile={bidderProfile}
@@ -406,9 +461,30 @@ export function ImpactMapScreen({ activeCase, importedRun, onJumpToEvidence }: P
                                 {item.reopenedReason}
                               </p>
                             )}
-                            <span className="mt-1 inline-block rounded bg-[#111827] px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
-                              TASK STATUS: {item.status.toUpperCase()}
-                            </span>
+                            <div className="mt-1 flex flex-wrap items-center gap-2">
+                              <span className="inline-block rounded bg-[#111827] px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+                                TASK STATUS: {item.status.toUpperCase()}
+                              </span>
+                              {item.evidencePage && (
+                                <span
+                                  role="button"
+                                  tabIndex={0}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onJumpToEvidence(item.field_name, item.evidencePage ?? 1);
+                                  }}
+                                  onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                      e.stopPropagation();
+                                      onJumpToEvidence(item.field_name, item.evidencePage ?? 1);
+                                    }
+                                  }}
+                                  className="rounded border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#2DD4BF] hover:bg-[#2DD4BF]/20"
+                                >
+                                  Source Evidence (P{item.evidencePage})
+                                </span>
+                              )}
+                            </div>
                           </div>
                         </button>
                       );
@@ -417,6 +493,30 @@ export function ImpactMapScreen({ activeCase, importedRun, onJumpToEvidence }: P
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {consequenceBundle.traceabilityChains.length > 0 && (
+          <div className="mt-4 rounded-md border border-[#263244] bg-[#090D14] p-3">
+            <h3 className="mb-2 text-xs font-semibold text-slate-300">
+              Evidence-to-Impact Traceability Chain
+            </h3>
+            <div className="space-y-2 text-[11px]">
+              {consequenceBundle.traceabilityChains.map((tr, i) => (
+                <div key={i} className="rounded border border-[#263244] bg-[#111827] p-2.5">
+                  <div className="font-mono text-[#2DD4BF]">
+                    {tr.sourceDocument} (P{tr.page ?? "?"}) → "{tr.extractedClaim ?? "No quote"}"
+                  </div>
+                  <div className="mt-1 text-slate-300">
+                    {tr.previousRequirement ?? "unspecified"} →{" "}
+                    <span className="font-semibold text-[#34D399]">{tr.revisedRequirement}</span>
+                  </div>
+                  <div className="mt-1 text-slate-400">
+                    Impact: {tr.bidderImpact} | Action: {tr.recommendedAction}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 

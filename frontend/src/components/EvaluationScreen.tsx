@@ -34,6 +34,8 @@ export function EvaluationScreen({
   const fileRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [apiEval, setApiEval] = useState<EvaluationSummary | null>(null);
+  const [xEval, setXEval] = useState<EvaluationSummary | null>(null);
+  const [suiteMode, setSuiteMode] = useState<"frozen_16" | "satyabench_x" | "playground">("frozen_16");
   const [frozenManifest, setFrozenManifest] = useState<FrozenManifest | null>(null);
   const [showFailureDetail, setShowFailureDetail] = useState<boolean>(false);
 
@@ -41,6 +43,10 @@ export function EvaluationScreen({
     fetch("/results/api_evaluation_summary.json")
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => d && setApiEval(d as EvaluationSummary))
+      .catch(() => {});
+    fetch("/results/satyabench_x_summary.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && setXEval(d as EvaluationSummary))
       .catch(() => {});
     fetch("/results/frozen_eval_manifest.json")
       .then((r) => (r.ok ? r.json() : null))
@@ -67,9 +73,9 @@ export function EvaluationScreen({
     }
   };
 
-  // Prefer explicitly imported Playground evaluation if present, else display frozen API held-out evaluation
-  const activeSummary = evaluation ?? apiEval;
-  const isPlayground = Boolean(evaluation);
+  const activeSummary =
+    suiteMode === "playground" ? evaluation : suiteMode === "satyabench_x" ? xEval : apiEval;
+  const isPlayground = suiteMode === "playground";
   const satya = activeSummary?.satya ?? activeSummary?.system ?? null;
   const baseline = activeSummary?.baseline ?? null;
   const hasResults = Boolean((satya && satya.cases_evaluated > 0) || importedRuns.length > 0);
@@ -114,6 +120,29 @@ export function EvaluationScreen({
           <p className="mt-1 text-xs text-slate-400">
             API evaluation is supplementary and kept strictly separate from native BharatGen Playground evaluation.
           </p>
+          <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+            <button
+              type="button"
+              onClick={() => setSuiteMode("frozen_16")}
+              className={`rounded px-2 py-0.5 border ${suiteMode === "frozen_16" ? "border-[#2DD4BF] bg-[#2DD4BF]/15 text-[#2DD4BF]" : "border-[#263244] bg-[#090D14] text-slate-400"}`}
+            >
+              Frozen Held-Out (16)
+            </button>
+            <button
+              type="button"
+              onClick={() => setSuiteMode("satyabench_x")}
+              className={`rounded px-2 py-0.5 border ${suiteMode === "satyabench_x" ? "border-[#2DD4BF] bg-[#2DD4BF]/15 text-[#2DD4BF]" : "border-[#263244] bg-[#090D14] text-slate-400"}`}
+            >
+              SATYABENCH-X (40)
+            </button>
+            <button
+              type="button"
+              onClick={() => setSuiteMode("playground")}
+              className={`rounded px-2 py-0.5 border ${suiteMode === "playground" ? "border-[#2DD4BF] bg-[#2DD4BF]/15 text-[#2DD4BF]" : "border-[#263244] bg-[#090D14] text-slate-400"}`}
+            >
+              Native Playground Imports
+            </button>
+          </div>
         </div>
 
         <div>

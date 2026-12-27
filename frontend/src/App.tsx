@@ -39,19 +39,21 @@ export default function App() {
   const [apiOnline, setApiOnline] = useState<boolean>(false);
   const [apiBusy, setApiBusy] = useState<boolean>(false);
 
+  const apiBase = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "http://127.0.0.1:8000";
+
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/health")
+    fetch(`${apiBase}/api/health`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => setApiOnline(Boolean(d?.patram_configured)))
       .catch(() => setApiOnline(false));
-  }, []);
+  }, [apiBase]);
 
   const runLiveAudit = async () => {
     if (!selectedCaseId || apiBusy) return;
     setApiBusy(true);
     setLoadError(null);
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/audit/case/${selectedCaseId}`, {
+      const res = await fetch(`${apiBase}/api/audit/case/${selectedCaseId}`, {
         method: "POST",
       });
       if (!res.ok) throw new Error(`API audit failed (${res.status})`);
@@ -87,6 +89,30 @@ export default function App() {
       })
       .catch((err) => setLoadError(err instanceof Error ? err.message : "Failed to load case"));
   }, [selectedCaseId]);
+
+  const uploadLivePdf = async (file: File) => {
+    setApiBusy(true);
+    setLoadError(null);
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const res = await fetch(`${apiBase}/api/audit/upload`, {
+        method: "POST",
+        body: form,
+      });
+      if (!res.ok) throw new Error(`Upload audit failed (${res.status})`);
+      const run = (await res.json()) as ImportedRunResult;
+      setImportedRuns((prev) => [
+        ...prev.filter((p) => !(p.case_id === run.case_id && p.system !== "baseline")),
+        run,
+      ]);
+      setActiveTab("investigate");
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : "Upload audit failed");
+    } finally {
+      setApiBusy(false);
+    }
+  };
 
   const applyJudgeStep = (idx: number) => {
     const step = JUDGE_STEPS[idx];
@@ -201,6 +227,14 @@ export default function App() {
             stepIndex={judgeStep}
             onStepChange={applyJudgeStep}
             onClose={() => setJudgeMode(false)}
+            onLaunchChallenge={(cid) => {
+              setSelectedCaseId(cid);
+              setActiveTab("investigate");
+              setActivePage(1);
+              setSelectedField(null);
+            }}
+            onUploadPdf={uploadLivePdf}
+            apiOnline={apiOnline}
           />
         )}
 
