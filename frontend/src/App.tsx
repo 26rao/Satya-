@@ -1,32 +1,51 @@
-import React, { useEffect, useState } from "react";
-import { BarChart3, FileSearch, FlaskConical, Network, PlayCircle, ShieldCheck } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  BarChart3,
+  Building2,
+  CheckSquare,
+  ClipboardList,
+  FileSearch,
+  Home,
+  Network,
+  PlayCircle,
+  ShieldCheck,
+} from "lucide-react";
+import { ActionChecklistScreen } from "./components/ActionChecklistScreen";
+import { BidderTwinPanel } from "./components/BidderTwinPanel";
 import { EvaluationScreen } from "./components/EvaluationScreen";
-import { EvidenceLabScreen } from "./components/EvidenceLabScreen";
 import { ImpactMapScreen } from "./components/ImpactMapScreen";
 import { InvestigationScreen } from "./components/InvestigationScreen";
 import { JUDGE_STEPS, JudgeModeBar } from "./components/JudgeModeBar";
+import { OverviewScreen } from "./components/OverviewScreen";
+import { TenderSummaryScreen } from "./components/TenderSummaryScreen";
 import type {
   CaseManifestEntry,
   EvaluationSummary,
   GroundTruthCase,
   ImportedRunResult,
 } from "./types/satya";
-import { fetchGroundTruth, fetchManifest } from "./utils/satyaData";
+import { FICTIONAL_BIDDER_PRESETS, type BidderProfile } from "./utils/bidderTwin";
+import { computeTenderConsequences } from "./utils/consequenceEngine";
+import { buildChecklist, fetchGroundTruth, fetchManifest } from "./utils/satyaData";
+import type { ShockwaveTask, TaskHistoryEntry } from "./utils/shockwave";
 
-type TabId = "investigate" | "impact" | "lab" | "eval";
+type TabId = "overview" | "summary" | "review" | "impact" | "checklist" | "map" | "eval";
 
 const TABS: Array<{ id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }> = [
-  { id: "investigate", label: "Tender Investigation", icon: FileSearch },
-  { id: "impact", label: "Change Impact Map", icon: Network },
-  { id: "lab", label: "Evidence Lab", icon: FlaskConical },
-  { id: "eval", label: "Evaluation", icon: BarChart3 },
+  { id: "overview", label: "Overview", icon: Home },
+  { id: "summary", label: "Tender Summary", icon: ClipboardList },
+  { id: "review", label: "Document Review", icon: FileSearch },
+  { id: "impact", label: "Business Impact", icon: Building2 },
+  { id: "checklist", label: "Action Checklist", icon: CheckSquare },
+  { id: "map", label: "Impact Map", icon: Network },
+  { id: "eval", label: "Accuracy & Testing", icon: BarChart3 },
 ];
 
 export default function App() {
   const [manifest, setManifest] = useState<CaseManifestEntry[]>([]);
   const [selectedCaseId, setSelectedCaseId] = useState<string>("DEV-03");
   const [activeCase, setActiveCase] = useState<GroundTruthCase | null>(null);
-  const [activeTab, setActiveTab] = useState<TabId>("investigate");
+  const [activeTab, setActiveTab] = useState<TabId>("overview");
   const [activePage, setActivePage] = useState<number>(1);
   const [selectedField, setSelectedField] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -39,7 +58,15 @@ export default function App() {
   const [apiOnline, setApiOnline] = useState<boolean>(false);
   const [apiBusy, setApiBusy] = useState<boolean>(false);
 
-  const apiBase = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "http://127.0.0.1:8000";
+  const [bidderProfile, setBidderProfile] = useState<BidderProfile>(FICTIONAL_BIDDER_PRESETS[0]);
+  const [completed, setCompleted] = useState<Record<string, boolean>>({});
+  const [ackBaseline, setAckBaseline] = useState<Record<string, string | null>>({});
+  const [shockwaveActive, setShockwaveActive] = useState<boolean>(false);
+  const [taskHistory, setTaskHistory] = useState<TaskHistoryEntry[]>([]);
+
+  const apiBase =
+    (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ??
+    "http://127.0.0.1:8000";
 
   useEffect(() => {
     fetch(`${apiBase}/api/health`)
@@ -48,14 +75,130 @@ export default function App() {
       .catch(() => setApiOnline(false));
   }, [apiBase]);
 
+  useEffect(() => {
+    fetchManifest()
+      .then((cases) => setManifest(cases))
+      .catch((err) => setLoadError(err instanceof Error ? err.message : "Failed to load manifest"));
+  }, []);
+
+  useEffect(() => {
+    if (!selectedCaseId) return;
+    fetchGroundTruth(selectedCaseId)
+      .then((gt) => {
+        setActiveCase(gt);
+        setLoadError(null);
+        try {
+          const saved = localStorage.getItem(`satya_checklist_${gt.case_id}`);
+          setCompleted(saved ? JSON.parse(saved) : {});
+        } catch {
+          setCompleted({});
+        }
+        setAckBaseline({});
+        setShockwaveActive(false);
+        setTaskHistory([]);
+      })
+      .catch((err) => setLoadError(err instanceof Error ? err.message : "Failed to load case"));
+  }, [selectedCaseId]);
+
+  const satyaRun =
+    importedRuns.find((r) => r.case_id === selectedCaseId && r.system !== "baseline") ?? null;
+
+  const changes = satyaRun ? satyaRun.confirmed_amendments : activeCase?.expected_changes ?? [];
+  const conflicts = satyaRun ? satyaRun.unresolved_conflicts : activeCase?.expected_conflicts ?? [];
+  const missing = satyaRun ? satyaRun.missing_information : activeCase?.expected_missing ?? [];
+  const currentReqs = satyaRun
+    ? satyaRun.current_requirements
+    : activeCase?.expected_current_requirements ?? {};
+
+  const baseTasks: ShockwaveTask[] = useMemo(() => {
+    if (!activeCase) return [];
+    return buildChecklist(activeCase, satyaRun).map((item) => ({
+      id: item.id,
+      field_name: item.field_name,
+      group: item.group,
+      title: item.action,
+      baselineValue: activeCase.original_requirements[item.field_name] ?? null,
+      effectiveValue: currentReqs[item.field_name] ?? null,
+      status: completed[item.id] ? "completed" : "pending",
+    }));
+  }, [activeCase, satyaRun, currentReqs, completed]);
+
+  const consequenceBundle = useMemo(
+    () =>
+      computeTenderConsequences({
+        documents: activeCase?.documents ?? [],
+        originalRequirements: activeCase?.original_requirements ?? {},
+        currentRequirements: currentReqs,
+        changes,
+        conflicts,
+        missing,
+        bidderProfile,
+        tasks: baseTasks,
+        completedMap: completed,
+        acknowledgedBaseline: ackBaseline,
+        shockwaveActive,
+      }),
+    [
+      activeCase,
+      currentReqs,
+      changes,
+      conflicts,
+      missing,
+      bidderProfile,
+      baseTasks,
+      completed,
+      ackBaseline,
+      shockwaveActive,
+    ]
+  );
+
+  const toggleTask = (task: ShockwaveTask) => {
+    if (!activeCase) return;
+    const nextDone = task.status !== "completed";
+    setCompleted((prev) => {
+      const next = { ...prev, [task.id]: nextDone };
+      try {
+        localStorage.setItem(`satya_checklist_${activeCase.case_id}`, JSON.stringify(next));
+      } catch {
+        // ignore storage quota
+      }
+      return next;
+    });
+    if (nextDone) {
+      setAckBaseline((prev) => ({
+        ...prev,
+        [task.id]: shockwaveActive ? task.effectiveValue : task.baselineValue,
+      }));
+      setTaskHistory((prev) => [
+        {
+          timestamp: new Date().toLocaleTimeString(),
+          taskId: task.id,
+          event: "COMPLETED",
+          detail: `Marked complete: ${task.title}`,
+        },
+        ...prev,
+      ]);
+    }
+  };
+
+  const triggerShockwave = () => {
+    if (!activeCase) return;
+    const acks: Record<string, string | null> = { ...ackBaseline };
+    baseTasks.forEach((t) => {
+      if (completed[t.id] && !(t.id in acks)) {
+        acks[t.id] = activeCase.original_requirements[t.field_name] ?? null;
+      }
+    });
+    setAckBaseline(acks);
+    setShockwaveActive(true);
+  };
+
   const runLiveAudit = async () => {
     if (!selectedCaseId || apiBusy) return;
     setApiBusy(true);
     setLoadError(null);
     try {
-      const res = await fetch(`${apiBase}/api/audit/case/${selectedCaseId}`, {
-        method: "POST",
-      });
+      const res = await fetch(`${apiBase}/api/audit/case/${selectedCaseId}`, { method: "POST" });
       if (!res.ok) throw new Error(`API audit failed (${res.status})`);
       const run = (await res.json()) as ImportedRunResult;
       setImportedRuns((prev) => [
@@ -69,46 +212,26 @@ export default function App() {
     }
   };
 
-  useEffect(() => {
-    fetchManifest()
-      .then((cases) => {
-        setManifest(cases);
-        if (cases.length > 0 && !cases.some((c) => c.case_id === selectedCaseId)) {
-          setSelectedCaseId(cases[0].case_id);
-        }
-      })
-      .catch((err) => setLoadError(err instanceof Error ? err.message : "Failed to load manifest"));
-  }, []);
-
-  useEffect(() => {
-    if (!selectedCaseId) return;
-    fetchGroundTruth(selectedCaseId)
-      .then((gt) => {
-        setActiveCase(gt);
-        setLoadError(null);
-      })
-      .catch((err) => setLoadError(err instanceof Error ? err.message : "Failed to load case"));
-  }, [selectedCaseId]);
-
   const uploadLivePdf = async (file: File) => {
     setApiBusy(true);
     setLoadError(null);
     try {
       const form = new FormData();
       form.append("file", file);
-      const res = await fetch(`${apiBase}/api/audit/upload`, {
-        method: "POST",
-        body: form,
-      });
+      const res = await fetch(`${apiBase}/api/audit/upload`, { method: "POST", body: form });
       if (!res.ok) throw new Error(`Upload audit failed (${res.status})`);
       const run = (await res.json()) as ImportedRunResult;
       setImportedRuns((prev) => [
         ...prev.filter((p) => !(p.case_id === run.case_id && p.system !== "baseline")),
         run,
       ]);
-      setActiveTab("investigate");
+      setActiveTab("summary");
     } catch (err) {
-      setLoadError(err instanceof Error ? err.message : "Upload audit failed");
+      setLoadError(
+        err instanceof Error
+          ? `${err.message}. Start the local FastAPI backend or explore a sample audit.`
+          : "Upload audit failed"
+      );
     } finally {
       setApiBusy(false);
     }
@@ -123,81 +246,47 @@ export default function App() {
     if (step.field !== undefined) setSelectedField(step.field);
   };
 
-  const satyaRun =
-    importedRuns.find((r) => r.case_id === selectedCaseId && r.system !== "baseline") ?? null;
-  const baselineRun =
-    importedRuns.find((r) => r.case_id === selectedCaseId && r.system === "baseline") ?? null;
-
   return (
-    <div className="min-h-screen bg-[#090D14] text-[#F1F5F9]">
-      {/* Top Bar */}
-      <header className="border-b border-[#263244] bg-[#111827]">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[#2DD4BF]/40 bg-[#2DD4BF]/10 text-[#2DD4BF]">
+    <div className="min-h-screen bg-[#FAFAF9] text-[#17212B]">
+      {/* Compact Linear-style Top Header */}
+      <header className="sticky top-0 z-20 border-b border-[#E2E8F0] bg-[#FFFFFF]">
+        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab("overview")}
+            className="flex items-center gap-2.5 text-left"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#183B56] text-white">
               <ShieldCheck className="h-4 w-4" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold tracking-tight">SATYA</span>
-                <span className="rounded border border-[#263244] bg-[#090D14] px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
-                  PATRAM 1.5 WORKSPACE
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-400">
-                Every amendment understood. Every bid requirement accounted for.
-              </p>
+              <div className="text-sm font-semibold tracking-tight text-[#17212B]">SATYA</div>
+              <div className="text-[11px] text-[#64748B]">Tender Amendment Intelligence</div>
             </div>
-          </div>
+          </button>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <label htmlFor="case-select" className="sr-only">
-              Select Tender Case
-            </label>
-            <select
-              id="case-select"
-              value={selectedCaseId}
-              onChange={(e) => {
-                setSelectedCaseId(e.target.value);
-                setActivePage(1);
-                setSelectedField(null);
-              }}
-              className="rounded-md border border-[#263244] bg-[#090D14] px-2.5 py-1.5 text-xs text-slate-200 focus:border-[#2DD4BF] focus:outline-none"
-            >
-              {manifest.map((c) => (
-                <option key={c.case_id} value={c.case_id}>
-                  [{c.split.toUpperCase()}] {c.case_id} — {c.title}
-                </option>
-              ))}
-            </select>
-
-            {apiOnline && (
-              <button
-                type="button"
-                onClick={runLiveAudit}
-                disabled={apiBusy}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#34D399]/40 bg-[#34D399]/15 px-3 py-1.5 text-xs font-medium text-[#34D399] hover:bg-[#34D399]/25 disabled:opacity-50"
-              >
-                {apiBusy ? "Auditing via Patram 1.5..." : "Run Live Patram 1.5 Audit"}
-              </button>
+          <div className="flex items-center gap-2">
+            {activeCase && (
+              <span className="hidden rounded-md border border-[#E2E8F0] bg-[#FAFAF9] px-2.5 py-1 font-mono text-[11px] text-[#64748B] sm:inline-block">
+                {activeCase.tender_reference}
+              </span>
             )}
-
             <button
               type="button"
               onClick={() => {
                 setJudgeMode(true);
                 applyJudgeStep(0);
               }}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#2DD4BF]/40 bg-[#2DD4BF]/15 px-3 py-1.5 text-xs font-medium text-[#2DD4BF] hover:bg-[#2DD4BF]/25"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#183B56]/25 bg-[#183B56]/5 px-3 py-1.5 text-xs font-medium text-[#183B56] hover:bg-[#183B56]/10"
             >
               <PlayCircle className="h-3.5 w-3.5" />
-              Judge Mode
+              Guided Demo
             </button>
           </div>
         </div>
 
-        {/* Navigation Tabs */}
-        <nav className="mx-auto flex max-w-[1440px] gap-1 overflow-x-auto px-4">
+        {/* Navigation */}
+        <nav className="mx-auto flex max-w-[1360px] gap-1 overflow-x-auto px-4">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -206,10 +295,10 @@ export default function App() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 border-b-2 px-3 py-2.5 text-xs font-medium whitespace-nowrap transition ${
+                className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-medium whitespace-nowrap transition ${
                   active
-                    ? "border-[#2DD4BF] text-[#2DD4BF]"
-                    : "border-transparent text-slate-400 hover:text-slate-200"
+                    ? "border-[#183B56] text-[#183B56]"
+                    : "border-transparent text-[#64748B] hover:text-[#17212B]"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -220,8 +309,7 @@ export default function App() {
         </nav>
       </header>
 
-      {/* Main Content */}
-      <main className="mx-auto max-w-[1440px] p-4">
+      <main className="mx-auto max-w-[1360px] p-4 sm:p-6">
         {judgeMode && (
           <JudgeModeBar
             stepIndex={judgeStep}
@@ -229,7 +317,7 @@ export default function App() {
             onClose={() => setJudgeMode(false)}
             onLaunchChallenge={(cid) => {
               setSelectedCaseId(cid);
-              setActiveTab("investigate");
+              setActiveTab("summary");
               setActivePage(1);
               setSelectedField(null);
             }}
@@ -239,12 +327,25 @@ export default function App() {
         )}
 
         {loadError && (
-          <div className="mb-4 rounded-md border border-[#FB7185]/40 bg-[#FB7185]/10 px-4 py-3 text-xs text-[#FB7185]">
+          <div className="mb-4 rounded-lg border border-[#B91C1C]/25 bg-[#B91C1C]/5 px-4 py-3 text-xs text-[#B91C1C]">
             {loadError}
           </div>
         )}
 
-        {activeTab === "eval" ? (
+        {activeTab === "overview" ? (
+          <OverviewScreen
+            manifest={manifest}
+            onUploadPdf={uploadLivePdf}
+            onSelectSample={(cid) => {
+              setSelectedCaseId(cid);
+              setActivePage(1);
+              setSelectedField(null);
+              setActiveTab("summary");
+            }}
+            apiOnline={apiOnline}
+            apiBusy={apiBusy}
+          />
+        ) : activeTab === "eval" ? (
           <EvaluationScreen
             evaluation={evaluation}
             onImportEvaluation={setEvaluation}
@@ -259,10 +360,23 @@ export default function App() {
             importedRuns={importedRuns}
           />
         ) : !activeCase ? (
-          <div className="rounded-lg border border-[#263244] bg-[#111827] p-8 text-center text-xs text-slate-400">
-            Loading SATYABENCH tender bundle...
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-8 text-center text-xs text-[#64748B]">
+            Loading tender bundle...
           </div>
-        ) : activeTab === "investigate" ? (
+        ) : activeTab === "summary" ? (
+          <TenderSummaryScreen
+            activeCase={activeCase}
+            importedRun={satyaRun}
+            onInspectEvidence={(field, page) => {
+              setSelectedField(field);
+              setActivePage(page);
+              setActiveTab("review");
+            }}
+            onRunLiveAudit={runLiveAudit}
+            apiOnline={apiOnline}
+            apiBusy={apiBusy}
+          />
+        ) : activeTab === "review" ? (
           <InvestigationScreen
             activeCase={activeCase}
             importedRun={satyaRun}
@@ -272,25 +386,40 @@ export default function App() {
             onSelectField={setSelectedField}
           />
         ) : activeTab === "impact" ? (
+          <BidderTwinPanel
+            profile={bidderProfile}
+            onChangeProfile={setBidderProfile}
+            originalReqs={activeCase.original_requirements}
+            currentReqs={currentReqs}
+          />
+        ) : activeTab === "checklist" ? (
+          <ActionChecklistScreen
+            activeCase={activeCase}
+            importedRun={satyaRun}
+            bidderProfile={bidderProfile}
+            consequenceBundle={consequenceBundle}
+            changes={changes}
+            conflicts={conflicts}
+            missing={missing}
+            currentReqs={currentReqs}
+            history={taskHistory}
+            onToggleTask={toggleTask}
+            onTriggerShockwave={triggerShockwave}
+            onJumpToEvidence={(field, page) => {
+              setSelectedField(field);
+              setActivePage(page);
+              setActiveTab("review");
+            }}
+          />
+        ) : (
           <ImpactMapScreen
             activeCase={activeCase}
             importedRun={satyaRun}
             onJumpToEvidence={(field, page) => {
               setSelectedField(field);
               setActivePage(page);
-              setActiveTab("investigate");
+              setActiveTab("review");
             }}
-          />
-        ) : (
-          <EvidenceLabScreen
-            manifest={manifest}
-            activeCase={activeCase}
-            onSelectCase={(cid) => {
-              setSelectedCaseId(cid);
-              setActivePage(1);
-            }}
-            satyaRun={satyaRun}
-            baselineRun={baselineRun}
           />
         )}
       </main>

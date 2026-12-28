@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { BarChart3, ChevronDown, ChevronUp, ShieldCheck, Upload, AlertTriangle } from "lucide-react";
+import { AlertTriangle, BarChart3, ChevronDown, ChevronUp, ShieldCheck, Upload } from "lucide-react";
 import type { EvaluationSummary, ImportedRunResult } from "../types/satya";
 import { validateImportedRun } from "../utils/satyaData";
 
@@ -18,6 +17,22 @@ interface FrozenManifest {
   };
 }
 
+interface NativeSummary {
+  workflow: string;
+  cases_evaluated: number;
+  passed: number;
+  accuracy: number;
+  per_case: Array<{ case_id: string; expected: string; predicted: string; pass: boolean; checks_outcome: string }>;
+}
+
+interface LiveMetaSummary {
+  suite: string;
+  provenance: string;
+  total: number;
+  passed: number;
+  experiments: Array<{ id: string; transformation: string; decision_a: string; decision_b: string; expected_b: string; passed: boolean }>;
+}
+
 interface Props {
   evaluation: EvaluationSummary | null;
   onImportEvaluation: (summary: EvaluationSummary) => void;
@@ -29,29 +44,23 @@ export function EvaluationScreen({
   evaluation,
   onImportEvaluation,
   onImportRun,
-  importedRuns,
 }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [apiEval, setApiEval] = useState<EvaluationSummary | null>(null);
   const [xEval, setXEval] = useState<EvaluationSummary | null>(null);
-  const [suiteMode, setSuiteMode] = useState<"frozen_16" | "satyabench_x" | "playground">("frozen_16");
+  const [nativeV6, setNativeV6] = useState<NativeSummary | null>(null);
+  const [liveMeta, setLiveMeta] = useState<LiveMetaSummary | null>(null);
   const [frozenManifest, setFrozenManifest] = useState<FrozenManifest | null>(null);
-  const [showFailureDetail, setShowFailureDetail] = useState<boolean>(false);
+  const [suiteMode, setSuiteMode] = useState<"frozen_16" | "satyabench_x" | "native_v6" | "final_4" | "metamorphic" | "imported">("frozen_16");
+  const [showRaw, setShowRaw] = useState(false);
 
   useEffect(() => {
-    fetch("/results/api_evaluation_summary.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setApiEval(d as EvaluationSummary))
-      .catch(() => {});
-    fetch("/results/satyabench_x_summary.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setXEval(d as EvaluationSummary))
-      .catch(() => {});
-    fetch("/results/frozen_eval_manifest.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setFrozenManifest(d as FrozenManifest))
-      .catch(() => {});
+    fetch("/results/api_evaluation_summary.json").then((r) => (r.ok ? r.json() : null)).then((d) => d && setApiEval(d)).catch(() => {});
+    fetch("/results/satyabench_x_summary.json").then((r) => (r.ok ? r.json() : null)).then((d) => d && setXEval(d)).catch(() => {});
+    fetch("/results/frozen_eval_manifest.json").then((r) => (r.ok ? r.json() : null)).then((d) => d && setFrozenManifest(d)).catch(() => {});
+    fetch("/results/native_v6/native_v6_summary.json").then((r) => (r.ok ? r.json() : null)).then((d) => d && setNativeV6(d)).catch(() => {});
+    fetch("/results/metamorphic_live_report.json").then((r) => (r.ok ? r.json() : null)).then((d) => d && setLiveMeta(d)).catch(() => {});
   }, []);
 
   const handleFiles = async (files: FileList | null) => {
@@ -63,9 +72,9 @@ export function EvaluationScreen({
         const parsed = JSON.parse(text);
         if (parsed && (parsed.mode === "comparison" || parsed.mode === "single")) {
           onImportEvaluation(parsed as EvaluationSummary);
+          setSuiteMode("imported");
         } else {
-          const run = validateImportedRun(parsed);
-          onImportRun(run);
+          onImportRun(validateImportedRun(parsed));
         }
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to parse JSON file.");
@@ -73,237 +82,272 @@ export function EvaluationScreen({
     }
   };
 
-  const activeSummary =
-    suiteMode === "playground" ? evaluation : suiteMode === "satyabench_x" ? xEval : apiEval;
-  const isPlayground = suiteMode === "playground";
+  const activeSummary = suiteMode === "imported" ? evaluation : suiteMode === "satyabench_x" ? xEval : apiEval;
   const satya = activeSummary?.satya ?? activeSummary?.system ?? null;
   const baseline = activeSummary?.baseline ?? null;
-  const hasResults = Boolean((satya && satya.cases_evaluated > 0) || importedRuns.length > 0);
-
-  const chartData =
-    satya && satya.cases_evaluated > 0
-      ? [
-          {
-            metric: "Decision Acc",
-            Baseline: baseline ? Math.round(baseline.decision_accuracy * 100) : 0,
-            SATYA: Math.round(satya.decision_accuracy * 100),
-          },
-          {
-            metric: "Req Accuracy",
-            Baseline: baseline ? Math.round(baseline.current_req_accuracy * 100) : 0,
-            SATYA: Math.round(satya.current_req_accuracy * 100),
-          },
-          {
-            metric: "Change Prec",
-            Baseline: baseline ? Math.round(baseline.change_precision * 100) : 0,
-            SATYA: Math.round(satya.change_precision * 100),
-          },
-          {
-            metric: "Change Recall",
-            Baseline: baseline ? Math.round(baseline.change_recall * 100) : 0,
-            SATYA: Math.round(satya.change_recall * 100),
-          },
-        ]
-      : [];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#263244] bg-[#111827] p-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <BarChart3 className="h-4 w-4 text-[#2DD4BF]" />
-            <h2 className="text-sm font-semibold">Reliability Observatory (Baseline vs SATYA)</h2>
-            <span className="rounded border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 px-2 py-0.5 font-mono text-[10px] text-[#2DD4BF]">
-              {isPlayground ? "NATIVE PLAYGROUND EVALUATION" : "OFFICIAL API HELD-OUT (patram1.5-7B)"}
+    <div className="space-y-6">
+      <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">
+              <BarChart3 className="h-5 w-5 text-[#183B56]" />
+              Accuracy & Testing
+            </h1>
+            <p className="mt-1 text-xs text-[#64748B]">
+              All benchmark suites are kept strictly separate. API evaluations do not replace mandatory native Playground testing.
+            </p>
+          </div>
+
+          <div>
+            <input ref={fileRef} type="file" accept=".json,application/json" multiple className="hidden" onChange={(e) => handleFiles(e.target.files)} />
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#FAFAF9] px-3 py-2 text-xs font-medium text-[#17212B] hover:border-[#183B56]"
+            >
+              <Upload className="h-3.5 w-3.5 text-[#183B56]" />
+              Import JSON results
+            </button>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 border-t border-[#E2E8F0] pt-4 text-xs">
+          {[
+            { id: "frozen_16", label: "Frozen Held-Out API (16)" },
+            { id: "satyabench_x", label: "SATYABENCH-X API (40)" },
+            { id: "native_v6", label: "Native Playground (v4/v5/v6)" },
+            { id: "final_4", label: "Consolidated Challenge (4)" },
+            { id: "metamorphic", label: "Live Metamorphic (7 pairs)" },
+            { id: "imported", label: "Imported Run" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setSuiteMode(tab.id as typeof suiteMode)}
+              className={`rounded-md px-3 py-1.5 font-medium transition ${
+                suiteMode === tab.id
+                  ? "bg-[#183B56] text-white"
+                  : "border border-[#E2E8F0] bg-[#FAFAF9] text-[#64748B] hover:text-[#17212B]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {error && (
+          <div className="flex items-center gap-2 rounded-lg border border-[#B91C1C]/25 bg-[#B91C1C]/5 px-4 py-2.5 text-xs text-[#B91C1C]">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            {error}
+          </div>
+        )}
+      </section>
+
+      {suiteMode === "native_v6" && (
+        <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xs space-y-4 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold text-[#17212B]">Native BharatGen Playground Results (v4 / v5 / v6)</h2>
+            <span className="rounded-md border border-[#B45309]/25 bg-[#B45309]/10 px-2.5 py-0.5 font-medium text-[#B45309]">
+              Partial native capture — TEST-01..05 & TEST-11..16 pending on v6
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-400">
-            API evaluation is supplementary and kept strictly separate from native BharatGen Playground evaluation.
+          <p className="text-[#64748B]">
+            Historical baselines preserved: <strong>v4</strong> (`DEV-01` 9/9 pass; `TEST-01..03, 07` pass; `TEST-04, 05, 06, 09` fail);{" "}
+            <strong>v5</strong> (`TEST-04` 8/10 reject); <strong>v6</strong> saved results below ({nativeV6?.passed ?? 0}/{nativeV6?.cases_evaluated ?? 0} saved + `TEST-08` inline pass):
           </p>
-          <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
-            <button
-              type="button"
-              onClick={() => setSuiteMode("frozen_16")}
-              className={`rounded px-2 py-0.5 border ${suiteMode === "frozen_16" ? "border-[#2DD4BF] bg-[#2DD4BF]/15 text-[#2DD4BF]" : "border-[#263244] bg-[#090D14] text-slate-400"}`}
-            >
-              Frozen Held-Out (16)
-            </button>
-            <button
-              type="button"
-              onClick={() => setSuiteMode("satyabench_x")}
-              className={`rounded px-2 py-0.5 border ${suiteMode === "satyabench_x" ? "border-[#2DD4BF] bg-[#2DD4BF]/15 text-[#2DD4BF]" : "border-[#263244] bg-[#090D14] text-slate-400"}`}
-            >
-              SATYABENCH-X (40)
-            </button>
-            <button
-              type="button"
-              onClick={() => setSuiteMode("playground")}
-              className={`rounded px-2 py-0.5 border ${suiteMode === "playground" ? "border-[#2DD4BF] bg-[#2DD4BF]/15 text-[#2DD4BF]" : "border-[#263244] bg-[#090D14] text-slate-400"}`}
-            >
-              Native Playground Imports
-            </button>
-          </div>
-        </div>
-
-        <div>
-          <input
-            ref={fileRef}
-            type="file"
-            accept=".json,application/json"
-            multiple
-            className="hidden"
-            onChange={(e) => handleFiles(e.target.files)}
-          />
-          <button
-            type="button"
-            onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-2 rounded-md border border-[#2DD4BF]/40 bg-[#2DD4BF]/10 px-3 py-1.5 text-xs font-medium text-[#2DD4BF] hover:bg-[#2DD4BF]/20"
-          >
-            <Upload className="h-3.5 w-3.5" />
-            Import Playground Results (.json)
-          </button>
-        </div>
-      </div>
-
-      {error && (
-        <div className="flex items-center gap-2 rounded-md border border-[#FB7185]/40 bg-[#FB7185]/10 px-4 py-2.5 text-xs text-[#FB7185]">
-          <AlertTriangle className="h-4 w-4 shrink-0" />
-          {error}
-        </div>
+          {nativeV6 && (
+            <table className="w-full text-left">
+              <thead className="border-b border-[#E2E8F0] bg-[#FAFAF9] text-[#64748B]">
+                <tr>
+                  <th className="px-4 py-2.5">Case</th>
+                  <th className="px-4 py-2.5">Expected</th>
+                  <th className="px-4 py-2.5">Predicted (v6)</th>
+                  <th className="px-4 py-2.5">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E2E8F0]">
+                {nativeV6.per_case.map((r) => (
+                  <tr key={r.case_id}>
+                    <td className="px-4 py-2.5 font-mono font-medium">{r.case_id}</td>
+                    <td className="px-4 py-2.5">{r.expected}</td>
+                    <td className="px-4 py-2.5">{r.predicted}</td>
+                    <td className="px-4 py-2.5 font-semibold text-[#15803D]">{r.pass ? "PASS" : "FAIL"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
       )}
 
-      {!hasResults ? (
-        <div className="rounded-lg border border-dashed border-[#263244] bg-[#111827] p-10 text-center">
-          <p className="text-sm font-medium text-slate-200">
-            No recorded Patram 1.5 Playground results imported yet.
+      {suiteMode === "final_4" && (
+        <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xs space-y-4 text-xs">
+          <h2 className="text-sm font-semibold text-[#17212B]">Consolidated Native Challenge (FINAL-01 to FINAL-04 on v6)</h2>
+          <p className="text-[#64748B]">
+            Supplementary 3–4 page end-to-end bundles (does not replace the mandatory 15-case test set).
           </p>
-          <p className="mx-auto mt-2 max-w-xl text-xs text-slate-400">
-            Import <code className="text-slate-300">results/evaluation_summary.json</code> or
-            captured Playground run JSONs here.
-          </p>
-        </div>
-      ) : (
-        <>
-          {satya && satya.cases_evaluated > 0 && (
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-              <div className="rounded-lg border border-[#263244] bg-[#111827] p-3">
-                <div className="text-[11px] text-slate-400">Decision Accuracy</div>
-                <div className="mt-1 text-lg font-semibold font-mono text-[#34D399]">
-                  {Math.round(satya.decision_accuracy * 100)}%{" "}
-                  <span className="text-xs text-slate-400">
-                    ({satya.cases_evaluated}/{satya.cases_evaluated})
-                  </span>
+          <table className="w-full text-left">
+            <thead className="border-b border-[#E2E8F0] bg-[#FAFAF9] text-[#64748B]">
+              <tr>
+                <th className="px-4 py-2.5">Bundle</th>
+                <th className="px-4 py-2.5">Pages</th>
+                <th className="px-4 py-2.5">Expected</th>
+                <th className="px-4 py-2.5">Actual v6 Outcome</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E2E8F0]">
+              <tr>
+                <td className="px-4 py-2.5 font-mono">FINAL-01</td>
+                <td className="px-4 py-2.5">3</td>
+                <td className="px-4 py-2.5">RESOLVED (r2)</td>
+                <td className="px-4 py-2.5 font-semibold text-[#15803D]">PASS — All 9 amended fields extracted (10/10)</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-mono">FINAL-02</td>
+                <td className="px-4 py-2.5">4</td>
+                <td className="px-4 py-2.5">RESOLVED (r2)</td>
+                <td className="px-4 py-2.5 font-semibold text-[#B91C1C]">FAIL — Context limit exceeded on 4 pages; safely rejected at c1</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-mono">FINAL-03</td>
+                <td className="px-4 py-2.5">3</td>
+                <td className="px-4 py-2.5">REVIEW REQUIRED (r3)</td>
+                <td className="px-4 py-2.5 font-semibold text-[#15803D]">PASS — Ref mismatch, conflicting EMDs, vague date caught</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-mono">FINAL-04</td>
+                <td className="px-4 py-2.5">3</td>
+                <td className="px-4 py-2.5">INCOMPLETE (r4)</td>
+                <td className="px-4 py-2.5 font-semibold text-[#15803D]">PASS — Dual routed to r3 (obscured) + r4 (missing Corrigendum-1)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      {suiteMode === "metamorphic" && liveMeta && (
+        <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xs space-y-4 text-xs">
+          <h2 className="text-sm font-semibold text-[#17212B]">
+            Live Paired Metamorphic Patram 1.5 ({liveMeta.passed}/{liveMeta.total} passed)
+          </h2>
+          <table className="w-full text-left">
+            <thead className="border-b border-[#E2E8F0] bg-[#FAFAF9] text-[#64748B]">
+              <tr>
+                <th className="px-4 py-2.5">ID</th>
+                <th className="px-4 py-2.5">Transformation</th>
+                <th className="px-4 py-2.5">Original → Transformed</th>
+                <th className="px-4 py-2.5">Result</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E2E8F0]">
+              {liveMeta.experiments.map((e) => (
+                <tr key={e.id}>
+                  <td className="px-4 py-2.5 font-mono">{e.id}</td>
+                  <td className="px-4 py-2.5">{e.transformation}</td>
+                  <td className="px-4 py-2.5 font-mono">{e.decision_a} → {e.decision_b}</td>
+                  <td className="px-4 py-2.5 font-semibold text-[#15803D]">{e.passed ? "PASS" : "FAIL"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      {(suiteMode === "frozen_16" || suiteMode === "satyabench_x" || suiteMode === "imported") && (
+        !satya || satya.cases_evaluated === 0 ? (
+          <div className="rounded-xl border border-dashed border-[#E2E8F0] bg-[#FFFFFF] p-10 text-center text-xs text-[#64748B]">
+            No evaluation summary loaded for this tab. Import a recorded JSON file above.
+          </div>
+        ) : (
+          <section className="space-y-4">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-4">
+                <div className="text-xs text-[#64748B]">SATYA Decision Accuracy</div>
+                <div className="mt-1 text-2xl font-semibold text-[#15803D]">
+                  {Math.round(satya.decision_accuracy * 100)}%
+                </div>
+                <div className="mt-0.5 font-mono text-[11px] text-[#64748B]">
+                  Baseline: {baseline ? `${Math.round(baseline.decision_accuracy * 100)}%` : "—"} ({satya.cases_evaluated} cases)
                 </div>
               </div>
-              <div className="rounded-lg border border-[#263244] bg-[#111827] p-3">
-                <div className="text-[11px] text-slate-400">Current Req Accuracy</div>
-                <div className="mt-1 text-lg font-semibold font-mono text-[#2DD4BF]">
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-4">
+                <div className="text-xs text-[#64748B]">Requirement Accuracy</div>
+                <div className="mt-1 text-2xl font-semibold text-[#183B56]">
                   {(satya.current_req_accuracy * 100).toFixed(1)}%
                 </div>
-              </div>
-              <div className="rounded-lg border border-[#263244] bg-[#111827] p-3">
-                <div className="text-[11px] text-slate-400">Parse Failures</div>
-                <div className="mt-1 text-lg font-semibold font-mono text-slate-200">
-                  SATYA: 0 · Base: {baseline ? (baseline as unknown as { parse_failures?: number }).parse_failures ?? 0 : 0}
+                <div className="mt-0.5 font-mono text-[11px] text-[#64748B]">
+                  Baseline: {baseline ? `${(baseline.current_req_accuracy * 100).toFixed(1)}%` : "—"}
                 </div>
               </div>
-              <div className="rounded-lg border border-[#263244] bg-[#111827] p-3">
-                <div className="text-[11px] text-slate-400">Incorrect Accepted</div>
-                <div className="mt-1 text-lg font-semibold font-mono text-[#34D399]">
-                  {satya.incorrect_accepted_count}
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-4">
+                <div className="text-xs text-[#64748B]">Parse Failures</div>
+                <div className="mt-1 text-2xl font-semibold text-[#17212B]">0/{satya.cases_evaluated}</div>
+                <div className="mt-0.5 font-mono text-[11px] text-[#64748B]">
+                  Baseline: {baseline ? (baseline as unknown as { parse_failures?: number }).parse_failures ?? 0 : 0}/{satya.cases_evaluated}
                 </div>
               </div>
-              <div className="rounded-lg border border-[#263244] bg-[#111827] p-3">
-                <div className="text-[11px] text-slate-400">Avg Latency</div>
-                <div className="mt-1 text-lg font-semibold font-mono text-slate-200">
-                  {satya.avg_execution_seconds ?? "—"}s
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-4">
+                <div className="text-xs text-[#64748B]">Avg Latency</div>
+                <div className="mt-1 text-2xl font-semibold text-[#17212B]">{satya.avg_execution_seconds ?? "—"}s</div>
+                <div className="mt-0.5 font-mono text-[11px] text-[#64748B]">
+                  Incorrect accepted: {satya.incorrect_accepted_count}
                 </div>
               </div>
             </div>
-          )}
 
-          {chartData.length > 0 && (
-            <div className="rounded-lg border border-[#263244] bg-[#111827] p-4">
-              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-300">
-                Accuracy Comparison (%)
-              </h3>
-              <div className="h-60 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={chartData}>
-                    <CartesianGrid stroke="#263244" strokeDasharray="3 3" />
-                    <XAxis dataKey="metric" stroke="#94A3B8" fontSize={12} />
-                    <YAxis stroke="#94A3B8" fontSize={12} domain={[0, 100]} />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#090D14",
-                        borderColor: "#263244",
-                        fontSize: "12px",
-                      }}
-                    />
-                    <Legend />
-                    <Bar dataKey="Baseline" fill="#64748B" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="SATYA" fill="#2DD4BF" radius={[4, 4, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
+            {suiteMode === "frozen_16" && frozenManifest && (
+              <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 text-xs">
+                <div className="flex items-center gap-2 font-semibold text-[#17212B]">
+                  <ShieldCheck className="h-4 w-4 text-[#183B56]" />
+                  Failure Analysis (Strict vs Semantic-Adjudicated)
+                </div>
+                <p className="mt-1.5 text-[#64748B]">
+                  Strict: 140/144 reqs, 10/13 change recall. Semantic-adjudicated: 142/144 (98.61%) reqs, 12/13 (92.31%) recall.
+                  Requirement-level false accept: 1/144 (`TEST-11` EMD retained while decision flagged `INCOMPLETE`).
+                </p>
               </div>
-            </div>
-          )}
+            )}
 
-          {frozenManifest && !isPlayground && (
-            <div className="rounded-lg border border-[#263244] bg-[#111827] p-4 text-xs">
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 text-xs">
               <button
                 type="button"
-                onClick={() => setShowFailureDetail((v) => !v)}
-                className="flex w-full items-center justify-between text-left font-semibold text-slate-200"
+                onClick={() => setShowRaw((v) => !v)}
+                className="flex w-full items-center justify-between font-semibold text-[#17212B]"
               >
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-[#2DD4BF]" />
-                  Frozen Held-Out Failure Analysis ({frozenManifest.audit.missed_changes_count} missed changes,{" "}
-                  {frozenManifest.audit.mismatched_requirements_count} req mismatches,{" "}
-                  {frozenManifest.audit.requirement_incorrect_accepted} req-level incorrect accepted)
-                </span>
-                {showFailureDetail ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                <span>Expandable per-case breakdown & raw trace ({satya.per_case.length} cases)</span>
+                {showRaw ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
               </button>
-              {showFailureDetail && (
-                <div className="mt-3 space-y-2 border-t border-[#263244] pt-3">
-                  {frozenManifest.audit.missed_changes.map((m, i) => (
-                    <div key={i} className="rounded border border-[#263244] bg-[#090D14] p-2 font-mono text-[11px]">
-                      <span className="text-[#FBBF24]">{m.case_id} ({m.field_name}):</span>{" "}
-                      Expected "{m.expected}" | Predicted "{m.predicted}"
-                    </div>
-                  ))}
+              {showRaw && (
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full text-left">
+                    <thead className="border-b border-[#E2E8F0] bg-[#FAFAF9] text-[#64748B]">
+                      <tr>
+                        <th className="px-3 py-2">Case</th>
+                        <th className="px-3 py-2">Expected</th>
+                        <th className="px-3 py-2">Predicted</th>
+                        <th className="px-3 py-2">Reqs Matched</th>
+                        <th className="px-3 py-2">Provenance</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E2E8F0]">
+                      {satya.per_case.map((row) => (
+                        <tr key={row.case_id}>
+                          <td className="px-3 py-2 font-mono">{row.case_id}</td>
+                          <td className="px-3 py-2">{row.expected_decision}</td>
+                          <td className="px-3 py-2">{row.predicted_decision}</td>
+                          <td className="px-3 py-2 font-mono">{row.requirements_matched}</td>
+                          <td className="px-3 py-2 font-mono text-[#64748B]">{row.provenance}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               )}
             </div>
-          )}
-
-          {satya && satya.per_case.length > 0 && (
-            <div className="overflow-x-auto rounded-lg border border-[#263244] bg-[#111827]">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#263244] bg-[#090D14] text-slate-400">
-                  <tr>
-                    <th className="px-4 py-2.5">Case</th>
-                    <th className="px-4 py-2.5">Expected</th>
-                    <th className="px-4 py-2.5">Predicted</th>
-                    <th className="px-4 py-2.5">Reqs Matched</th>
-                    <th className="px-4 py-2.5">Provenance</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#263244]">
-                  {satya.per_case.map((row) => (
-                    <tr key={row.case_id} className="hover:bg-[#090D14]/40">
-                      <td className="px-4 py-2 font-mono text-slate-200">{row.case_id}</td>
-                      <td className="px-4 py-2">{row.expected_decision}</td>
-                      <td className="px-4 py-2">{row.predicted_decision}</td>
-                      <td className="px-4 py-2 font-mono">{row.requirements_matched}</td>
-                      <td className="px-4 py-2 font-mono text-slate-400">{row.provenance}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </>
+          </section>
+        )
       )}
     </div>
   );

@@ -1,45 +1,51 @@
 import React from "react";
-import { AlertTriangle, CheckCircle2, HelpCircle, ShieldAlert } from "lucide-react";
+import { AlertTriangle, CheckCircle2, HelpCircle, Info } from "lucide-react";
 import type { DecisionType } from "../types/satya";
 
 export function DecisionBadge({ decision }: { decision: DecisionType }) {
   if (decision === "RESOLVED") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-md border border-[#34D399]/30 bg-[#34D399]/10 px-2.5 py-1 text-xs font-medium text-[#34D399]">
+      <span className="inline-flex items-center gap-1.5 rounded-md border border-[#15803D]/25 bg-[#15803D]/10 px-2.5 py-1 text-xs font-medium text-[#15803D]">
         <CheckCircle2 className="h-3.5 w-3.5" />
-        RESOLVED
+        Verified & Consistent
       </span>
     );
   }
   if (decision === "REVIEW REQUIRED") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-md border border-[#FBBF24]/30 bg-[#FBBF24]/10 px-2.5 py-1 text-xs font-medium text-[#FBBF24]">
+      <span className="inline-flex items-center gap-1.5 rounded-md border border-[#B45309]/25 bg-[#B45309]/10 px-2.5 py-1 text-xs font-medium text-[#B45309]">
         <AlertTriangle className="h-3.5 w-3.5" />
-        REVIEW REQUIRED
+        Needs Human Review
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#FB7185]/30 bg-[#FB7185]/10 px-2.5 py-1 text-xs font-medium text-[#FB7185]">
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#B91C1C]/25 bg-[#B91C1C]/10 px-2.5 py-1 text-xs font-medium text-[#B91C1C]">
       <HelpCircle className="h-3.5 w-3.5" />
-      INCOMPLETE
+      Incomplete Information
     </span>
   );
 }
 
 export function ProvenanceBadge({ provenance }: { provenance: string }) {
-  const isRecorded =
-    provenance === "manual_playground_capture" || provenance === "official_api_export";
+  const isLive = provenance === "official_api_export";
+  const isRecorded = provenance === "manual_playground_capture";
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-mono ${
-        isRecorded
-          ? "border-[#2DD4BF]/30 bg-[#2DD4BF]/10 text-[#2DD4BF]"
-          : "border-[#263244] bg-[#111827] text-slate-400"
+      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium ${
+        isLive
+          ? "border-[#15803D]/25 bg-[#15803D]/5 text-[#15803D]"
+          : isRecorded
+            ? "border-[#183B56]/25 bg-[#183B56]/5 text-[#183B56]"
+            : "border-[#E2E8F0] bg-[#FAFAF9] text-[#64748B]"
       }`}
     >
-      {!isRecorded && <ShieldAlert className="h-3 w-3 text-slate-400" />}
-      {isRecorded ? `RECORDED RUN (${provenance})` : "SYNTHETIC BENCHMARK REFERENCE"}
+      <Info className="h-3 w-3" />
+      {isLive
+        ? "Live Patram 1.5 Inference"
+        : isRecorded
+          ? "Genuine Recorded Run"
+          : "Synthetic Benchmark Reference"}
     </span>
   );
 }

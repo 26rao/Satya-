@@ -119,7 +119,7 @@ describe("SATYA Frontend", () => {
 
   it("detects Bidder Digital Twin EMD funding shortfall vs requirement increase", () => {
     const findings = evaluateBidderTwin(
-      FICTIONAL_BIDDER_PRESETS[0], // 60,000 EMD budget
+      FICTIONAL_BIDDER_PRESETS[0],
       mockCase.original_requirements,
       mockCase.expected_current_requirements
     );
@@ -146,14 +146,17 @@ describe("SATYA Frontend", () => {
     expect(bundle.bidderCompatibility.some((f) => f.kind === "UNRESOLVED")).toBe(true);
   });
 
-  it("renders main workspace, switches tabs, and activates 11-step Judge Mode", async () => {
+  it("renders Overview landing, switches to Tender Summary & Accuracy, and activates Guided Demo", async () => {
     render(<App />);
-    expect(await screen.findByText("Change Register & Current Requirements")).toBeInTheDocument();
+    expect(await screen.findByText("Never miss a tender change.")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Evaluation/i }));
-    expect(screen.getByText(/Reliability Observatory/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Explore a sample audit/i }));
+    expect(await screen.findByText("Before vs. current requirements")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Judge Mode/i }));
-    expect(screen.getByText(/Judge Mode \(1\/11\)/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Accuracy & Testing/i }));
+    expect(screen.getByText(/All benchmark suites are kept strictly separate/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Guided Demo/i }));
+    expect(screen.getByText(/Guided Demo \(1\/8\)/i)).toBeInTheDocument();
   }, 15000);
 });

@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, PlayCircle, X } from "lucide-react";
 export interface JudgeStep {
   title: string;
   description: string;
-  tab: "investigate" | "impact" | "lab" | "eval";
+  tab: "overview" | "summary" | "review" | "impact" | "checklist" | "map" | "eval";
   caseId: string;
   page?: number;
   field?: string | null;
@@ -12,80 +12,60 @@ export interface JudgeStep {
 
 export const JUDGE_STEPS: JudgeStep[] = [
   {
-    title: "1. Open Genuine Tender Audit",
-    description: "Open NJVA/2026/W-204 (DEV-03) with Original Tender on Page 1.",
-    tab: "investigate",
+    title: "1. Introduce the tender",
+    description: "Open NJVA/2026/W-204 (DEV-03) and inspect its plain-language Tender Summary.",
+    tab: "summary",
     caseId: "DEV-03",
     page: 1,
     field: null,
   },
   {
-    title: "2. Display Original Requirements",
-    description: "Baseline deadline is 28 Dec 2026 and original EMD is Rs. 50,000.",
-    tab: "investigate",
-    caseId: "DEV-03",
-    page: 1,
-    field: "submission_deadline",
-  },
-  {
-    title: "3. Configure Fictional Bidder Profile",
-    description: "Bidder Digital Twin: Sahyadri MSME Engineering has Rs. 60,000 EMD budget (covers original Rs. 50,000).",
-    tab: "impact",
-    caseId: "DEV-03",
-  },
-  {
-    title: "4. Mark Preparation Tasks Complete",
-    description: "Check off initial preparation tasks, then trigger Amendment Shockwave when Corrigendum 2 arrives.",
-    tab: "impact",
-    caseId: "DEV-03",
-  },
-  {
-    title: "5. Introduce Amendment & Live/Genuine Inference",
-    description: "Click 'Run Live Patram 1.5 Audit' (if FastAPI is running) or inspect the genuine Patram 1.5 output.",
-    tab: "investigate",
+    title: "2. Show confirmed amendments",
+    description: "Corrigendum 1 extends the deadline to 31 Dec; Corrigendum 2 raises EMD to ₹75,000 while keeping the deadline.",
+    tab: "summary",
     caseId: "DEV-03",
     page: 2,
     field: "submission_deadline",
   },
   {
-    title: "6. Show Old vs Revised Requirements",
-    description: "Time Machine & Redline show 28 Dec → 31 Dec preserved while Corrigendum 2 updates EMD to Rs. 75,000.",
-    tab: "investigate",
+    title: "3. Inspect original & revised evidence",
+    description: "Side-by-side clause comparison and page-level PDF evidence on Page 3.",
+    tab: "review",
     caseId: "DEV-03",
     page: 3,
     field: "emd_amount",
   },
   {
-    title: "7. Display Supporting Page Evidence",
-    description: "Evidence Lab displays page-level quotes and Temporal Evidence Graph (SUPERSEDES edges).",
-    tab: "lab",
-    caseId: "DEV-03",
-  },
-  {
-    title: "8. Trigger Amendment Shockwave",
-    description: "Previously completed EMD task is automatically reopened with reason; unaffected tasks stay complete.",
+    title: "4. Show bidder-specific consequences",
+    description: "My Business Profile flags a +₹25,000 EMD increase and a ₹15,000 actual funding shortfall (₹60k budget vs ₹75k).",
     tab: "impact",
     caseId: "DEV-03",
   },
   {
-    title: "9. Show Bidder-Specific Impact",
-    description: "Bidder Digital Twin flags +Rs. 25,000 EMD increase and Rs. 15,000 actual funding shortfall (Rs. 60k vs Rs. 75k).",
-    tab: "impact",
+    title: "5. Demonstrate reopened preparation tasks",
+    description: "Action Checklist reopens affected financial tasks with clear reasons while preserving unaffected tasks.",
+    tab: "checklist",
     caseId: "DEV-03",
   },
   {
-    title: "10. Flag Conflicting Amendment",
-    description: "Switch to DEV-04: same-day conflicting EMD corrigenda trigger REVIEW REQUIRED instead of overwriting.",
-    tab: "investigate",
+    title: "6. Show conflicting amendment escalated",
+    description: "Switch to DEV-04: same-day conflicting EMDs (₹80,000 vs ₹1,20,000) escalate to Human Review.",
+    tab: "summary",
     caseId: "DEV-04",
     page: 2,
     field: "emd_amount",
   },
   {
-    title: "11. Present Measured Evaluation Results",
-    description: "Reliability Observatory shows 16/16 held-out SATYA decision accuracy vs 11/16 Baseline (with full failure analysis).",
+    title: "7. Present genuine evaluation results",
+    description: "Accuracy & Testing shows 16/16 held-out SATYA decision accuracy, 34/40 SATYABENCH-X, and native Playground results.",
     tab: "eval",
     caseId: "DEV-04",
+  },
+  {
+    title: "8. Export the report",
+    description: "Download the Bid Readiness PDF or JSON report from Action Checklist.",
+    tab: "checklist",
+    caseId: "DEV-03",
   },
 ];
 
@@ -108,16 +88,17 @@ export function JudgeModeBar({
 }: Props) {
   const step = JUDGE_STEPS[stepIndex];
   const uploadRef = React.useRef<HTMLInputElement>(null);
+
   return (
-    <div className="mb-4 space-y-2 rounded-lg border border-[#2DD4BF]/40 bg-[#111827] px-4 py-3">
+    <div className="mb-6 space-y-2.5 rounded-xl border border-[#183B56]/25 bg-[#FFFFFF] px-5 py-3.5 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-start gap-2.5">
-          <PlayCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#2DD4BF]" />
+          <PlayCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#183B56]" />
           <div>
-            <div className="text-xs font-semibold text-[#2DD4BF]">
-              Judge Mode ({stepIndex + 1}/{JUDGE_STEPS.length}) — {step.title}
+            <div className="text-xs font-semibold text-[#183B56]">
+              Guided Demo ({stepIndex + 1}/{JUDGE_STEPS.length}) — {step.title}
             </div>
-            <p className="text-xs text-slate-300">{step.description}</p>
+            <p className="text-xs text-[#64748B]">{step.description}</p>
           </div>
         </div>
 
@@ -126,7 +107,7 @@ export function JudgeModeBar({
             type="button"
             onClick={() => onStepChange(Math.max(0, stepIndex - 1))}
             disabled={stepIndex === 0}
-            className="inline-flex items-center gap-1 rounded border border-[#263244] bg-[#090D14] px-2.5 py-1 text-xs text-slate-200 hover:border-[#2DD4BF] disabled:opacity-40"
+            className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-[#FAFAF9] px-2.5 py-1 text-xs text-[#17212B] hover:border-[#183B56] disabled:opacity-40"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             Prev
@@ -135,7 +116,7 @@ export function JudgeModeBar({
             type="button"
             onClick={() => onStepChange(Math.min(JUDGE_STEPS.length - 1, stepIndex + 1))}
             disabled={stepIndex === JUDGE_STEPS.length - 1}
-            className="inline-flex items-center gap-1 rounded border border-[#2DD4BF]/40 bg-[#2DD4BF]/15 px-2.5 py-1 text-xs font-medium text-[#2DD4BF] hover:bg-[#2DD4BF]/25 disabled:opacity-40"
+            className="inline-flex items-center gap-1 rounded-md bg-[#183B56] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#122D42] disabled:opacity-40"
           >
             Next
             <ChevronRight className="h-3.5 w-3.5" />
@@ -143,7 +124,7 @@ export function JudgeModeBar({
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-slate-400 hover:text-slate-200"
+            className="rounded p-1 text-[#64748B] hover:text-[#17212B]"
             aria-label="Exit Judge Mode"
           >
             <X className="h-4 w-4" />
@@ -151,29 +132,28 @@ export function JudgeModeBar({
         </div>
       </div>
 
-      {/* Challenge Arena */}
-      <div className="flex flex-wrap items-center gap-2 border-t border-[#263244] pt-2 text-[11px]">
-        <span className="font-semibold text-slate-400">Challenge Arena:</span>
+      <div className="flex flex-wrap items-center gap-2 border-t border-[#E2E8F0] pt-2.5 text-[11px]">
+        <span className="font-medium text-[#64748B]">Challenge Arena:</span>
         <button
           type="button"
           onClick={() => onLaunchChallenge("DEV-04")}
-          className="rounded border border-[#FBBF24]/30 bg-[#FBBF24]/10 px-2 py-0.5 text-[#FBBF24] hover:bg-[#FBBF24]/20"
+          className="rounded-md border border-[#B45309]/25 bg-[#B45309]/5 px-2.5 py-0.5 font-medium text-[#B45309] hover:bg-[#B45309]/10"
         >
           Same-Day Conflict (DEV-04)
         </button>
         <button
           type="button"
           onClick={() => onLaunchChallenge("X-19")}
-          className="rounded border border-[#2DD4BF]/30 bg-[#2DD4BF]/10 px-2 py-0.5 text-[#2DD4BF] hover:bg-[#2DD4BF]/20"
+          className="rounded-md border border-[#183B56]/25 bg-[#183B56]/5 px-2.5 py-0.5 font-medium text-[#183B56] hover:bg-[#183B56]/10"
         >
           Implicit Amendment (X-19)
         </button>
         <button
           type="button"
           onClick={() => onLaunchChallenge("DEV-05")}
-          className="rounded border border-[#FB7185]/30 bg-[#FB7185]/10 px-2 py-0.5 text-[#FB7185] hover:bg-[#FB7185]/20"
+          className="rounded-md border border-[#B91C1C]/25 bg-[#B91C1C]/5 px-2.5 py-0.5 font-medium text-[#B91C1C] hover:bg-[#B91C1C]/10"
         >
-          Unrelated Tender Ref (DEV-05)
+          Wrong Tender Ref (DEV-05)
         </button>
         {onUploadPdf && (
           <>
@@ -191,10 +171,9 @@ export function JudgeModeBar({
               type="button"
               onClick={() => uploadRef.current?.click()}
               disabled={!apiOnline}
-              title={apiOnline ? "Run live Patram 1.5 audit on an uploaded PDF" : "Start FastAPI backend to enable live PDF upload"}
-              className="rounded border border-[#34D399]/30 bg-[#34D399]/10 px-2 py-0.5 text-[#34D399] hover:bg-[#34D399]/20 disabled:opacity-40"
+              className="rounded-md border border-[#15803D]/25 bg-[#15803D]/5 px-2.5 py-0.5 font-medium text-[#15803D] hover:bg-[#15803D]/10 disabled:opacity-40"
             >
-              Upload Unfamiliar PDF {apiOnline ? "(Live)" : "(API Offline)"}
+              Upload PDF {apiOnline ? "(Live Patram)" : "(API Offline)"}
             </button>
           </>
         )}

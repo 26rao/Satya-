@@ -1,0 +1,126 @@
+{
+  "id": "patrambase01",
+  "name": "Patram 1.5 Native Baseline — Direct Tender Audit",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Tender & corrigenda bundle",
+      "type": "document",
+      "expected": "Indian government tender notice and associated corrigenda",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Tender bundle PDF (max 8 pages)",
+      "after": []
+    },
+    {
+      "id": "e1",
+      "title": "Direct evidence-aware tender audit",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "tender_reference",
+          "kind": "str",
+          "hint": "Original Tender Reference No"
+        },
+        {
+          "key": "original_submission_deadline",
+          "kind": "date",
+          "hint": "Original bid submission deadline date"
+        },
+        {
+          "key": "original_emd_amount",
+          "kind": "money",
+          "hint": "Original Earnest Money Deposit (EMD) in INR"
+        },
+        {
+          "key": "effective_submission_deadline",
+          "kind": "date",
+          "hint": "Final effective submission deadline after valid corrigenda; empty if conflicted/ambiguous/missing"
+        },
+        {
+          "key": "effective_bid_opening_date",
+          "kind": "date",
+          "hint": "Final effective technical bid opening date"
+        },
+        {
+          "key": "effective_emd_amount",
+          "kind": "money",
+          "hint": "Final effective EMD in INR after valid corrigenda; empty if conflicted/obscured/missing"
+        },
+        {
+          "key": "effective_performance_security",
+          "kind": "str",
+          "hint": "Final effective performance security"
+        },
+        {
+          "key": "effective_turnover_or_experience",
+          "kind": "str",
+          "hint": "Final effective turnover and experience requirements"
+        },
+        {
+          "key": "effective_technical_eligibility",
+          "kind": "str",
+          "hint": "Final effective technical eligibility"
+        },
+        {
+          "key": "effective_required_documents",
+          "kind": "str",
+          "hint": "Final effective mandatory documents list"
+        },
+        {
+          "key": "effective_submission_method",
+          "kind": "str",
+          "hint": "Final effective submission procedure"
+        },
+        {
+          "key": "conflicts_or_ambiguities",
+          "kind": "str",
+          "hint": "Describe any conflicting corrigenda, mismatched tender reference, tentative date, or obscured value; 'none' if clear"
+        },
+        {
+          "key": "missing_evidence",
+          "kind": "str",
+          "hint": "Describe any missing referenced corrigendum or omitted critical requirement; 'none' if complete"
+        },
+        {
+          "key": "amendment_summary",
+          "kind": "str",
+          "hint": "List all confirmed amendments with page numbers and quotes, or 'No amendments'"
+        },
+        {
+          "key": "overall_decision",
+          "kind": "str",
+          "hint": "Return RESOLVED, REVIEW REQUIRED, or INCOMPLETE (abstain if uncertain)"
+        }
+      ],
+      "tables": [],
+      "when": null
+    },
+    {
+      "id": "r1",
+      "title": "Direct baseline output review",
+      "after": [
+        "e1"
+      ],
+      "type": "review",
+      "instruction": "Review the direct Patram 1.5 extraction and overall_decision.",
+      "editable": true,
+      "ports": true,
+      "when": null
+    }
+  ],
+  "version": 2,
+  "real": [
+    "Verify extracted requirements against the source tender and corrigenda PDFs"
+  ]
+}

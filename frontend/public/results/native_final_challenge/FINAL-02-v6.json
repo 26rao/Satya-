@@ -1,0 +1,194 @@
+{
+  "workflow": "SATYA v6 — Smart Tender Amendment Auditor",
+  "ranAt": "2026-12-28T10:32:02.419Z",
+  "decision": {
+    "outcome": {
+      "status": "reject",
+      "title": "Does not pass",
+      "summary": "1 of 10 checks failed: Corrigenda & full-field amendment scan: amendment_summary was read."
+    },
+    "rules": [
+      {
+        "id": "satya6_e1_ref",
+        "label": "Original tender baseline: tender_reference was read",
+        "status": "pass",
+        "detail": "Original tender baseline: tender_reference was read: ERLA/2026/CH-02."
+      },
+      {
+        "id": "satya6_e1_deadline",
+        "label": "Original tender baseline: submission_deadline was read",
+        "status": "pass",
+        "detail": "Original tender baseline: submission_deadline was read: 28/12/2026."
+      },
+      {
+        "id": "satya6_e1_emd",
+        "label": "Original tender baseline: emd_amount was read",
+        "status": "pass",
+        "detail": "Original tender baseline: emd_amount was read: 50,000."
+      },
+      {
+        "id": "satya6_e2_ran",
+        "label": "Corrigenda & full-field amendment scan: amendment_summary was read",
+        "status": "fail",
+        "detail": "Corrigenda & full-field amendment scan: amendment_summary was not found on the page."
+      },
+      {
+        "id": "satya6_e2_ok",
+        "label": "Amendment scan completed equals true",
+        "status": "flag",
+        "detail": "Amendment scan completed was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "satya6_ref_valid",
+        "label": "Corrigenda match original tender reference equals true",
+        "status": "flag",
+        "detail": "Corrigenda match original tender reference was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "satya6_corr_nonempty",
+        "label": "Corrigenda pages yielded amendment detail equals true",
+        "status": "flag",
+        "detail": "Corrigenda pages yielded amendment detail was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "satya6_no_conflict",
+        "label": "Corrigenda & full-field amendment scan: has_conflict_or_ambiguity is at most 0",
+        "status": "flag",
+        "detail": "Corrigenda & full-field amendment scan: has_conflict_or_ambiguity was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "satya6_no_missing",
+        "label": "Corrigenda & full-field amendment scan: has_missing_evidence is at most 0",
+        "status": "flag",
+        "detail": "Corrigenda & full-field amendment scan: has_missing_evidence was not read, so this check could not be made. Marked for human review."
+      },
+      {
+        "id": "satya6_needs_review",
+        "label": "Conflict, ambiguity, mismatch, or empty corrigendum equals false",
+        "status": "flag",
+        "detail": "Conflict, ambiguity, mismatch, or empty corrigendum was not read, so this check could not be made. Marked for human review."
+      }
+    ],
+    "figures": [
+      {
+        "label": "Amendment scan completed",
+        "value": "not read"
+      },
+      {
+        "label": "Corrigenda match original tender reference",
+        "value": "not read"
+      },
+      {
+        "label": "Corrigenda pages yielded amendment detail",
+        "value": "not read"
+      },
+      {
+        "label": "Conflict, ambiguity, mismatch, or empty corrigendum",
+        "value": "not read"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Tender & corrigenda bundle",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Original tender baseline",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "tender_reference": "ERLA/2026/CH-02",
+        "issue_date": "15/11/2026",
+        "submission_deadline": "28/12/2026",
+        "bid_opening_date": "29/12/2026",
+        "emd_amount": 50000,
+        "performance_security": "5% of contract value",
+        "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+        "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+        "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+        "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+        "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+      },
+      "text": "{\"tender_reference\": \"ERLA/2026/CH-02\", \"issue_date\": \"15/11/2026\", \"submission_deadline\": \"28/12/2026\", \"bid_opening_date\": \"29/12/2026\", \"emd_amount\": 50000, \"performance_security\": \"5% of contract value\", \"minimum_turnover\": \"Rs. 25 Lakhs average annual turnover over last 3 financial years\", \"experience_requirement\": \"Minimum 2 similar completed works in the last 5 years\", \"technical_eligibility\": \"Valid Class-B Electrical / Civil Contractor Registration\", \"required_documents\": \"PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter\", \"submission_method\": \"Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e2",
+      "title": "Corrigenda & full-field amendment scan",
+      "type": "extract",
+      "status": "error",
+      "facts": {},
+      "text": "",
+      "note": null,
+      "error": "This chat has filled the model's context. Compact it to keep going."
+    },
+    {
+      "id": "c1",
+      "title": "Tender integrity & precedence checks",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "e2_ok": null,
+        "ref_valid": null,
+        "corr_has_detail": null,
+        "needs_review": null
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r1",
+      "title": "Procurement officer triage",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    },
+    {
+      "id": "r2",
+      "title": "RESOLVED — Bid checklist ready",
+      "type": "review",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "r3",
+      "title": "REVIEW REQUIRED — Human escalation",
+      "type": "review",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "r4",
+      "title": "INCOMPLETE — Missing document or failed extraction",
+      "type": "review",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    }
+  ]
+}

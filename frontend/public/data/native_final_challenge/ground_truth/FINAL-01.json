@@ -1,0 +1,99 @@
+{
+  "case_id": "FINAL-01",
+  "split": "native_final_challenge",
+  "title": "Complete Amendment Audit (All 9 Fields)",
+  "tender_reference": "NGTC/2026/CH-01",
+  "expected_decision": "RESOLVED",
+  "bundle_pdf": "data/native_final_challenge/FINAL-01/FINAL-01_bundle.pdf",
+  "total_pages": 3,
+  "size_mb": 0.0052,
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 60,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 30 Lakhs",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Physical sealed tender box at Corporate Bhavan"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": "09 January 2027 at 15:00 hrs",
+    "bid_opening_date": "10 January 2027 at 11:00 hrs",
+    "emd_amount": "Rs. 95,000",
+    "performance_security": "3% of contract value",
+    "minimum_turnover": "Rs. 70 Lakhs",
+    "experience_requirement": "Minimum 3 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-A HV Electrical License",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter, CEA Safety Clearance Certificate",
+    "submission_method": "Online strictly via GeM / State e-Procurement Portal with Class-III DSC"
+  },
+  "expected_changes": [
+    {
+      "field_name": "submission_deadline",
+      "previous_value": "28 December 2026 at 15:00 hrs",
+      "revised_value": "09 January 2027 at 15:00 hrs",
+      "original_page": 1,
+      "amendment_page": 2
+    },
+    {
+      "field_name": "bid_opening_date",
+      "previous_value": "29 December 2026 at 11:00 hrs",
+      "revised_value": "10 January 2027 at 11:00 hrs",
+      "original_page": 1,
+      "amendment_page": 2
+    },
+    {
+      "field_name": "emd_amount",
+      "previous_value": "Rs. 60,000",
+      "revised_value": "Rs. 95,000",
+      "original_page": 1,
+      "amendment_page": 2
+    },
+    {
+      "field_name": "performance_security",
+      "previous_value": "5% of contract value",
+      "revised_value": "3% of contract value",
+      "original_page": 1,
+      "amendment_page": 2
+    },
+    {
+      "field_name": "minimum_turnover",
+      "previous_value": "Rs. 30 Lakhs",
+      "revised_value": "Rs. 70 Lakhs",
+      "original_page": 1,
+      "amendment_page": 3
+    },
+    {
+      "field_name": "experience_requirement",
+      "previous_value": "Minimum 2 similar completed works in the last 5 years",
+      "revised_value": "Minimum 3 similar completed works in the last 5 years",
+      "original_page": 1,
+      "amendment_page": 3
+    },
+    {
+      "field_name": "technical_eligibility",
+      "previous_value": "Valid Class-B Electrical / Civil Contractor Registration",
+      "revised_value": "Valid Class-A HV Electrical License",
+      "original_page": 1,
+      "amendment_page": 3
+    },
+    {
+      "field_name": "required_documents",
+      "previous_value": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+      "revised_value": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter, CEA Safety Clearance Certificate",
+      "original_page": 1,
+      "amendment_page": 3
+    },
+    {
+      "field_name": "submission_method",
+      "previous_value": "Physical sealed tender box at Corporate Bhavan",
+      "revised_value": "Online strictly via GeM / State e-Procurement Portal with Class-III DSC",
+      "original_page": 1,
+      "amendment_page": 3
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_missing": []
+}

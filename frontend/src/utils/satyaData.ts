@@ -175,7 +175,9 @@ export async function fetchManifest(): Promise<CaseManifestEntry[]> {
 export async function fetchGroundTruth(caseId: string): Promise<GroundTruthCase> {
   const path = caseId.startsWith("X-")
     ? `/data/satyabench_x_gt/${caseId}.json`
-    : `/data/ground_truth/${caseId}.json`;
+    : caseId.startsWith("FINAL-")
+      ? `/data/native_final_challenge/ground_truth/${caseId}.json`
+      : `/data/ground_truth/${caseId}.json`;
   const res = await fetch(path);
   if (!res.ok) throw new Error(`Failed to load ground truth for ${caseId}.`);
   return (await res.json()) as GroundTruthCase;

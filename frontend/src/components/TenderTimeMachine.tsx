@@ -34,29 +34,31 @@ export function TenderTimeMachine({
   const newSet = new Set(newWords);
 
   return (
-    <div className="space-y-3 rounded-lg border border-[#263244] bg-[#111827] p-4 text-xs">
+    <div className="space-y-4 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 text-xs shadow-xs">
       <div className="flex items-center justify-between">
-        <h3 className="flex items-center gap-2 font-semibold text-slate-200">
-          <Clock className="h-4 w-4 text-[#2DD4BF]" />
-          Tender Time Machine — {FIELD_LABELS[fieldName] ?? fieldName}
+        <h3 className="flex items-center gap-2 text-sm font-semibold text-[#17212B]">
+          <Clock className="h-4 w-4 text-[#183B56]" />
+          Revision History — {FIELD_LABELS[fieldName] ?? fieldName}
         </h3>
-        <span className="font-mono text-[10px] text-slate-400">Page-level provenance</span>
+        <span className="text-[11px] text-[#64748B]">Click any entry to jump to page</span>
       </div>
 
       {/* Timeline */}
-      <div className="space-y-2 border-l border-[#263244] pl-3">
+      <div className="space-y-2 border-l-2 border-[#E2E8F0] pl-3">
         <button
           type="button"
           onClick={() => onNavigatePage(1)}
-          className="block w-full rounded border border-[#263244] bg-[#090D14] px-3 py-2 text-left hover:border-[#2DD4BF]"
+          className="block w-full rounded-lg border border-[#E2E8F0] bg-[#FAFAF9] px-3 py-2.5 text-left transition hover:border-[#183B56]"
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] text-slate-400">ORIGINAL TENDER (PAGE 1)</span>
-            <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
-              {fieldChanges.length > 0 ? "SUPERSEDED" : fieldConflicts.length > 0 ? "CONTESTED" : "PRESERVED"}
+            <span className="font-mono text-[10px] font-medium text-[#64748B]">
+              ORIGINAL TENDER (PAGE 1)
+            </span>
+            <span className="rounded bg-[#E2E8F0]/70 px-1.5 py-0.5 text-[10px] font-medium text-[#17212B]">
+              {fieldChanges.length > 0 ? "Superseded" : fieldConflicts.length > 0 ? "Contested" : "Preserved"}
             </span>
           </div>
-          <div className="mt-1 text-slate-200">{originalValue ?? "Not specified"}</div>
+          <div className="mt-1 text-[#17212B]">{originalValue ?? "Not specified"}</div>
         </button>
 
         {fieldChanges.map((ch, idx) => (
@@ -64,58 +66,70 @@ export function TenderTimeMachine({
             key={idx}
             type="button"
             onClick={() => ch.amendment_page && onNavigatePage(ch.amendment_page)}
-            className="block w-full rounded border border-[#2DD4BF]/30 bg-[#2DD4BF]/5 px-3 py-2 text-left hover:border-[#2DD4BF]"
+            className="block w-full rounded-lg border border-[#15803D]/25 bg-[#15803D]/5 px-3 py-2.5 text-left transition hover:border-[#15803D]"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] text-[#2DD4BF]">
+              <span className="font-mono text-[10px] font-medium text-[#15803D]">
                 CORRIGENDUM (PAGE {ch.amendment_page ?? "?"})
               </span>
-              <span className="rounded bg-[#34D399]/15 px-1.5 py-0.5 font-mono text-[10px] text-[#34D399]">
-                {ch.relationship ?? "SUPERSEDES"}
+              <span className="rounded bg-[#15803D]/15 px-1.5 py-0.5 text-[10px] font-medium text-[#15803D]">
+                Current effective value
               </span>
             </div>
-            <div className="mt-1 text-slate-100">{ch.revised_value}</div>
+            <div className="mt-1 font-medium text-[#17212B]">{ch.revised_value}</div>
           </button>
         ))}
 
         {fieldConflicts.map((cf, idx) => (
           <div
             key={`cf-${idx}`}
-            className="rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-3 py-2 text-left"
+            className="rounded-lg border border-[#B45309]/30 bg-[#B45309]/5 px-3 py-2.5 text-left"
           >
-            <span className="font-mono text-[10px] text-[#FBBF24]">UNRESOLVED CONFLICT</span>
-            <div className="mt-1 text-slate-200">{cf.reason}</div>
+            <span className="font-mono text-[10px] font-semibold text-[#B45309]">
+              UNRESOLVED CONFLICT
+            </span>
+            <div className="mt-1 text-[#17212B]">{cf.reason}</div>
           </div>
         ))}
       </div>
 
-      {/* Visual Evidence Redlining */}
+      {/* Side-by-Side Clause Comparison */}
       {latestChange && (
-        <div className="rounded border border-[#263244] bg-[#090D14] p-3 space-y-2">
-          <div className="flex items-center gap-1.5 font-semibold text-slate-300">
-            <FileDiff className="h-3.5 w-3.5 text-[#2DD4BF]" />
-            Visual Evidence Redline (Page 1 vs Page {latestChange.amendment_page ?? "?"})
+        <div className="space-y-2 rounded-lg border border-[#E2E8F0] bg-[#FAFAF9] p-3.5">
+          <div className="flex items-center gap-1.5 font-semibold text-[#17212B]">
+            <FileDiff className="h-3.5 w-3.5 text-[#183B56]" />
+            Side-by-Side Comparison (Page 1 vs Page {latestChange.amendment_page ?? "?"})
           </div>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div className="rounded border border-[#FB7185]/20 bg-[#FB7185]/5 p-2 leading-relaxed">
-              <div className="mb-1 font-mono text-[10px] text-[#FB7185]">ORIGINAL (P1)</div>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div className="rounded-md border border-[#B91C1C]/20 bg-[#FFFFFF] p-2.5 leading-relaxed">
+              <div className="mb-1 font-mono text-[10px] font-semibold text-[#B91C1C]">
+                PREVIOUS (PAGE 1)
+              </div>
               {oldWords.map((w, i) => (
                 <span
                   key={i}
-                  className={!newSet.has(w) ? "bg-[#FB7185]/25 text-[#FB7185] line-through px-0.5 rounded mr-1" : "text-slate-300 mr-1"}
+                  className={
+                    !newSet.has(w)
+                      ? "mr-1 rounded bg-[#B91C1C]/10 px-0.5 text-[#B91C1C] line-through"
+                      : "mr-1 text-[#64748B]"
+                  }
                 >
                   {w}
                 </span>
               ))}
             </div>
-            <div className="rounded border border-[#34D399]/20 bg-[#34D399]/5 p-2 leading-relaxed">
-              <div className="mb-1 font-mono text-[10px] text-[#34D399]">
-                AMENDED (P{latestChange.amendment_page ?? "?"})
+            <div className="rounded-md border border-[#15803D]/20 bg-[#FFFFFF] p-2.5 leading-relaxed">
+              <div className="mb-1 font-mono text-[10px] font-semibold text-[#15803D]">
+                REVISED (PAGE {latestChange.amendment_page ?? "?"})
               </div>
               {newWords.map((w, i) => (
                 <span
                   key={i}
-                  className={!oldSet.has(w) ? "bg-[#34D399]/25 text-[#34D399] font-medium px-0.5 rounded mr-1" : "text-slate-200 mr-1"}
+                  className={
+                    !oldSet.has(w)
+                      ? "mr-1 rounded bg-[#15803D]/10 px-0.5 font-medium text-[#15803D]"
+                      : "mr-1 text-[#17212B]"
+                  }
                 >
                   {w}
                 </span>
@@ -123,7 +137,7 @@ export function TenderTimeMachine({
             </div>
           </div>
           {latestChange.supporting_quote && (
-            <blockquote className="border-l-2 border-[#2DD4BF] pl-2 italic text-slate-400">
+            <blockquote className="border-l-2 border-[#183B56] pl-2.5 italic text-[#64748B]">
               "{latestChange.supporting_quote}"
             </blockquote>
           )}
