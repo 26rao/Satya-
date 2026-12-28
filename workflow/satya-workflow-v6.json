@@ -1,0 +1,412 @@
+{
+  "id": "satya06",
+  "name": "SATYA v6 — Smart Tender Amendment Auditor",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Tender & corrigenda bundle",
+      "type": "document",
+      "expected": "Indian government tender notice and associated corrigenda",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Tender bundle PDF (max 8 pages)",
+      "after": []
+    },
+    {
+      "id": "e1",
+      "title": "Original tender baseline",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "tender_reference",
+          "kind": "str",
+          "hint": "Tender Reference No on page 1"
+        },
+        {
+          "key": "issue_date",
+          "kind": "date",
+          "hint": "Original issue date"
+        },
+        {
+          "key": "submission_deadline",
+          "kind": "date",
+          "hint": "Original submission deadline date; empty if NOT SPECIFIED"
+        },
+        {
+          "key": "bid_opening_date",
+          "kind": "date",
+          "hint": "Original bid opening date"
+        },
+        {
+          "key": "emd_amount",
+          "kind": "money",
+          "hint": "Original EMD in INR; empty if NOT SPECIFIED"
+        },
+        {
+          "key": "performance_security",
+          "kind": "str",
+          "hint": "Original performance security"
+        },
+        {
+          "key": "minimum_turnover",
+          "kind": "str",
+          "hint": "Original minimum annual turnover"
+        },
+        {
+          "key": "experience_requirement",
+          "kind": "str",
+          "hint": "Original prior experience"
+        },
+        {
+          "key": "technical_eligibility",
+          "kind": "str",
+          "hint": "Original technical eligibility"
+        },
+        {
+          "key": "required_documents",
+          "kind": "str",
+          "hint": "Original mandatory documents"
+        },
+        {
+          "key": "submission_method",
+          "kind": "str",
+          "hint": "Original submission procedure"
+        }
+      ],
+      "tables": [],
+      "when": null
+    },
+    {
+      "id": "e2",
+      "title": "Corrigenda & full-field amendment scan",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "has_corrigenda",
+          "kind": "num",
+          "hint": "1 if corrigendum pages exist after page 1; 0 otherwise"
+        },
+        {
+          "key": "has_any_revision",
+          "kind": "num",
+          "hint": "1 if ANY requirement (deadline, opening, EMD, security, turnover, experience, technical eligibility, documents, or submission) is changed on pages 2+; 0 if none"
+        },
+        {
+          "key": "amendment_tender_ref",
+          "kind": "str",
+          "hint": "Tender Ref on pages 2+; empty if no corrigenda"
+        },
+        {
+          "key": "revised_submission_deadline",
+          "kind": "date",
+          "hint": "Exact revised submission date if changed; empty if unchanged or tentative/vague"
+        },
+        {
+          "key": "revised_bid_opening_date",
+          "kind": "date",
+          "hint": "Exact revised opening date if changed; empty if unchanged or vague"
+        },
+        {
+          "key": "revised_emd_amount",
+          "kind": "money",
+          "hint": "Revised EMD in INR if changed; empty if unchanged or obscured"
+        },
+        {
+          "key": "revised_performance_security",
+          "kind": "str",
+          "hint": "Revised performance security if changed; empty if unchanged"
+        },
+        {
+          "key": "revised_turnover_or_experience",
+          "kind": "str",
+          "hint": "Revised turnover or experience threshold if changed; empty if unchanged"
+        },
+        {
+          "key": "revised_technical_eligibility",
+          "kind": "str",
+          "hint": "Revised technical eligibility if changed; empty if unchanged"
+        },
+        {
+          "key": "revised_required_documents",
+          "kind": "str",
+          "hint": "Added or replaced mandatory certificates/documents if changed; empty if unchanged"
+        },
+        {
+          "key": "revised_submission_method",
+          "kind": "str",
+          "hint": "Revised submission procedure/portal if changed; empty if unchanged"
+        },
+        {
+          "key": "has_conflict_or_ambiguity",
+          "kind": "num",
+          "hint": "1 if corrigenda contradict, words!=numbers, date is tentative/vague (e.g. second week, to be notified), deadline>opening, or value obscured; 0 otherwise"
+        },
+        {
+          "key": "has_missing_evidence",
+          "kind": "num",
+          "hint": "1 if a referenced corrigendum is missing or critical field is NOT SPECIFIED; 0 otherwise"
+        },
+        {
+          "key": "amendment_summary",
+          "kind": "str",
+          "hint": "Copy any changed clause or quote from pages 2+ (including documents, eligibility, EMD, deadlines); write 'No amendments' ONLY if has_any_revision is 0"
+        }
+      ],
+      "tables": [],
+      "when": null
+    },
+    {
+      "id": "c1",
+      "title": "Tender integrity & precedence checks",
+      "after": [
+        "e1",
+        "e2"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "satya6_e1_ref",
+          "field": "e1.tender_reference",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "satya6_e1_deadline",
+          "field": "e1.submission_deadline",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "satya6_e1_emd",
+          "field": "e1.emd_amount",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "satya6_e2_ran",
+          "field": "e2.amendment_summary",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "satya6_e2_ok",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "e2.has_corrigenda > 0 || e2.has_corrigenda == 0",
+          "key": "e2_ok",
+          "label": "Amendment scan completed"
+        },
+        {
+          "id": "satya6_ref_valid",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(e2.has_corrigenda > 0, e2.amendment_tender_ref == e1.tender_reference, 1 == 1)",
+          "key": "ref_valid",
+          "label": "Corrigenda match original tender reference"
+        },
+        {
+          "id": "satya6_corr_nonempty",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(e2.has_corrigenda > 0, e2.has_any_revision > 0 || e2.amendment_summary != \"No amendments\", 1 == 1)",
+          "key": "corr_has_detail",
+          "label": "Corrigenda pages yielded amendment detail"
+        },
+        {
+          "id": "satya6_no_conflict",
+          "field": "e2.has_conflict_or_ambiguity",
+          "op": "at_most",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "satya6_no_missing",
+          "field": "e2.has_missing_evidence",
+          "op": "at_most",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "satya6_needs_review",
+          "field": "",
+          "op": "equals",
+          "value": "false",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "e2.has_conflict_or_ambiguity > 0 || not(c1.ref_valid) || not(c1.corr_has_detail)",
+          "key": "needs_review",
+          "label": "Conflict, ambiguity, mismatch, or empty corrigendum"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "r1",
+      "title": "Procurement officer triage",
+      "after": [
+        "c1"
+      ],
+      "type": "review",
+      "instruction": "Verify baseline, all revised fields (deadlines, EMD, eligibility, documents, submission), and integrity checks. Approve to route or reject.",
+      "editable": true,
+      "ports": true,
+      "when": null
+    },
+    {
+      "id": "r2",
+      "title": "RESOLVED — Bid checklist ready",
+      "after": [
+        "r1"
+      ],
+      "type": "review",
+      "instruction": "All applicable amendments are evidenced and consistent. Proceed with updated requirements. Note: RESOLVED does not certify bidder legal eligibility.",
+      "editable": true,
+      "when": {
+        "block": "",
+        "mode": "all",
+        "items": [
+          {
+            "block": "c1",
+            "field": "e2_ok",
+            "op": "equals",
+            "value": "true"
+          },
+          {
+            "block": "c1",
+            "field": "needs_review",
+            "op": "equals",
+            "value": "false"
+          },
+          {
+            "block": "e2",
+            "field": "has_missing_evidence",
+            "op": "equals",
+            "value": "0"
+          },
+          {
+            "block": "r1",
+            "field": "outcome",
+            "op": "not_equals",
+            "value": "reject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r3",
+      "title": "REVIEW REQUIRED — Human escalation",
+      "after": [
+        "r1"
+      ],
+      "type": "review",
+      "instruction": "Conflicting corrigenda, ambiguous/tentative date, obscured value, empty corrigendum scan, or mismatched tender reference detected. Escalate for human review.",
+      "editable": true,
+      "when": {
+        "block": "",
+        "mode": "all",
+        "items": [
+          {
+            "block": "c1",
+            "field": "e2_ok",
+            "op": "equals",
+            "value": "true"
+          },
+          {
+            "block": "c1",
+            "field": "needs_review",
+            "op": "equals",
+            "value": "true"
+          },
+          {
+            "block": "r1",
+            "field": "outcome",
+            "op": "not_equals",
+            "value": "reject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r4",
+      "title": "INCOMPLETE — Missing document or failed extraction",
+      "after": [
+        "r1"
+      ],
+      "type": "review",
+      "instruction": "A referenced corrigendum, critical requirement (EMD or submission deadline), or extraction step is missing. Obtain missing document before bidding.",
+      "editable": true,
+      "when": {
+        "block": "",
+        "mode": "all",
+        "items": [
+          {
+            "block": "e2",
+            "field": "has_missing_evidence",
+            "op": "equals",
+            "value": "1"
+          },
+          {
+            "block": "r1",
+            "field": "outcome",
+            "op": "not_equals",
+            "value": "reject"
+          }
+        ]
+      }
+    }
+  ],
+  "version": 2,
+  "real": [
+    "Verify the latest corrigendum PDFs on the official CPPP / GeM / State e-Procurement portal",
+    "Confirm EMD payment instrument and validity against the effective EMD",
+    "Re-check bidder turnover, experience, technical eligibility, and mandatory certificates",
+    "Update internal bid calendar and complete portal upload at least 24 hours before the effective deadline"
+  ]
+}

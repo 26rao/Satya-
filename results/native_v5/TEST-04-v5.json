@@ -1,0 +1,212 @@
+{
+  "workflow": "SATYA v5 — Smart Tender Amendment Auditor",
+  "ranAt": "2026-12-28T08:00:25.488Z",
+  "decision": {
+    "outcome": {
+      "status": "reject",
+      "title": "Does not pass",
+      "summary": "2 of 10 checks failed: Corrigenda pages yielded amendment detail equals true; Conflict, ambiguity, mismatch, or empty corrigendum equals false."
+    },
+    "rules": [
+      {
+        "id": "satya5_e1_ref",
+        "label": "Original tender baseline: tender_reference was read",
+        "status": "pass",
+        "detail": "Original tender baseline: tender_reference was read: DHIC/2026/MED-12."
+      },
+      {
+        "id": "satya5_e1_deadline",
+        "label": "Original tender baseline: submission_deadline was read",
+        "status": "pass",
+        "detail": "Original tender baseline: submission_deadline was read: 28/12/2026."
+      },
+      {
+        "id": "satya5_e1_emd",
+        "label": "Original tender baseline: emd_amount was read",
+        "status": "pass",
+        "detail": "Original tender baseline: emd_amount was read: 50,000."
+      },
+      {
+        "id": "satya5_e2_ran",
+        "label": "Corrigenda & full-field amendment scan: amendment_summary was read",
+        "status": "pass",
+        "detail": "Corrigenda & full-field amendment scan: amendment_summary was read: No amendments."
+      },
+      {
+        "id": "satya5_e2_ok",
+        "label": "Amendment scan completed equals true",
+        "status": "pass",
+        "detail": "Amendment scan completed is true."
+      },
+      {
+        "id": "satya5_ref_valid",
+        "label": "Corrigenda match original tender reference equals true",
+        "status": "pass",
+        "detail": "Corrigenda match original tender reference is true."
+      },
+      {
+        "id": "satya5_corr_nonempty",
+        "label": "Corrigenda pages yielded amendment detail equals true",
+        "status": "fail",
+        "detail": "Corrigenda pages yielded amendment detail is false, not true."
+      },
+      {
+        "id": "satya5_no_conflict",
+        "label": "Corrigenda & full-field amendment scan: has_conflict_or_ambiguity is at most 0",
+        "status": "pass",
+        "detail": "Corrigenda & full-field amendment scan: has_conflict_or_ambiguity is 0, at most 0."
+      },
+      {
+        "id": "satya5_no_missing",
+        "label": "Corrigenda & full-field amendment scan: has_missing_evidence is at most 0",
+        "status": "pass",
+        "detail": "Corrigenda & full-field amendment scan: has_missing_evidence is 0, at most 0."
+      },
+      {
+        "id": "satya5_needs_review",
+        "label": "Conflict, ambiguity, mismatch, or empty corrigendum equals false",
+        "status": "fail",
+        "detail": "Conflict, ambiguity, mismatch, or empty corrigendum is true, not false."
+      }
+    ],
+    "figures": [
+      {
+        "label": "Amendment scan completed",
+        "value": "true"
+      },
+      {
+        "label": "Corrigenda match original tender reference",
+        "value": "true"
+      },
+      {
+        "label": "Corrigenda pages yielded amendment detail",
+        "value": "false"
+      },
+      {
+        "label": "Conflict, ambiguity, mismatch, or empty corrigendum",
+        "value": "true"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Tender & corrigenda bundle",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Original tender baseline",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "tender_reference": "DHIC/2026/MED-12",
+        "issue_date": "15/11/2026",
+        "submission_deadline": "28/12/2026",
+        "bid_opening_date": "29/12/2026",
+        "emd_amount": 50000,
+        "performance_security": "5% of contract value",
+        "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+        "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+        "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+        "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+        "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+      },
+      "text": "{\"tender_reference\": \"DHIC/2026/MED-12\", \"issue_date\": \"15/11/2026\", \"submission_deadline\": \"28/12/2026\", \"bid_opening_date\": \"29/12/2026\", \"emd_amount\": 50000, \"performance_security\": \"5% of contract value\", \"minimum_turnover\": \"Rs. 25 Lakhs average annual turnover over last 3 financial years\", \"experience_requirement\": \"Minimum 2 similar completed works in the last 5 years\", \"technical_eligibility\": \"Valid Class-B Electrical / Civil Contractor Registration\", \"required_documents\": \"PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter\", \"submission_method\": \"Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e2",
+      "title": "Corrigenda & full-field amendment scan",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "has_corrigenda": 1,
+        "amendment_tender_ref": "DHIC/2026/MED-12",
+        "revised_submission_deadline": null,
+        "revised_bid_opening_date": null,
+        "revised_emd_amount": null,
+        "revised_performance_security": null,
+        "revised_turnover_or_experience": null,
+        "revised_technical_eligibility": null,
+        "revised_required_documents": "ISO 13485 Medical Device Quality Certificate and CPCB Compliance Undertaking",
+        "revised_submission_method": null,
+        "has_conflict_or_ambiguity": 0,
+        "has_missing_evidence": 0,
+        "amendment_summary": "No amendments"
+      },
+      "text": "{\"has_corrigenda\": 1, \"amendment_tender_ref\": \"DHIC/2026/MED-12\", \"revised_submission_deadline\": null, \"revised_bid_opening_date\": null, \"revised_emd_amount\": null, \"revised_performance_security\": null, \"revised_turnover_or_experience\": null, \"revised_technical_eligibility\": null, \"revised_required_documents\": \"ISO 13485 Medical Device Quality Certificate and CPCB Compliance Undertaking\", \"revised_submission_method\": null, \"has_conflict_or_ambiguity\": 0, \"has_missing_evidence\": 0, \"amendment_summary\": \"No amendments\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c1",
+      "title": "Tender integrity & precedence checks",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "e2_ok": true,
+        "ref_valid": true,
+        "corr_has_detail": false,
+        "needs_review": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r1",
+      "title": "Procurement officer triage",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    },
+    {
+      "id": "r2",
+      "title": "RESOLVED — Bid checklist ready",
+      "type": "review",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "r3",
+      "title": "REVIEW REQUIRED — Human escalation",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    },
+    {
+      "id": "r4",
+      "title": "INCOMPLETE — Missing document or failed extraction",
+      "type": "review",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    }
+  ]
+}
