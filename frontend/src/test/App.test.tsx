@@ -154,7 +154,7 @@ describe("SATYA Frontend", () => {
     expect(await screen.findByText(/Amended & flagged requirements/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Accuracy & Testing/i }));
-    expect(screen.getByText(/All benchmark suites are kept strictly separate/i)).toBeInTheDocument();
+    expect(screen.getByText(/API benchmarks and Native Playground runs are kept strictly separate/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Guided Demo/i }));
     expect(screen.getByText(/Guided Demo \(1\/8\)/i)).toBeInTheDocument();
