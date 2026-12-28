@@ -1,0 +1,61 @@
+{
+  "dataset": "SATYA-Native-Challenge-V2",
+  "cases": [
+    {
+      "case_id": "TEST-10-V2",
+      "bundle_pdf": "data/native_challenge/TEST-10-V2/TEST-10-V2_bundle.pdf",
+      "expected_decision": "RESOLVED",
+      "v4_support": "Supported (verify e2 does not flag conditional exemption as conflict)",
+      "total_pages": 2,
+      "size_mb": 0.0038
+    },
+    {
+      "case_id": "TEST-11-V2",
+      "bundle_pdf": "data/native_challenge/TEST-11-V2/TEST-11-V2_bundle.pdf",
+      "expected_decision": "REVIEW REQUIRED",
+      "v4_support": "Partial (relies on e2.has_conflict_or_ambiguity=1 detecting Rs. 85,000 vs Ninety-Five Thousand)",
+      "total_pages": 2,
+      "size_mb": 0.0036
+    },
+    {
+      "case_id": "TEST-12-V2",
+      "bundle_pdf": "data/native_challenge/TEST-12-V2/TEST-12-V2_bundle.pdf",
+      "expected_decision": "RESOLVED",
+      "v4_support": "Supported (e2 extracts restored Page 1 values; c1 resolves to RESOLVED)",
+      "total_pages": 3,
+      "size_mb": 0.0048
+    },
+    {
+      "case_id": "TEST-13-V2",
+      "bundle_pdf": "data/native_challenge/TEST-13-V2/TEST-13-V2_bundle.pdf",
+      "expected_decision": "RESOLVED",
+      "v4_support": "Supported (date stays 30/12/2026; time updated to 17:30 hrs in summary)",
+      "total_pages": 2,
+      "size_mb": 0.0036
+    },
+    {
+      "case_id": "TEST-14-V2",
+      "bundle_pdf": "data/native_challenge/TEST-14-V2/TEST-14-V2_bundle.pdf",
+      "expected_decision": "REVIEW REQUIRED",
+      "v4_support": "Unsupported as multi-lot scalar in v4 (must flag ambiguity/review rather than picking one lot)",
+      "total_pages": 2,
+      "size_mb": 0.0037
+    },
+    {
+      "case_id": "TEST-15-V2",
+      "bundle_pdf": "data/native_challenge/TEST-15-V2/TEST-15-V2_bundle.pdf",
+      "expected_decision": "REVIEW REQUIRED",
+      "v4_support": "Unsupported deterministically in v4 c1 (no date-order check; relies on e2.has_conflict_or_ambiguity=1)",
+      "total_pages": 2,
+      "size_mb": 0.0038
+    },
+    {
+      "case_id": "TEST-16-V2",
+      "bundle_pdf": "data/native_challenge/TEST-16-V2/TEST-16-V2_bundle.pdf",
+      "expected_decision": "RESOLVED",
+      "v4_support": "Supported (v4 captures deadline & EMD; turnover/docs captured in summary)",
+      "total_pages": 2,
+      "size_mb": 0.0039
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "case_id": "TEST-16-V2",
+  "split": "native_challenge",
+  "category": "multi_change_scanned_table",
+  "tender_reference": "CWGC/2026/PIPE-721",
+  "expected_decision": "RESOLVED",
+  "v4_support": "Supported (v4 captures deadline & EMD; turnover/docs captured in summary)",
+  "bundle_pdf": "data/native_challenge/TEST-16-V2/TEST-16-V2_bundle.pdf",
+  "total_pages": 2,
+  "size_mb": 0.0039,
+  "original_requirements": {
+    "submission_deadline": "29 December 2026 at 15:00 hrs",
+    "bid_opening_date": "30 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 55,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 40 Lakhs",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": "11 January 2027 at 15:00 hrs",
+    "bid_opening_date": "30 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 95,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 75 Lakhs",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter, NSIC / Udyam Certificate",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [
+    {
+      "field_name": "submission_deadline",
+      "category": "deadline",
+      "previous_value": "29 December 2026 at 15:00 hrs",
+      "revised_value": "11 January 2027 at 15:00 hrs",
+      "original_page": 1,
+      "amendment_page": 2
+    },
+    {
+      "field_name": "emd_amount",
+      "category": "financial",
+      "previous_value": "Rs. 55,000",
+      "revised_value": "Rs. 95,000",
+      "original_page": 1,
+      "amendment_page": 2
+    },
+    {
+      "field_name": "minimum_turnover",
+      "category": "eligibility",
+      "previous_value": "Rs. 40 Lakhs",
+      "revised_value": "Rs. 75 Lakhs",
+      "original_page": 1,
+      "amendment_page": 2
+    },
+    {
+      "field_name": "required_documents",
+      "category": "documentation",
+      "previous_value": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+      "revised_value": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter, NSIC / Udyam Certificate",
+      "original_page": 1,
+      "amendment_page": 2
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_missing": []
+}

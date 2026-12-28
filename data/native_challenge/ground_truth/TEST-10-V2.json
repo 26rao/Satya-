@@ -1,0 +1,45 @@
+{
+  "case_id": "TEST-10-V2",
+  "split": "native_challenge",
+  "category": "conditional_msme_emd_exemption",
+  "tender_reference": "BRTC/2026/FERRY-104",
+  "expected_decision": "RESOLVED",
+  "v4_support": "Supported (verify e2 does not flag conditional exemption as conflict)",
+  "bundle_pdf": "data/native_challenge/TEST-10-V2/TEST-10-V2_bundle.pdf",
+  "total_pages": 2,
+  "size_mb": 0.0038,
+  "original_requirements": {
+    "submission_deadline": "30 December 2026 at 16:00 hrs",
+    "bid_opening_date": "31 December 2026 at 11:30 hrs",
+    "emd_amount": "Rs. 1,20,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 45 Lakhs",
+    "experience_requirement": "Minimum 3 river-vessel maintenance works",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN, GST, Udyam Registration (if MSE), Class-I Marine License",
+    "submission_method": "GeM Portal only"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": "30 December 2026 at 16:00 hrs",
+    "bid_opening_date": "31 December 2026 at 11:30 hrs",
+    "emd_amount": "Rs. 0 (Exempted for valid Udyam MSEs); Rs. 1,20,000 for non-MSEs",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 45 Lakhs",
+    "experience_requirement": "Minimum 3 river-vessel maintenance works",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN, GST, Udyam Registration (if MSE), Class-I Marine License",
+    "submission_method": "GeM Portal only"
+  },
+  "expected_changes": [
+    {
+      "field_name": "emd_amount",
+      "category": "financial",
+      "previous_value": "Rs. 1,20,000",
+      "revised_value": "Rs. 0 (Exempted for valid Udyam MSEs); Rs. 1,20,000 for non-MSEs",
+      "original_page": 1,
+      "amendment_page": 2
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_missing": []
+}

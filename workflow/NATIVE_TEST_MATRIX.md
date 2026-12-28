@@ -22,4 +22,19 @@
 | `TEST-13` | `data/test/TEST-13/TEST-13_bundle.pdf` | `RESOLVED` (`r2`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-13.json` | — |
 | `TEST-14` | `data/test/TEST-14/TEST-14_bundle.pdf` | `RESOLVED` (`r2`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-14.json` | — |
 | `TEST-15` | `data/test/TEST-15/TEST-15_bundle.pdf` | `REVIEW REQUIRED` (`r3`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-15.json` | — |
-| `TEST-16` | `data/test/TEST-16/TEST-16_bundle.pdf` | `RESOLVED` (`r2`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-16.json` | — |
+| `TEST-16` | `data/test/TEST-16/TEST-16_bundle.pdf` | `RESOLVED` (`r2`) | *Pending manual Playground run* | — | Save to `results/satyabench/TEST-16.json` | — |
+
+---
+
+## Enhanced Challenge Cases (`data/native_challenge/` — `TEST-10-V2` to `TEST-16-V2`)
+*(Kept strictly separate from original `TEST-10`–`TEST-16` and frozen 16-case API benchmark.)*
+
+| Test ID | Input PDF | Expected Result | Native v4 Support Note | Actual Result | Pass/Fail |
+| --- | --- | --- | --- | --- | --- |
+| `TEST-10-V2` | `data/native_challenge/TEST-10-V2/TEST-10-V2_bundle.pdf` | `RESOLVED` (`r2`) | Supported (verify conditional MSE exemption is not flagged as conflict) | *Pending* | — |
+| `TEST-11-V2` | `data/native_challenge/TEST-11-V2/TEST-11-V2_bundle.pdf` | `REVIEW REQUIRED` (`r3`) | Partial (relies on `e2.has_conflict_or_ambiguity=1` for words vs numbers) | *Pending* | — |
+| `TEST-12-V2` | `data/native_challenge/TEST-12-V2/TEST-12-V2_bundle.pdf` | `RESOLVED` (`r2`) | Supported (Corrigendum-2 cancels Corrigendum-1; Page 1 restored) | *Pending* | — |
+| `TEST-13-V2` | `data/native_challenge/TEST-13-V2/TEST-13-V2_bundle.pdf` | `RESOLVED` (`r2`) | Supported (time-only revision on same date) | *Pending* | — |
+| `TEST-14-V2` | `data/native_challenge/TEST-14-V2/TEST-14-V2_bundle.pdf` | `REVIEW REQUIRED` (`r3`) | **Unsupported as multi-lot scalar in v4** (must flag ambiguity rather than picking one lot) | *Pending* | — |
+| `TEST-15-V2` | `data/native_challenge/TEST-15-V2/TEST-15-V2_bundle.pdf` | `REVIEW REQUIRED` (`r3`) | **Unsupported deterministically in v4 `c1`** (no date-order check; relies on `e2`) | *Pending* | — |
+| `TEST-16-V2` | `data/native_challenge/TEST-16-V2/TEST-16-V2_bundle.pdf` | `RESOLVED` (`r2`) | Supported (v4 captures deadline & EMD; turnover/docs in summary) | *Pending* | — |

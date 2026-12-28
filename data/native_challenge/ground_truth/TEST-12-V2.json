@@ -1,0 +1,36 @@
+{
+  "case_id": "TEST-12-V2",
+  "split": "native_challenge",
+  "category": "corrigendum_cancellation",
+  "tender_reference": "KFIL/2026/ICE-309",
+  "expected_decision": "RESOLVED",
+  "v4_support": "Supported (e2 extracts restored Page 1 values; c1 resolves to RESOLVED)",
+  "bundle_pdf": "data/native_challenge/TEST-12-V2/TEST-12-V2_bundle.pdf",
+  "total_pages": 3,
+  "size_mb": 0.0048,
+  "original_requirements": {
+    "submission_deadline": "30 December 2026 at 16:00 hrs",
+    "bid_opening_date": "31 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 65,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 55 Lakhs",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": "30 December 2026 at 16:00 hrs",
+    "bid_opening_date": "31 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 65,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 55 Lakhs",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [],
+  "expected_conflicts": [],
+  "expected_missing": []
+}

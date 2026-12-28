@@ -1,0 +1,41 @@
+{
+  "case_id": "TEST-15-V2",
+  "split": "native_challenge",
+  "category": "deadline_after_opening_temporal_error",
+  "tender_reference": "AMEB/2026/DRILL-605",
+  "expected_decision": "REVIEW REQUIRED",
+  "v4_support": "Unsupported deterministically in v4 c1 (no date-order check; relies on e2.has_conflict_or_ambiguity=1)",
+  "bundle_pdf": "data/native_challenge/TEST-15-V2/TEST-15-V2_bundle.pdf",
+  "total_pages": 2,
+  "size_mb": 0.0038,
+  "original_requirements": {
+    "submission_deadline": "30 December 2026 at 15:00 hrs",
+    "bid_opening_date": "02 January 2027 at 11:00 hrs",
+    "emd_amount": "Rs. 85,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 60 Lakhs",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": null,
+    "bid_opening_date": "02 January 2027 at 11:00 hrs",
+    "emd_amount": "Rs. 85,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 60 Lakhs",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [],
+  "expected_conflicts": [
+    {
+      "field_name": "submission_deadline",
+      "reason": "Revised submission deadline (08 Jan 2027) falls after unchanged bid opening date (02 Jan 2027)."
+    }
+  ],
+  "expected_missing": []
+}

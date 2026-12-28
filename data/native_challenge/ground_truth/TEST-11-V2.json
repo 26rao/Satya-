@@ -1,0 +1,41 @@
+{
+  "case_id": "TEST-11-V2",
+  "split": "native_challenge",
+  "category": "words_vs_numbers_conflict",
+  "tender_reference": "SREA/2026/SOLAR-211",
+  "expected_decision": "REVIEW REQUIRED",
+  "v4_support": "Partial (relies on e2.has_conflict_or_ambiguity=1 detecting Rs. 85,000 vs Ninety-Five Thousand)",
+  "bundle_pdf": "data/native_challenge/TEST-11-V2/TEST-11-V2_bundle.pdf",
+  "total_pages": 2,
+  "size_mb": 0.0036,
+  "original_requirements": {
+    "submission_deadline": "29 December 2026 at 15:00 hrs",
+    "bid_opening_date": "30 December 2026 at 12:00 hrs",
+    "emd_amount": "Rs. 40,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 30 Lakhs",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": "29 December 2026 at 15:00 hrs",
+    "bid_opening_date": "30 December 2026 at 12:00 hrs",
+    "emd_amount": null,
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 30 Lakhs",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [],
+  "expected_conflicts": [
+    {
+      "field_name": "emd_amount",
+      "reason": "Numeric Rs. 85,000 contradicts words 'Rupees Ninety-Five Thousand Only'."
+    }
+  ],
+  "expected_missing": []
+}

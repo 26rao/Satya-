@@ -1,0 +1,41 @@
+{
+  "case_id": "TEST-14-V2",
+  "split": "native_challenge",
+  "category": "lot_specific_requirements",
+  "tender_reference": "MCHA/2026/HWY-518",
+  "expected_decision": "REVIEW REQUIRED",
+  "v4_support": "Unsupported as multi-lot scalar in v4 (must flag ambiguity/review rather than picking one lot)",
+  "bundle_pdf": "data/native_challenge/TEST-14-V2/TEST-14-V2_bundle.pdf",
+  "total_pages": 2,
+  "size_mb": 0.0037,
+  "original_requirements": {
+    "submission_deadline": "04 January 2027 at 15:00 hrs",
+    "bid_opening_date": "05 January 2027 at 11:00 hrs",
+    "emd_amount": "Rs. 70,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 50 Lakhs",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": "04 January 2027 at 15:00 hrs",
+    "bid_opening_date": "05 January 2027 at 11:00 hrs",
+    "emd_amount": null,
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 50 Lakhs",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [],
+  "expected_conflicts": [
+    {
+      "field_name": "emd_amount",
+      "reason": "Lot-specific EMDs (Rs. 45,000 vs Rs. 1,35,000) require lot-level human selection."
+    }
+  ],
+  "expected_missing": []
+}
