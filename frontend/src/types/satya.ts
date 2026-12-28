@@ -68,6 +68,9 @@ export interface ImportedRunResult {
   execution_seconds?: number;
   tender_reference?: string | null;
   overall_decision: DecisionType;
+  original_requirements?: Record<string, string | null>;
+  documents_processed?: string[];
+  total_pages?: number;
   current_requirements: Record<string, string | null>;
   confirmed_amendments: ChangeRecord[];
   unresolved_conflicts: ConflictRecord[];

@@ -64,7 +64,9 @@ export function InvestigationScreen({
       : changes.find((c) => allFields.includes(c.field_name))?.field_name ?? allFields[0] ?? null;
 
   const filteredChanges = changes.filter((c) => allFields.includes(c.field_name));
-  const pdfUrl = `/${activeCase.bundle_pdf}#page=${activePage}`;
+  const pdfUrl = activeCase.bundle_pdf.startsWith("blob:")
+    ? `${activeCase.bundle_pdf}#page=${activePage}`
+    : `/${activeCase.bundle_pdf}#page=${activePage}`;
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">

@@ -2,41 +2,54 @@
 
 **Every amendment understood. Every bid requirement accounted for.**
 
-SATYA helps Indian MSMEs, contractors, and procurement teams understand what changed across government tender corrigenda, how those changes affect their business capacity, and which preparation tasks need immediate attention.
+SATYA helps Indian MSMEs, small contractors, and procurement teams understand what changed across government tender corrigenda, quantify how those changes affect their business capacity, and automatically reopen preparation tasks invalidated by revised terms.
 
 Built for **BharatGen Patram Innovision Hackathon 2026** (**Track 1 — Paperwork on Autopilot**).
 
 ---
 
-## Live Demo & Screenshots
+## Live Production Deployment
 
-- **Local Live Application:** `http://localhost:5173` (with FastAPI backend at `http://127.0.0.1:8000`)
-- **Public Deployment Status:** Static recorded-results frontend is configured for Vercel (`frontend/vercel.json`, `frontend/dist` verified) without exposing `PATRAM_API_KEY` or calling `localhost` from hosted visitors. Vercel CLI is currently logged out (`vercel login` required to publish). No paid backend hosting was provisioned.
+| Surface | URL | Status & Notes |
+| --- | --- | --- |
+| **Frontend (Vercel)** | https://satya-teal.vercel.app/ | Live production UI (`VITE_API_BASE_URL` configured, zero `localhost` calls) |
+| **Backend (Render)** | https://satya-backend-osdf.onrender.com/ | Live FastAPI + Patram 1.5 (`GET /api/health` 200, `POST /api/audit/upload` verified on `FINAL-01_bundle.pdf` in `9.79s`) |
+| **GitHub Repository** | https://github.com/26rao/Satya- | Public source, workflows, datasets, and reproducible evaluators |
+
+> **Cold-Start & Access Controls:** Render free-tier instances sleep after inactivity (~15–30s wake-up). Server-side safeguards include `PATRAM_API_KEY` stored exclusively in Render secrets, `ALLOWED_ORIGINS` CORS restricted to `https://satya-teal.vercel.app`, `20 MB` & `1–8` page PDF limits, `threading.Semaphore(4)` bounded concurrency, and `60 req/min` per-IP rate limiting.
 
 ![SATYA Overview](docs/screenshots/overview_desktop.png)
 ![SATYA Tender Summary](docs/screenshots/tender_summary_desktop.png)
-![SATYA Native Comparison](docs/screenshots/evaluation_native_comparison.png)
+![SATYA Evaluation Overview](docs/screenshots/evaluation_overview_desktop.png)
 
 ---
 
 ## Core User Workflow
 
-1. **Upload tender documents** (or explore a genuine sample audit on the landing workspace).
-2. **Tender Summary:** Review unresolved issues and deterministic schedule consistency warnings first, inspect prominent financial/deadline deltas, and review changed requirements above a collapsible unchanged-requirements section.
+1. **Upload tender documents** on https://satya-teal.vercel.app/ (or explore a genuine sample audit).
+2. **Tender Summary:** Review unresolved issues and deterministic schedule consistency warnings first, inspect prominent EMD/deadline deltas, and review amended requirements above a collapsible unchanged-requirements table.
 3. **Document Review:** Inspect side-by-side clauses, page-linked PDF evidence, and the **Tender Time Machine** revision timeline.
-4. **Business Impact (`My Business Profile`):** Enter EMD budget, annual turnover, experience, completed works, and certificates to separate requirement increases from actual bidder shortfalls.
+4. **Business Impact (`My Business Profile`):** Enter EMD budget, annual turnover, experience, completed works, and certificates to separate tender increases from actual bidder shortfalls.
 5. **Action Checklist (`Amendment Shockwave`):** Automatically reopen completed tasks invalidated by confirmed amendments while preserving unaffected work, and export a Bid Readiness PDF/JSON report.
-6. **Accuracy & Testing:** Inspect strictly separated API and Native Playground evaluation suites.
+6. **Accuracy & Testing:** Inspect the consolidated evaluation overview and expandable individual API and Native Playground suites.
 
 ---
 
-## Architecture
+## System Architecture
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for full details and component diagrams.
+```mermaid
+flowchart LR
+  U[Bidder / Judge PDF Upload] --> FE[Vercel React UI]
+  FE -->|CORS + HTTPS| API[Render FastAPI Bridge]
+  API -->|20MB / 1-8p / Rate Limit| P[BharatGen Patram 1.5 API]
+  P -->|Extracted Claims + Quotes| FW[Document Reliability Firewall]
+  FW --> TEG[Temporal Evidence Graph]
+  TEG --> CE[Tender Consequence Engine]
+  CE --> FE
+  NW[Native Playground v6 Workflow] -.->|Track 1 Independent Execution| PG[BharatGen Playground]
+```
 
-- **Track 1 Native Playground Workflow:** [workflow/satya-workflow-v6.json](workflow/satya-workflow-v6.json) (independently executable in BharatGen Playground without the custom website).
-- **Native Playground Baseline:** [workflow/patram-native-baseline.json](workflow/patram-native-baseline.json) (same `Patram 1.5` model, direct evidence-aware extraction, no SATYA deterministic `c1` checks or `r2`/`r3`/`r4` routing).
-- **Supplementary API & Deterministic Engine:** FastAPI (`scripts/api_server.py`) + Patram 1.5 (`patram1.5-7B` at `https://api-fnvaqy8u.bharatgen.com/v1/chat/completions`) + Document Reliability Firewall (`satya/firewall.py`) + Temporal Evidence Graph (`satya/evidence_graph.py`) + Tender Consequence Engine.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for component details, security controls, and failure investigations.
 
 ---
 
@@ -58,8 +71,8 @@ Scored with `python scripts/evaluate_native_comparison.py` against identical gro
 
 ### Native Coverage Disclosure
 
-- **Completed on `v6`:** `TEST-06`–`TEST-10` (5/5 saved + inline pass) plus `FINAL-01`–`FINAL-04` (3/4).
-- **Incomplete Mandatory Native Coverage:** `TEST-01`–`TEST-05` and `TEST-11`–`TEST-16` remain pending on `v6` because BharatGen Playground has no public workflow-execution API (`v4` & `v5` earlier results are preserved separately). API benchmarks below do **not** substitute for native Playground runs.
+- **Completed on `v6`:** `TEST-06`–`TEST-10` (4/4 saved + `TEST-08` inline pass) plus `FINAL-01`–`FINAL-04` (`3/4`).
+- **Incomplete Mandatory Native Coverage:** `TEST-01`–`TEST-05` and `TEST-11`–`TEST-16` remain pending on `v6` because BharatGen Playground has no public workflow-execution API (`v4` & `v5` earlier runs are preserved separately). API benchmarks do **not** substitute for native Playground runs.
 
 ---
 
@@ -71,8 +84,10 @@ Kept strictly separate from native Playground runs; reproducible without new inf
 | --- | --- | --- | --- | --- |
 | Development (`5` cases) | **5/5** | 3/5 | — | 0 |
 | Frozen Held-Out (`16` cases) | **16/16** | 11/16 | **140/144** strict (`142/144` adj.) | 0 (Baseline: 2) |
-| SATYABENCH-X (`40` cases) | **34/40** | 14/40 | **342/360** | 0 (Baseline: 3) |
+| SATYABENCH-X (`40` cases) | **34/40 (85%)** | 14/40 (35%) | **342/360 (95.0%)** | 0 (Baseline: 3) |
 | Live Paired Metamorphic | **7/7** | — | — | 0 |
+
+- **Consolidated API Totals:** **56** held-out & challenge cases, **504** requirement-level assessments (`482/504` strict matched), **+50 pp** decision accuracy gain over baseline on SATYABENCH-X, and **45/45** automated engineering tests (`40` Python + `5` Frontend Vitest).
 
 ---
 
@@ -89,7 +104,7 @@ python scripts/evaluate_native_comparison.py
 # 3. Run frontend tests and production build
 cd frontend && npm test && npm run build
 
-# 4. Start local backend (requires PATRAM_API_KEY in .env) & frontend
+# 4. Run local live-inference stack (requires PATRAM_API_KEY in .env)
 uvicorn scripts.api_server:app --host 127.0.0.1 --port 8000
 cd frontend && npm run dev -- --port 5173
 ```
@@ -98,6 +113,6 @@ cd frontend && npm run dev -- --port 5173
 
 ## Data Safety, Limitations & Licences
 
-- **Security:** `.env` is excluded from Git and frontend bundles; hosted static builds never call `localhost`.
-- **Known Limitations:** Playground `pages.mode: "all"` hits context overflow at 4+ pages (`FINAL-02`, `TEST-05`); SATYABENCH-X has 6 remaining failures out of 40 cases; all benchmark bundles are synthetic watermarked procurement documents.
+- **Security:** `.env` is excluded from Git and frontend bundles; `PATRAM_API_KEY` resides exclusively on Render.
+- **Known Limitations:** Playground `pages.mode: "all"` hits context overflow at 4+ pages (`FINAL-02`, `TEST-05`); `SATYABENCH-X` has 6 remaining failures out of 40; `TEST-11` had 1 requirement-level false accept while flagging `INCOMPLETE`; all benchmark bundles are synthetic watermarked documents.
 - **Model & Licence:** Built on BharatGen `Patram 1.5` (`patram1.5-7B`); repository code is MIT-licensed.

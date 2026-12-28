@@ -44,6 +44,7 @@ const TABS: Array<{ id: TabId; label: string; icon: React.ComponentType<{ classN
 export default function App() {
   const [manifest, setManifest] = useState<CaseManifestEntry[]>([]);
   const [selectedCaseId, setSelectedCaseId] = useState<string>("DEV-03");
+  const [uploadedCase, setUploadedCase] = useState<GroundTruthCase | null>(null);
   const [activeCase, setActiveCase] = useState<GroundTruthCase | null>(null);
   const [activeTab, setActiveTab] = useState<TabId>("overview");
   const [activePage, setActivePage] = useState<number>(1);
@@ -85,6 +86,11 @@ export default function App() {
 
   useEffect(() => {
     if (!selectedCaseId) return;
+    if (uploadedCase && selectedCaseId === uploadedCase.case_id) {
+      setActiveCase(uploadedCase);
+      setLoadError(null);
+      return;
+    }
     fetchGroundTruth(selectedCaseId)
       .then((gt) => {
         setActiveCase(gt);
@@ -100,7 +106,7 @@ export default function App() {
         setTaskHistory([]);
       })
       .catch((err) => setLoadError(err instanceof Error ? err.message : "Failed to load case"));
-  }, [selectedCaseId]);
+  }, [selectedCaseId, uploadedCase]);
 
   const satyaRun =
     importedRuns.find((r) => r.case_id === selectedCaseId && r.system !== "baseline") ?? null;
@@ -227,6 +233,33 @@ export default function App() {
       const res = await fetch(`${apiBase}/api/audit/upload`, { method: "POST", body: form });
       if (!res.ok) throw new Error(`Upload audit failed (${res.status})`);
       const run = (await res.json()) as ImportedRunResult;
+      const blobUrl = URL.createObjectURL(file);
+      const docCount = Math.max(
+        run.total_pages ?? 1,
+        ...run.confirmed_amendments.map((c) => c.amendment_page ?? 1),
+        1
+      );
+      const customCase: GroundTruthCase = {
+        case_id: run.case_id,
+        split: "test",
+        category: "live_upload",
+        title: file.name,
+        tender_reference: run.tender_reference ?? "Uploaded Tender",
+        expected_decision: run.overall_decision,
+        bundle_pdf: blobUrl,
+        total_pages: docCount,
+        documents: run.documents_processed ?? [file.name],
+        original_requirements: run.original_requirements ?? run.current_requirements,
+        expected_current_requirements: run.current_requirements,
+        expected_changes: run.confirmed_amendments,
+        expected_conflicts: run.unresolved_conflicts,
+        expected_missing: run.missing_information,
+      };
+      setUploadedCase(customCase);
+      setActiveCase(customCase);
+      setSelectedCaseId(run.case_id);
+      setActivePage(1);
+      setSelectedField(null);
       setImportedRuns((prev) => [
         ...prev.filter((p) => !(p.case_id === run.case_id && p.system !== "baseline")),
         run,
@@ -235,7 +268,7 @@ export default function App() {
     } catch (err) {
       setLoadError(
         err instanceof Error
-          ? `${err.message}. Start the local FastAPI backend or explore a sample audit.`
+          ? `${err.message}. If Render is waking from cold start, wait 15 seconds and retry, or explore a sample audit.`
           : "Upload audit failed"
       );
     } finally {

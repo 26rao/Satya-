@@ -1,39 +1,31 @@
 # SATYA — Smart Tender Amendment Auditor
 **Track 1: Paperwork on Autopilot | BharatGen Patram Innovision Hackathon 2026**
+**Live App:** https://satya-teal.vercel.app/ | **Backend:** https://satya-backend-osdf.onrender.com/ | **Repo:** https://github.com/26rao/Satya-
 
 ## 1. Problem Statement
-Indian MSMEs, small contractors, and suppliers participating in government procurement frequently face multi-corrigendum tenders. A single Notice Inviting Tender (NIT) may be followed by several corrigenda revising submission deadlines, Earnest Money Deposit (EMD), turnover thresholds, mandatory certificates, or portal submission procedures. Manually reconciling these documents is error-prone: missing an amendment or letting an unrelated corrigendum overwrite an earlier revision leads to bid disqualification.
+Indian MSMEs, small contractors, and suppliers participating in government tenders routinely face multi-corrigendum procurement notices. Successive corrigenda revise submission deadlines, Earnest Money Deposit (EMD), turnover thresholds, mandatory certificates, and portal procedures. Manually reconciling these documents is error-prone: missing an amendment or letting a later EMD corrigendum erase an earlier deadline extension leads to bid disqualification.
 
 ## 2. Technical Approach
-SATYA automates tender amendment auditing on **BharatGen Playground** using **Patram 1.5** (7B vision-language model) paired with native Check and Review gates:
-- **Bundle Ingestion (≤ 8 pages/step):** Reads original tender and sequential corrigenda directly as document images without separate OCR.
-- **Field-Level Amendment Resolution (Temporal Evidence Graph):** Models claims using explicit relationships (`SUPERSEDES`, `UNCHANGED`, `CONTRADICTS`, `DIFFERENT_FIELD`, `UNRESOLVED`, `SUPPORTS`). A later corrigendum revising EMD (`"other conditions unchanged"`) preserves an earlier deadline extension rather than erasing it.
-- **Trustworthy by Design:** Mismatched tender references, same-day contradictory revisions, ambiguous dates (`"second week of January"`), and missing referenced corrigenda trigger `REVIEW REQUIRED` or `INCOMPLETE` instead of silent guessing.
-- **Change Impact Map:** Translates each confirmed revision into practical bidder impact and an actionable checklist grouped by Financial Preparation, Documentation, Eligibility Reassessment, Submission Scheduling, and Human Review.
-- **Supplementary Intelligence Workspace:** A static React + TypeScript application (`frontend/`) that visualizes SATYABENCH documents, Temporal Evidence Graphs, Change Impact Maps, and imported Playground evaluation results.
+SATYA pairs **BharatGen Patram 1.5** (`patram1.5-7B`) with deterministic verification across two complementary layers:
+- **Independent Track 1 Native Workflow (`workflow/satya-workflow-v6.json`):** Runs directly inside BharatGen Playground (`d1` document → `e1` Page 1 baseline + `e2` corrigenda scan → `c1` deterministic checks → `r1..r4` decision routing to `RESOLVED`, `REVIEW REQUIRED`, or `INCOMPLETE`).
+- **Supplementary Hosted Patram 1.5 Workspace (Vercel + Render):**
+  - **Document Reliability Firewall & Temporal Evidence Graph:** Models `SUPERSEDES`, `UNCHANGED`, `CONTRADICTS`, `DIFFERENT_FIELD`, `UNRESOLVED`, and `SUPPORTS` deterministically, flagging mismatched tender references, same-day conflicts, and cross-field schedule inconsistencies (e.g., `submission_deadline > bid_opening_date` in `DEV-03`).
+  - **My Business Profile (Bidder Digital Twin):** Distinguishes tender requirement increases from actual bidder funding shortfalls and missing certificates.
+  - **Amendment Shockwave:** Automatically reopens completed preparation tasks invalidated by confirmed amendments while preserving unaffected work.
 
-## 3. Evaluation Setup (SATYABENCH)
-We constructed **SATYABENCH** (21 synthetic Indian government tender bundles, watermarked as demonstration material, with pre-registered ground truth in `data/ground_truth/`):
-- **Development split (5 cases):** Clean tender, deadline extension, sequential partial amendments, conflicting EMDs, mismatched tender reference.
-- **Held-out test split (16 cases, distinct org families):** Covers clean tenders, revised EMD, turnover/experience thresholds, additional certificates, 3-step sequential revisions, semantic date distractors (bid opening vs submission deadline), conflicting deadlines, ambiguous dates, wrong tender refs, missing referenced corrigendum, omitted critical fields, submission method changes, and visually degraded/obscured scans.
+## 3. Evaluation & Genuine Results
+*(Native Playground and API benchmarks are kept strictly separate and reproducible via `python scripts/reproduce_all_evals.py`.)*
 
-## 4. Results & Reproducibility
-> **Track 1 Native Playground Status:** `workflow/satya-workflow-v4.json` passed all 9 automated checks on the genuine `DEV-01` Playground run. Full 16-case Playground capture is to be recorded in `results/satya/` and scored via `python scripts/evaluate.py --predictions results/ --ground-truth data/ground_truth/`.
+### Native Playground Evaluation (`workflow/satya-workflow-v6.json` vs. `workflow/patram-native-baseline.json`)
+- **`FINAL-01`–`FINAL-04` Comparison:** SATYA v6 scored **3/4** (`36/36` orig req accuracy, `0` false approvals, `1` context failure on `FINAL-02`, dual-routing caveat on `FINAL-04`) vs. Native Patram Baseline **2/4** (`0` false approvals, `1` context failure on `FINAL-02`, misclassified `FINAL-03` as `INCOMPLETE` and set `effective_emd_amount: 75000`).
+- **`TEST-06`–`TEST-10` on `v6`:** `4/4` saved captures pass + `TEST-08` inline pass.
 
-### Supplementary Hosted Patram 1.5 API Evaluation (16 Untouched Held-Out Cases)
-*(Kept strictly separate from native Playground workflow evaluation; frozen manifest in `results/api_test_eval/frozen_eval_manifest.json`.)*
+### Supplementary Hosted Patram 1.5 API Benchmarks (`56` cases, `504` requirement assessments)
+- **Frozen Held-Out (`16` cases):** SATYA **16/16 (100%)** decision accuracy, **140/144 (97.2%)** strict / **142/144 (98.6%)** adjudicated reqs, **0/16** parse failures vs. Baseline **11/16 (68.8%)**, **2/16** parse failures.
+- **SATYABENCH-X (`40` cases):** SATYA **34/40 (85.0%)** decision accuracy and **342/360 (95.0%)** req accuracy (**+50 pp** decision gain over Baseline **14/40 = 35.0%**), **0** parse failures vs. **3** baseline parse failures.
+- **Live Paired Metamorphic (`7` pairs) & Engineering Tests:** **7/7** metamorphic pairs passed; **45/45** automated tests (`40` Python + `5` Frontend Vitest) passed.
 
-| Metric | Fair Baseline (Patram 1.5) | SATYA (Patram 1.5 + Engine) |
-| --- | --- | --- |
-| Decision Accuracy | 11/16 (68.75%) | **16/16 (100.0%)** |
-| Parse Failures | 2/16 (`TEST-01`, `TEST-14`) | **0/16** |
-| Current Requirement Accuracy | 88/144 (61.11%) | **140/144 (97.22%)** |
-| Change Precision / Recall | 7/12 (58.33%) / 7/13 (53.85%) | **10/10 (100%) / 10/13 (76.92%)** |
-| Conflict Detection Accuracy | 4/4 (100%) | **4/4 (100%)** |
-| Incorrect Accepted (Decision / Req) | 0 / — | **0 / 1** (`TEST-11` EMD) |
-| Model Calls / Tokens / Avg Latency | 16 / 91,812 / 7.75s | 30 / 94,692 / 11.40s |
-
-## 5. Limitations, Gaps & Future Work
-- **Native Playground vs API Gap:** The native Playground v2 schema (`satya-workflow-v4.json`) handles core extraction, tender-reference checks, conflict/missing flags, and `RESOLVED` / `REVIEW REQUIRED` / `INCOMPLETE` routing; richer features (Temporal Evidence Graph visualization, Amendment Shockwave task reopening, and Bidder Digital Twin) live in the supplementary web app / FastAPI bridge (`scripts/api_server.py`).
-- **8-page per-step ceiling:** Large NITs require pre-splitting into relevant NIT + Corrigendum sections.
-- **Held-out failure analysis:** All 3 missed changes (`TEST-03`, `TEST-04`, `TEST-13`) were actually extracted by Patram 1.5 but failed strict string containment against ground truth phrasing.
+## 4. Disclosed Limitations & Gaps
+- **Incomplete Mandatory Native Coverage:** `TEST-01`–`TEST-05` and `TEST-11`–`TEST-16` remain pending on `v6` because BharatGen Playground has no public workflow-execution API (`v4` & `v5` earlier runs are preserved separately).
+- **Playground Context Ceiling:** `pages.mode: "all"` hits context overflow at 4+ pages (`FINAL-02`, `TEST-05`).
+- **Synthetic Benchmark Scope:** All 56 API cases and native bundles are synthetic watermarked tender documents rather than live public-portal tenders.
