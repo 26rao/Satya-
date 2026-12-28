@@ -12,11 +12,11 @@
 | `TEST-03` | `data/test/TEST-03/TEST-03_bundle.pdf` | `RESOLVED` (`r2`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-03.json` | — |
 | `TEST-04` | `data/test/TEST-04/TEST-04_bundle.pdf` | `RESOLVED` (`r2`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-04.json` | — |
 | `TEST-05` | `data/test/TEST-05/TEST-05_bundle.pdf` | `RESOLVED` (`r2`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-05.json` | — |
-| `TEST-06` | `data/test/TEST-06/TEST-06_bundle.pdf` | `RESOLVED` (`r2`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-06.json` | — |
-| `TEST-07` | `data/test/TEST-07/TEST-07_bundle.pdf` | `RESOLVED` (`r2`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-07.json` | — |
-| `TEST-08` | `data/test/TEST-08/TEST-08_bundle.pdf` | `REVIEW REQUIRED` (`r3`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-08.json` | — |
-| `TEST-09` | `data/test/TEST-09/TEST-09_bundle.pdf` | `REVIEW REQUIRED` (`r3`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-09.json` | — |
-| `TEST-10` | `data/test/TEST-10/TEST-10_bundle.pdf` | `REVIEW REQUIRED` (`r3`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-10.json` | — |
+| `TEST-06` | `data/test/TEST-06/TEST-06_bundle.pdf` | `RESOLVED` (`r2`) | `RESOLVED` (`r2`, `v6` 10/10 checks) | **PASS** | `results/native_v6/TEST-06-v6.json` | — |
+| `TEST-07` | `data/test/TEST-07/TEST-07_bundle.pdf` | `RESOLVED` (`r2`) | `RESOLVED` (`r2`, `v6` 10/10 checks) | **PASS** | `results/native_v6/TEST-07-v6.json` | — |
+| `TEST-08` | `data/test/TEST-08/TEST-08_bundle.pdf` | `REVIEW REQUIRED` (`r3`) | `REVIEW REQUIRED` (`r3`, `v6` conflict flagged) | **PASS** | Inline `v6` Playground run | — |
+| `TEST-09` | `data/test/TEST-09/TEST-09_bundle.pdf` | `REVIEW REQUIRED` (`r3`) | `REVIEW REQUIRED` (`r3`, `v6` ambiguous date flagged) | **PASS** | `results/native_v6/TEST-09-v6.json` | — |
+| `TEST-10` | `data/test/TEST-10/TEST-10_bundle.pdf` | `REVIEW REQUIRED` (`r3`) | `REVIEW REQUIRED` (`r3`, `v6` ref mismatch `SWM-77`) | **PASS** | `results/native_v6/TEST-10-v6.json` | — |
 | `TEST-11` | `data/test/TEST-11/TEST-11_bundle.pdf` | `INCOMPLETE` (`r4`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-11.json` | — |
 | `TEST-12` | `data/test/TEST-12/TEST-12_bundle.pdf` | `INCOMPLETE` (`r4`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-12.json` | — |
 | `TEST-13` | `data/test/TEST-13/TEST-13_bundle.pdf` | `RESOLVED` (`r2`) | *Pending manual Playground run* | — | Save to `results/satya/TEST-13.json` | — |
