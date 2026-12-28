@@ -69,7 +69,7 @@ export function InvestigationScreen({
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Left: Large Readable PDF Viewer */}
-      <section className="flex flex-col rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-xs lg:col-span-6">
+      <section className="flex flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] satya-surface lg:col-span-6">
         <div className="flex items-center justify-between border-b border-[#E2E8F0] px-4 py-3">
           <div className="flex items-center gap-2">
             <FileText className="h-4 w-4 text-[#183B56]" />
@@ -117,19 +117,19 @@ export function InvestigationScreen({
           ))}
         </div>
 
-        <div className="h-[600px] w-full bg-[#FAFAF9] p-2">
+        <div className="h-[620px] w-full bg-[#1E293B] p-3">
           <iframe
             key={pdfUrl}
             src={pdfUrl}
             title={`${activeCase.case_id} PDF`}
-            className="h-full w-full rounded-lg border border-[#E2E8F0]"
+            className="h-full w-full rounded-lg border border-[#334155] bg-white shadow-md"
           />
         </div>
       </section>
 
       {/* Right: Clause Comparison, Revision History & Warnings */}
       <section className="flex flex-col gap-4 lg:col-span-6">
-        <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-4 shadow-xs space-y-3">
+        <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 satya-surface space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-[#17212B]">Clause & Evidence Review</h2>

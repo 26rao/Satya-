@@ -148,10 +148,10 @@ describe("SATYA Frontend", () => {
 
   it("renders Overview landing, switches to Tender Summary & Accuracy, and activates Guided Demo", async () => {
     render(<App />);
-    expect(await screen.findByText("Never miss a tender change.")).toBeInTheDocument();
+    expect(await screen.findByText("Never miss what changed.")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Explore a sample audit/i }));
-    expect(await screen.findByText("Before vs. current requirements")).toBeInTheDocument();
+    expect(await screen.findByText(/Amended & flagged requirements/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Accuracy & Testing/i }));
     expect(screen.getByText(/All benchmark suites are kept strictly separate/i)).toBeInTheDocument();

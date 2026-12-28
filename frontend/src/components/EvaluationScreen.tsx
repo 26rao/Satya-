@@ -183,47 +183,61 @@ export function EvaluationScreen({
       )}
 
       {suiteMode === "final_4" && (
-        <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xs space-y-4 text-xs">
-          <h2 className="text-sm font-semibold text-[#17212B]">Consolidated Native Challenge (FINAL-01 to FINAL-04 on v6)</h2>
+        <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 satya-surface space-y-4 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold text-[#17212B]">
+              Consolidated Native Challenge: SATYA v6 (3/4) vs. Native Patram Baseline (2/4)
+            </h2>
+            <span className="rounded-md border border-[#183B56]/20 bg-[#183B56]/5 px-2.5 py-0.5 font-medium text-[#183B56]">
+              Genuine Playground captures · 0 incorrect automatic approvals
+            </span>
+          </div>
           <p className="text-[#64748B]">
-            Supplementary 3–4 page end-to-end bundles (does not replace the mandatory 15-case test set).
+            Supplementary 3–4 page end-to-end bundles (does not replace the mandatory 15-case test set). Both workflows hit the Playground 4-page context limit on FINAL-02.
           </p>
-          <table className="w-full text-left">
-            <thead className="border-b border-[#E2E8F0] bg-[#FAFAF9] text-[#64748B]">
-              <tr>
-                <th className="px-4 py-2.5">Bundle</th>
-                <th className="px-4 py-2.5">Pages</th>
-                <th className="px-4 py-2.5">Expected</th>
-                <th className="px-4 py-2.5">Actual v6 Outcome</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#E2E8F0]">
-              <tr>
-                <td className="px-4 py-2.5 font-mono">FINAL-01</td>
-                <td className="px-4 py-2.5">3</td>
-                <td className="px-4 py-2.5">RESOLVED (r2)</td>
-                <td className="px-4 py-2.5 font-semibold text-[#15803D]">PASS — All 9 amended fields extracted (10/10)</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-2.5 font-mono">FINAL-02</td>
-                <td className="px-4 py-2.5">4</td>
-                <td className="px-4 py-2.5">RESOLVED (r2)</td>
-                <td className="px-4 py-2.5 font-semibold text-[#B91C1C]">FAIL — Context limit exceeded on 4 pages; safely rejected at c1</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-2.5 font-mono">FINAL-03</td>
-                <td className="px-4 py-2.5">3</td>
-                <td className="px-4 py-2.5">REVIEW REQUIRED (r3)</td>
-                <td className="px-4 py-2.5 font-semibold text-[#15803D]">PASS — Ref mismatch, conflicting EMDs, vague date caught</td>
-              </tr>
-              <tr>
-                <td className="px-4 py-2.5 font-mono">FINAL-04</td>
-                <td className="px-4 py-2.5">3</td>
-                <td className="px-4 py-2.5">INCOMPLETE (r4)</td>
-                <td className="px-4 py-2.5 font-semibold text-[#15803D]">PASS — Dual routed to r3 (obscured) + r4 (missing Corrigendum-1)</td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left">
+              <thead className="border-b border-[#E2E8F0] bg-[#FAFAF9] text-[#64748B]">
+                <tr>
+                  <th className="px-4 py-2.5">Bundle</th>
+                  <th className="px-4 py-2.5">Pages</th>
+                  <th className="px-4 py-2.5">Expected</th>
+                  <th className="px-4 py-2.5">SATYA v6</th>
+                  <th className="px-4 py-2.5">Native Patram Baseline</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E2E8F0]">
+                <tr>
+                  <td className="px-4 py-2.5 font-mono">FINAL-01</td>
+                  <td className="px-4 py-2.5">3</td>
+                  <td className="px-4 py-2.5">RESOLVED (r2)</td>
+                  <td className="px-4 py-2.5 font-semibold text-[#15803D]">PASS — All 9 amended fields (10/10)</td>
+                  <td className="px-4 py-2.5 font-semibold text-[#15803D]">PASS — RESOLVED (all 9 fields)</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-mono">FINAL-02</td>
+                  <td className="px-4 py-2.5">4</td>
+                  <td className="px-4 py-2.5">RESOLVED (r2)</td>
+                  <td className="px-4 py-2.5 font-semibold text-[#B91C1C]">FAIL — 4-page context overflow; safely rejected</td>
+                  <td className="px-4 py-2.5 font-semibold text-[#B91C1C]">FAIL — 4-page context overflow (e1 error)</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-mono">FINAL-03</td>
+                  <td className="px-4 py-2.5">3</td>
+                  <td className="px-4 py-2.5">REVIEW REQUIRED (r3)</td>
+                  <td className="px-4 py-2.5 font-semibold text-[#15803D]">PASS — Ref mismatch, conflicting EMDs, vague date</td>
+                  <td className="px-4 py-2.5 font-semibold text-[#B45309]">FAIL — Predicted INCOMPLETE; set EMD 75,000</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-mono">FINAL-04</td>
+                  <td className="px-4 py-2.5">3</td>
+                  <td className="px-4 py-2.5">INCOMPLETE (r4)</td>
+                  <td className="px-4 py-2.5 font-semibold text-[#15803D]">PASS (caveat) — Dual routed to r3 + r4</td>
+                  <td className="px-4 py-2.5 font-semibold text-[#15803D]">PASS — INCOMPLETE (caught missing + obscured)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
       )}
 

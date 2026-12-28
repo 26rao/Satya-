@@ -87,13 +87,27 @@ def _score_native_baseline(base_dir: Path, gt_dir: Path) -> dict[str, Any]:
         if e1b.get("status") == "error":
             ctx_failures += 1
         pred_dec = str(e1b.get("facts", {}).get("overall_decision") or "ERROR").upper().strip()
+        if pred_dec.startswith("INCOMPLETE"):
+            pred_dec = "INCOMPLETE"
+        elif pred_dec.startswith("REVIEW REQUIRED"):
+            pred_dec = "REVIEW REQUIRED"
+        elif pred_dec.startswith("RESOLVED"):
+            pred_dec = "RESOLVED"
         exp_dec = gt["expected_decision"]
         ok = pred_dec == exp_dec
         if ok:
             dec_ok += 1
         if exp_dec in ("REVIEW REQUIRED", "INCOMPLETE") and pred_dec == "RESOLVED":
             false_approvals += 1
-        rows.append({"case_id": cid, "expected": exp_dec, "predicted": pred_dec, "e1_error": e1b.get("error"), "pass": ok})
+        rows.append({
+            "case_id": cid,
+            "expected": exp_dec,
+            "predicted": pred_dec,
+            "e1_error": e1b.get("error"),
+            "conflicts_detected": bool(e1b.get("facts", {}).get("conflicts_or_ambiguities")),
+            "missing_detected": bool(e1b.get("facts", {}).get("missing_evidence")),
+            "pass": ok,
+        })
 
     return {
         "system": "Patram 1.5 Native Baseline (patram-native-baseline.json)",

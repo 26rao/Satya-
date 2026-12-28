@@ -21,8 +21,8 @@ SATYA pairs **BharatGen Patram 1.5** (`patram1.5-7B`) with deterministic verific
   - Frozen Held-Out (`16` cases): SATYA **16/16 (100%)** decision accuracy, **140/144 (97.22%)** strict / **142/144 (98.61%)** adjudicated reqs, **0/16** parse failures vs Baseline **11/16 (68.75%)**, **2/16** parse failures.
   - SATYABENCH-X (`40` cases): SATYA Firewall v2 **34/40 (85.0%)** decision accuracy vs Baseline **14/40 (35.0%)**.
   - Live Metamorphic (`7` pairs): **7/7** passed.
-- **Native Playground (`v6`):** `4/4` saved `TEST-*` (`TEST-06, 07, 09, 10`) + `TEST-08` inline pass; `3/4` `FINAL-*` pass (`FINAL-02` hit Playground 4-page context limit and was safely rejected).
-- **Limitations:** Playground `mode: "all"` hits context limits at 4+ pages; native `TEST-01..05` & `TEST-11..16` captures and `patram-native-baseline.json` runs on `FINAL-01..04` remain manual Playground steps.
+- **Native Playground (`v6` vs. Native Patram Baseline):** `4/4` saved `TEST-*` (`TEST-06, 07, 09, 10`) + `TEST-08` inline pass; on `FINAL-01`–`FINAL-04`, **SATYA v6 scored 3/4** (`36/36` orig req, `0` false approvals, `1` context failure on `FINAL-02`, dual-routing caveat on `FINAL-04`) vs **Native Patram Baseline (`patram-native-baseline.json`) 2/4** (`0` false approvals, `1` context failure on `FINAL-02`, misclassified `FINAL-03` as `INCOMPLETE` and set `effective_emd_amount: 75000`).
+- **Limitations:** Playground `mode: "all"` hits context limits at 4+ pages; native `TEST-01..05` & `TEST-11..16` captures remain manual Playground steps.
 
 ## Links
 - **GitHub Repository:** https://github.com/26rao/Satya-

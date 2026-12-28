@@ -3,6 +3,7 @@ import { AlertTriangle, CheckSquare, Download, FileCheck2, History, RotateCcw, S
 import type { ChangeRecord, ConflictRecord, GroundTruthCase, ImportedRunResult } from "../types/satya";
 import type { BidderProfile } from "../utils/bidderTwin";
 import type { ConsequenceBundle } from "../utils/consequenceEngine";
+import { getApiBaseUrl } from "../utils/satyaData";
 import type { ShockwaveTask, TaskHistoryEntry } from "../utils/shockwave";
 
 interface Props {
@@ -77,9 +78,11 @@ export function ActionChecklistScreen({
   };
 
   const exportPdf = async () => {
-    const apiBase =
-      (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ??
-      "http://127.0.0.1:8000";
+    const apiBase = getApiBaseUrl();
+    if (!apiBase) {
+      window.print();
+      return;
+    }
     try {
       const res = await fetch(`${apiBase}/api/report/pdf`, {
         method: "POST",
@@ -111,7 +114,7 @@ export function ActionChecklistScreen({
 
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xs">
+      <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 satya-surface">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">

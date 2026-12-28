@@ -182,3 +182,15 @@ export async function fetchGroundTruth(caseId: string): Promise<GroundTruthCase>
   if (!res.ok) throw new Error(`Failed to load ground truth for ${caseId}.`);
   return (await res.json()) as GroundTruthCase;
 }
+
+export function getApiBaseUrl(): string | null {
+  const configured = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
+  if (configured) return configured.replace(/\/$/, "");
+  if (
+    typeof window !== "undefined" &&
+    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+  ) {
+    return "http://127.0.0.1:8000";
+  }
+  return null;
+}

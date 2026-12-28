@@ -55,7 +55,7 @@ export function BidderTwinPanel({
 
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-xs space-y-5">
+      <section className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 satya-surface space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="flex items-center gap-2 text-lg font-semibold text-[#17212B]">

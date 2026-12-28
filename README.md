@@ -2,62 +2,102 @@
 
 **Every amendment understood. Every bid requirement accounted for.**
 
-Submission for **BharatGen Patram Innovision Hackathon 2026 — Track 1: Paperwork on Autopilot**.
+SATYA helps Indian MSMEs, contractors, and procurement teams understand what changed across government tender corrigenda, how those changes affect their business capacity, and which preparation tasks need immediate attention.
 
-SATYA transforms changing Indian government tender documents into evidence-backed, bidder-specific decisions and automatically reopens preparation tasks invalidated by revisions.
-
----
-
-## Key Capabilities
-- **Native Track 1 Playground Workflow (`workflow/satya-workflow-v4.json`):** Independently executable BharatGen Playground v2 workflow (`e1` page-1 baseline, `e2` all-page corrigenda scan, `c1` deterministic integrity/reference/conflict checks, `r1`–`r4` outcome routing).
-- **Hosted Patram 1.5 API + Document Reliability Firewall (`scripts/patram_client.py`, `scripts/satya_auditor.py`, `scripts/satya_firewall.py`):** Multimodal page-image inference (`patram1.5-7B`) paired with `TemporalEvidenceGraph` (`SUPERSEDES`, `UNCHANGED`, `CONTRADICTS`, `DIFFERENT_FIELD`, `UNRESOLVED`, `SUPPORTS`) and a 10-point deterministic validation pipeline.
-- **Signature Operational Features (`frontend/`):**
-  - **Tender Investigation & Time Machine:** 3-panel PDF viewer, filterable Change Register, field-level version history, and word-level evidence redlining.
-  - **Tender Consequence Engine, Amendment Shockwave & Bidder Digital Twin:** Distinguishes requirement increases from actual bidder funding shortfalls, quarantines unresolved conflicts, reopens invalidated preparation tasks with history, and exports JSON & ReportLab PDF **Bid Readiness Reports**.
-  - **Reliability Observatory & 11-Step Judge Mode:** Displays frozen held-out (`16` cases) and SATYABENCH-X (`40` cases) results separately from native Playground imports, plus a ≤3-minute guided demonstration with Challenge Arena.
+Built for **BharatGen Patram Innovision Hackathon 2026** (**Track 1 — Paperwork on Autopilot**).
 
 ---
 
-## Measured Benchmarks (`patram1.5-7B`, Supplementary API — Kept Separate from Playground)
+## Live Demo & Screenshots
 
-| Suite | Cases | SATYA Decision Acc | Baseline Decision Acc | SATYA Req Acc | SATYA Parse Fails |
-| --- | --- | --- | --- | --- | --- |
-| Development (`DEV-01`–`DEV-05`) | 5 | **5/5 (100%)** | 3/5 (60%) | 45/45 (100%) | 0/5 |
-| Frozen Held-Out (`TEST-01`–`TEST-16`, strict) | 16 | **16/16 (100%)** | 11/16 (68.75%) | 140/144 (97.22%) | 0/16 |
-| Frozen Held-Out (semantic-adjudicated) | 16 | **16/16 (100%)** | 11/16 (68.75%) | 142/144 (98.61%) | 0/16 |
-| SATYABENCH-X Adversarial (`X-01`–`X-40`) | 40 | **34/40 (85.0%)** | 14/40 (35.0%) | 342/360 (95.0%) | 0/40 |
-| Live Paired Metamorphic | 7 pairs | **7/7 passed** | — | — | 0 |
+- **Local Live Application:** `http://localhost:5173` (with FastAPI backend at `http://127.0.0.1:8000`)
+- **Public Deployment Status:** Static recorded-results frontend is configured for Vercel (`frontend/vercel.json`, `frontend/dist` verified) without exposing `PATRAM_API_KEY` or calling `localhost` from hosted visitors. Vercel CLI is currently logged out (`vercel login` required to publish). No paid backend hosting was provisioned.
+
+![SATYA Overview](docs/screenshots/overview_desktop.png)
+![SATYA Tender Summary](docs/screenshots/tender_summary_desktop.png)
+![SATYA Native Comparison](docs/screenshots/evaluation_native_comparison.png)
 
 ---
 
-## Quick Start & Reproduction
+## Core User Workflow
 
-### 1. Run Automated Verification
-```powershell
-python scripts/validate_workflow.py workflow/satya-workflow-v4.json
+1. **Upload tender documents** (or explore a genuine sample audit on the landing workspace).
+2. **Tender Summary:** Review unresolved issues and deterministic schedule consistency warnings first, inspect prominent financial/deadline deltas, and review changed requirements above a collapsible unchanged-requirements section.
+3. **Document Review:** Inspect side-by-side clauses, page-linked PDF evidence, and the **Tender Time Machine** revision timeline.
+4. **Business Impact (`My Business Profile`):** Enter EMD budget, annual turnover, experience, completed works, and certificates to separate requirement increases from actual bidder shortfalls.
+5. **Action Checklist (`Amendment Shockwave`):** Automatically reopen completed tasks invalidated by confirmed amendments while preserving unaffected work, and export a Bid Readiness PDF/JSON report.
+6. **Accuracy & Testing:** Inspect strictly separated API and Native Playground evaluation suites.
+
+---
+
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for full details and component diagrams.
+
+- **Track 1 Native Playground Workflow:** [workflow/satya-workflow-v6.json](workflow/satya-workflow-v6.json) (independently executable in BharatGen Playground without the custom website).
+- **Native Playground Baseline:** [workflow/patram-native-baseline.json](workflow/patram-native-baseline.json) (same `Patram 1.5` model, direct evidence-aware extraction, no SATYA deterministic `c1` checks or `r2`/`r3`/`r4` routing).
+- **Supplementary API & Deterministic Engine:** FastAPI (`scripts/api_server.py`) + Patram 1.5 (`patram1.5-7B` at `https://api-fnvaqy8u.bharatgen.com/v1/chat/completions`) + Document Reliability Firewall (`satya/firewall.py`) + Temporal Evidence Graph (`satya/evidence_graph.py`) + Tender Consequence Engine.
+
+---
+
+## Native Playground Evaluation (Track 1)
+
+### Consolidated Native Challenge (`FINAL-01` – `FINAL-04`): SATYA v6 vs. Native Patram Baseline
+
+Scored with `python scripts/evaluate_native_comparison.py` against identical ground truth ([native_comparison_summary.json](results/native_baseline/native_comparison_summary.json)):
+
+| Bundle | Pages | Expected | SATYA v6 (`satya-workflow-v6.json`) | Native Patram Baseline (`patram-native-baseline.json`) |
+| --- | --- | --- | --- | --- |
+| `FINAL-01` | 3 | `RESOLVED` | **PASS** (`RESOLVED`, 9/9 fields) | **PASS** (`RESOLVED`, 9/9 fields) |
+| `FINAL-02` | 4 | `RESOLVED` | **FAIL** (4-page context overflow; safely rejected) | **FAIL** (4-page context overflow at `e1`) |
+| `FINAL-03` | 3 | `REVIEW REQUIRED` | **PASS** (`REVIEW REQUIRED`) | **FAIL** (predicted `INCOMPLETE`; set `effective_emd_amount: 75000`) |
+| `FINAL-04` | 3 | `INCOMPLETE` | **PASS*** (`r3` + `r4` dual-routing caveat) | **PASS** (`INCOMPLETE`, flagged missing + obscured) |
+| **Total** | — | — | **3/4** (`36/36` orig req, `0` false approvals, `1` context fail) | **2/4** (`0` false approvals, `1` context fail) |
+
+*\*`FINAL-04` intentionally combines a missing Corrigendum-1 and an obscured stamp, triggering both `r3` (`REVIEW REQUIRED`) and `r4` (`INCOMPLETE`) in SATYA v6.*
+
+### Native Coverage Disclosure
+
+- **Completed on `v6`:** `TEST-06`–`TEST-10` (5/5 saved + inline pass) plus `FINAL-01`–`FINAL-04` (3/4).
+- **Incomplete Mandatory Native Coverage:** `TEST-01`–`TEST-05` and `TEST-11`–`TEST-16` remain pending on `v6` because BharatGen Playground has no public workflow-execution API (`v4` & `v5` earlier results are preserved separately). API benchmarks below do **not** substitute for native Playground runs.
+
+---
+
+## Supplementary API Benchmarks (Patram 1.5 API)
+
+Kept strictly separate from native Playground runs; reproducible without new inference via `python scripts/reproduce_all_evals.py`:
+
+| Suite | SATYA Decision | Baseline Decision | SATYA Req Accuracy | SATYA Parse Fails |
+| --- | --- | --- | --- | --- |
+| Development (`5` cases) | **5/5** | 3/5 | — | 0 |
+| Frozen Held-Out (`16` cases) | **16/16** | 11/16 | **140/144** strict (`142/144` adj.) | 0 (Baseline: 2) |
+| SATYABENCH-X (`40` cases) | **34/40** | 14/40 | **342/360** | 0 (Baseline: 3) |
+| Live Paired Metamorphic | **7/7** | — | — | 0 |
+
+---
+
+## Quickstart & Reproduction
+
+```bash
+# 1. Run Python unit tests (40 tests)
 python -m unittest discover -s tests -v
-cd frontend; npm test; npm run build
-```
 
-### 2. Local Live Demo (FastAPI + React)
-```powershell
-# Copy .env.example to .env and set PATRAM_API_KEY (never commit .env)
+# 2. Reproduce all saved evaluation metrics (zero new inference)
+python scripts/reproduce_all_evals.py
+python scripts/evaluate_native_comparison.py
+
+# 3. Run frontend tests and production build
+cd frontend && npm test && npm run build
+
+# 4. Start local backend (requires PATRAM_API_KEY in .env) & frontend
 uvicorn scripts.api_server:app --host 127.0.0.1 --port 8000
-
-# In a second terminal:
-cd frontend
-npm run dev
+cd frontend && npm run dev -- --port 5173
 ```
-
-### 3. Deployment
-- **Static / Recorded-Results Frontend (Vercel):** `frontend/vercel.json` is configured for `Root Directory: frontend` (`npm run build` → `dist/`). Without a public backend, the website runs as a complete recorded-results & benchmark demonstration.
-- **FastAPI Backend (`Dockerfile`, `requirements.txt`):** Configure `PATRAM_API_KEY` and `ALLOWED_ORIGINS` in backend environment secrets only. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ---
 
-## Submission Artifacts
-- Native Playground Workflow: [workflow/satya-workflow-v4.json](workflow/satya-workflow-v4.json) & [workflow/NATIVE_TEST_MATRIX.md](workflow/NATIVE_TEST_MATRIX.md)
-- Architecture & Licences: [docs/architecture.md](docs/architecture.md)
-- Two-Page Write-Up: [docs/submission-writeup.md](docs/submission-writeup.md)
-- Three-Minute Demo Script: [docs/demo-script.md](docs/demo-script.md)
-- Release Audit & Checklist: [RELEASE_AUDIT.md](RELEASE_AUDIT.md) & [FINAL_SUBMISSION_CHECKLIST.md](FINAL_SUBMISSION_CHECKLIST.md)
+## Data Safety, Limitations & Licences
+
+- **Security:** `.env` is excluded from Git and frontend bundles; hosted static builds never call `localhost`.
+- **Known Limitations:** Playground `pages.mode: "all"` hits context overflow at 4+ pages (`FINAL-02`, `TEST-05`); SATYABENCH-X has 6 remaining failures out of 40 cases; all benchmark bundles are synthetic watermarked procurement documents.
+- **Model & Licence:** Built on BharatGen `Patram 1.5` (`patram1.5-7B`); repository code is MIT-licensed.

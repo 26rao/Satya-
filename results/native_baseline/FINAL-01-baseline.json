@@ -1,0 +1,57 @@
+{
+  "workflow": "Patram 1.5 Native Baseline — Direct Tender Audit",
+  "ranAt": "2026-12-28T10:59:36.537Z",
+  "decision": null,
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Tender & corrigenda bundle",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Direct evidence-aware tender audit",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "tender_reference": "NGTC/2026/CH-01",
+        "original_submission_deadline": "28/12/2026",
+        "original_emd_amount": 60000,
+        "effective_submission_deadline": "09/01/2027",
+        "effective_bid_opening_date": "10/01/2027",
+        "effective_emd_amount": 95000,
+        "effective_performance_security": "3% of contract value",
+        "effective_turnover_or_experience": "Minimum Average Annual Turnover is revised to Rs. 70 Lakhs; Prior Experience is revised to Minimum 3 similar completed works in the last 5 years.",
+        "effective_technical_eligibility": "Valid Class-A HV Electrical License.",
+        "effective_required_documents": "In addition to original documents, bidders must submit a valid CEA Safety Clearance Certificate.",
+        "effective_submission_method": "submit strictly online via GeM / State e-Procurement Portal with Class-III DSC.",
+        "conflicts_or_ambiguities": null,
+        "missing_evidence": null,
+        "amendment_summary": "Page 2 (Corrigendum-1): Submission Deadline extended to 09/01/2027; Bid Opening Date revised to 10/01/2027; EMD revised from Rs. 60,000 to Rs. 95,000; Performance Security revised from 5% to 3% of contract value. Page 3 (Corrigendum-2): Turnover & Experience revised to Rs. 70 Lakhs and Minimum 3 similar completed works in the last 5 years; Technical Eligibility revised to Valid Class-A HV Electrical License; Additional Certificate: valid CEA Safety Clearance Certificate required; Submission Procedure: physical tender box discontinued, submit strictly online via GeM / State e-Procurement Portal with Class-III DSC.",
+        "overall_decision": "RESOLVED"
+      },
+      "text": "{\"tender_reference\": \"NGTC/2026/CH-01\", \"original_submission_deadline\": \"28/12/2026\", \"original_emd_amount\": 60000, \"effective_submission_deadline\": \"09/01/2027\", \"effective_bid_opening_date\": \"10/01/2027\", \"effective_emd_amount\": 95000, \"effective_performance_security\": \"3% of contract value\", \"effective_turnover_or_experience\": \"Minimum Average Annual Turnover is revised to Rs. 70 Lakhs; Prior Experience is revised to Minimum 3 similar completed works in the last 5 years.\", \"effective_technical_eligibility\": \"Valid Class-A HV Electrical License.\", \"effective_required_documents\": \"In addition to original documents, bidders must submit a valid CEA Safety Clearance Certificate.\", \"effective_submission_method\": \"submit strictly online via GeM / State e-Procurement Portal with Class-III DSC.\", \"conflicts_or_ambiguities\": \"none\", \"missing_evidence\": \"none\", \"amendment_summary\": \"Page 2 (Corrigendum-1): Submission Deadline extended to 09/01/2027; Bid Opening Date revised to 10/01/2027; EMD revised from Rs. 60,000 to Rs. 95,000; Performance Security revised from 5% to 3% of contract value. Page 3 (Corrigendum-2): Turnover & Experience revised to Rs. 70 Lakhs and Minimum 3 similar completed works in the last 5 years; Technical Eligibility revised to Valid Class-A HV Electrical License; Additional Certificate: valid CEA Safety Clearance Certificate required; Submission Procedure: physical tender box discontinued, submit strictly online via GeM / State e-Procurement Portal with Class-III DSC.\", \"overall_decision\": \"RESOLVED\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r1",
+      "title": "Direct baseline output review",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    }
+  ]
+}

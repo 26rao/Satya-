@@ -1,0 +1,57 @@
+{
+  "workflow": "Patram 1.5 Native Baseline — Direct Tender Audit",
+  "ranAt": "2026-12-28T11:00:26.367Z",
+  "decision": null,
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Tender & corrigenda bundle",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Direct evidence-aware tender audit",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "tender_reference": "WPDC/2026/CH-03",
+        "original_submission_deadline": "28/12/2026",
+        "original_emd_amount": 50000,
+        "effective_submission_deadline": null,
+        "effective_bid_opening_date": null,
+        "effective_emd_amount": 75000,
+        "effective_performance_security": null,
+        "effective_turnover_or_experience": null,
+        "effective_technical_eligibility": null,
+        "effective_required_documents": null,
+        "effective_submission_method": null,
+        "conflicts_or_ambiguities": "Conflicting EMD (Rs. 50,000 in original vs Rs. 75,000 in Corrigendum-1) and mismatched tender reference (WPDC/2026/CH-03 in original vs WPDC/2026/OTHER-99 in Corrigendum-2).",
+        "missing_evidence": "Corrigendum-2 is referenced but not provided in the document.",
+        "amendment_summary": "Corrigendum-1 (Page 2): EMD increased to Rs. 75,000; Bid Submission Deadline postponed to third week of January 2027. Corrigendum-2 (Page 3): Conflicting EMD (Rs. 1,15,000) and Mismatched Ref (WPDC/2026/OTHER-99).",
+        "overall_decision": "INCOMPLETE (abstain if uncertain)"
+      },
+      "text": "{\"tender_reference\": \"WPDC/2026/CH-03\", \"original_submission_deadline\": \"28/12/2026\", \"original_emd_amount\": 50000, \"effective_submission_deadline\": null, \"effective_bid_opening_date\": null, \"effective_emd_amount\": 75000, \"effective_performance_security\": null, \"effective_turnover_or_experience\": null, \"effective_technical_eligibility\": null, \"effective_required_documents\": null, \"effective_submission_method\": null, \"conflicts_or_ambiguities\": \"Conflicting EMD (Rs. 50,000 in original vs Rs. 75,000 in Corrigendum-1) and mismatched tender reference (WPDC/2026/CH-03 in original vs WPDC/2026/OTHER-99 in Corrigendum-2).\", \"missing_evidence\": \"Corrigendum-2 is referenced but not provided in the document.\", \"amendment_summary\": \"Corrigendum-1 (Page 2): EMD increased to Rs. 75,000; Bid Submission Deadline postponed to third week of January 2027. Corrigendum-2 (Page 3): Conflicting EMD (Rs. 1,15,000) and Mismatched Ref (WPDC/2026/OTHER-99).\", \"overall_decision\": \"INCOMPLETE (abstain if uncertain)\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r1",
+      "title": "Direct baseline output review",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    }
+  ]
+}

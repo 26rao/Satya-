@@ -1,0 +1,27 @@
+{
+  "workflow": "Patram 1.5 Native Baseline — Direct Tender Audit",
+  "ranAt": "2026-12-28T11:00:03.806Z",
+  "decision": null,
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Tender & corrigenda bundle",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Direct evidence-aware tender audit",
+      "type": "extract",
+      "status": "error",
+      "facts": {},
+      "text": "",
+      "note": null,
+      "error": "This chat has filled the model's context. Compact it to keep going."
+    }
+  ]
+}

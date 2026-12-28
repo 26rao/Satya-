@@ -26,7 +26,7 @@ import type {
 } from "./types/satya";
 import { FICTIONAL_BIDDER_PRESETS, type BidderProfile } from "./utils/bidderTwin";
 import { computeTenderConsequences } from "./utils/consequenceEngine";
-import { buildChecklist, fetchGroundTruth, fetchManifest } from "./utils/satyaData";
+import { buildChecklist, fetchGroundTruth, fetchManifest, getApiBaseUrl } from "./utils/satyaData";
 import type { ShockwaveTask, TaskHistoryEntry } from "./utils/shockwave";
 
 type TabId = "overview" | "summary" | "review" | "impact" | "checklist" | "map" | "eval";
@@ -64,11 +64,13 @@ export default function App() {
   const [shockwaveActive, setShockwaveActive] = useState<boolean>(false);
   const [taskHistory, setTaskHistory] = useState<TaskHistoryEntry[]>([]);
 
-  const apiBase =
-    (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ??
-    "http://127.0.0.1:8000";
+  const apiBase = getApiBaseUrl();
 
   useEffect(() => {
+    if (!apiBase) {
+      setApiOnline(false);
+      return;
+    }
     fetch(`${apiBase}/api/health`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => setApiOnline(Boolean(d?.patram_configured)))
@@ -194,7 +196,7 @@ export default function App() {
   };
 
   const runLiveAudit = async () => {
-    if (!selectedCaseId || apiBusy) return;
+    if (!selectedCaseId || apiBusy || !apiBase) return;
     setApiBusy(true);
     setLoadError(null);
     try {
@@ -213,6 +215,10 @@ export default function App() {
   };
 
   const uploadLivePdf = async (file: File) => {
+    if (!apiBase) {
+      setLoadError("Live PDF inference is only active in the local FastAPI workspace. Explore sample audits below.");
+      return;
+    }
     setApiBusy(true);
     setLoadError(null);
     try {
@@ -249,14 +255,14 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FAFAF9] text-[#17212B]">
       {/* Compact Linear-style Top Header */}
-      <header className="sticky top-0 z-20 border-b border-[#E2E8F0] bg-[#FFFFFF]">
-        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <header className="sticky top-0 z-20 border-b border-[#E2E8F0]/90 bg-[#FFFFFF]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <button
             type="button"
             onClick={() => setActiveTab("overview")}
-            className="flex items-center gap-2.5 text-left"
+            className="flex items-center gap-3 text-left"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#183B56] text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#183B56] text-white shadow-xs ring-1 ring-[#183B56]/20">
               <ShieldCheck className="h-4 w-4" />
             </div>
             <div>
@@ -265,7 +271,7 @@ export default function App() {
             </div>
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             {activeCase && (
               <span className="hidden rounded-md border border-[#E2E8F0] bg-[#FAFAF9] px-2.5 py-1 font-mono text-[11px] text-[#64748B] sm:inline-block">
                 {activeCase.tender_reference}
@@ -277,7 +283,7 @@ export default function App() {
                 setJudgeMode(true);
                 applyJudgeStep(0);
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#183B56]/25 bg-[#183B56]/5 px-3 py-1.5 text-xs font-medium text-[#183B56] hover:bg-[#183B56]/10"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#183B56]/20 bg-[#183B56]/5 px-3 py-1.5 text-xs font-medium text-[#183B56] transition hover:bg-[#183B56]/10"
             >
               <PlayCircle className="h-3.5 w-3.5" />
               Guided Demo
@@ -286,7 +292,7 @@ export default function App() {
         </div>
 
         {/* Navigation */}
-        <nav className="mx-auto flex max-w-[1360px] gap-1 overflow-x-auto px-4">
+        <nav className="mx-auto flex max-w-[1360px] gap-1 overflow-x-auto px-4 sm:px-6">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -309,7 +315,30 @@ export default function App() {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-[1360px] p-4 sm:p-6">
+      {activeTab === "overview" && !judgeMode ? (
+        <main>
+          {loadError && (
+            <div className="mx-auto max-w-[1360px] px-4 pt-4 sm:px-6">
+              <div className="rounded-lg border border-[#B91C1C]/25 bg-[#B91C1C]/5 px-4 py-3 text-xs text-[#B91C1C]">
+                {loadError}
+              </div>
+            </div>
+          )}
+          <OverviewScreen
+            manifest={manifest}
+            onUploadPdf={uploadLivePdf}
+            onSelectSample={(cid) => {
+              setSelectedCaseId(cid);
+              setActivePage(1);
+              setSelectedField(null);
+              setActiveTab("summary");
+            }}
+            apiOnline={apiOnline}
+            apiBusy={apiBusy}
+          />
+        </main>
+      ) : (
+        <main className="mx-auto max-w-[1360px] p-4 sm:p-6">
         {judgeMode && (
           <JudgeModeBar
             stepIndex={judgeStep}
@@ -422,7 +451,8 @@ export default function App() {
             }}
           />
         )}
-      </main>
+        </main>
+      )}
     </div>
   );
 }
