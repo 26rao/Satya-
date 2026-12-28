@@ -1,0 +1,213 @@
+{
+  "workflow": "SATYA v6 — Smart Tender Amendment Auditor",
+  "ranAt": "2026-12-28T10:24:15.945Z",
+  "decision": {
+    "outcome": {
+      "status": "approve",
+      "title": "Passes every check",
+      "summary": "All 10 checks passed."
+    },
+    "rules": [
+      {
+        "id": "satya6_e1_ref",
+        "label": "Original tender baseline: tender_reference was read",
+        "status": "pass",
+        "detail": "Original tender baseline: tender_reference was read: NGTC/2026/CH-01."
+      },
+      {
+        "id": "satya6_e1_deadline",
+        "label": "Original tender baseline: submission_deadline was read",
+        "status": "pass",
+        "detail": "Original tender baseline: submission_deadline was read: 28/12/2026."
+      },
+      {
+        "id": "satya6_e1_emd",
+        "label": "Original tender baseline: emd_amount was read",
+        "status": "pass",
+        "detail": "Original tender baseline: emd_amount was read: 60,000."
+      },
+      {
+        "id": "satya6_e2_ran",
+        "label": "Corrigenda & full-field amendment scan: amendment_summary was read",
+        "status": "pass",
+        "detail": "Corrigenda & full-field amendment scan: amendment_summary was read: Bid Submission Deadline is extended from 28 December 2026 at 15:00 hrs to 09 January 2027 at 15:00 hrs. Technical Bid Opening Date is revised to 10 January 2027 at 11:00 hrs. Earnest Money Deposit (EMD) is revised from Rs. 60,000 to Rs. 95,000. Performance Security is revised from 5% of contract value to 3% of contract value. Minimum Average Annual Turnover is revised to Rs. 70 Lakhs; Prior Experience is revised to Minimum 3 similar completed works in the last 5 years. Technical Eligibility is revised to Valid Class-A HV Electrical License. In addition to original documents, bidders must submit a valid CEA Safety Clearance Certificate. Physical tender box is discontinued; submit strictly online via GeM / State e-Procurement Portal with Class-III DSC.."
+      },
+      {
+        "id": "satya6_e2_ok",
+        "label": "Amendment scan completed equals true",
+        "status": "pass",
+        "detail": "Amendment scan completed is true."
+      },
+      {
+        "id": "satya6_ref_valid",
+        "label": "Corrigenda match original tender reference equals true",
+        "status": "pass",
+        "detail": "Corrigenda match original tender reference is true."
+      },
+      {
+        "id": "satya6_corr_nonempty",
+        "label": "Corrigenda pages yielded amendment detail equals true",
+        "status": "pass",
+        "detail": "Corrigenda pages yielded amendment detail is true."
+      },
+      {
+        "id": "satya6_no_conflict",
+        "label": "Corrigenda & full-field amendment scan: has_conflict_or_ambiguity is at most 0",
+        "status": "pass",
+        "detail": "Corrigenda & full-field amendment scan: has_conflict_or_ambiguity is 0, at most 0."
+      },
+      {
+        "id": "satya6_no_missing",
+        "label": "Corrigenda & full-field amendment scan: has_missing_evidence is at most 0",
+        "status": "pass",
+        "detail": "Corrigenda & full-field amendment scan: has_missing_evidence is 0, at most 0."
+      },
+      {
+        "id": "satya6_needs_review",
+        "label": "Conflict, ambiguity, mismatch, or empty corrigendum equals false",
+        "status": "pass",
+        "detail": "Conflict, ambiguity, mismatch, or empty corrigendum is false."
+      }
+    ],
+    "figures": [
+      {
+        "label": "Amendment scan completed",
+        "value": "true"
+      },
+      {
+        "label": "Corrigenda match original tender reference",
+        "value": "true"
+      },
+      {
+        "label": "Corrigenda pages yielded amendment detail",
+        "value": "true"
+      },
+      {
+        "label": "Conflict, ambiguity, mismatch, or empty corrigendum",
+        "value": "false"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Tender & corrigenda bundle",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Original tender baseline",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "tender_reference": "NGTC/2026/CH-01",
+        "issue_date": "15/11/2026",
+        "submission_deadline": "28/12/2026",
+        "bid_opening_date": "29/12/2026",
+        "emd_amount": 60000,
+        "performance_security": "5% of contract value",
+        "minimum_turnover": "Rs. 30 Lakhs",
+        "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+        "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+        "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+        "submission_method": "Physical sealed tender box at Corporate Bhavan"
+      },
+      "text": "{\"tender_reference\": \"NGTC/2026/CH-01\", \"issue_date\": \"15/11/2026\", \"submission_deadline\": \"28/12/2026\", \"bid_opening_date\": \"29/12/2026\", \"emd_amount\": 60000, \"performance_security\": \"5% of contract value\", \"minimum_turnover\": \"Rs. 30 Lakhs\", \"experience_requirement\": \"Minimum 2 similar completed works in the last 5 years\", \"technical_eligibility\": \"Valid Class-B Electrical / Civil Contractor Registration\", \"required_documents\": \"PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter\", \"submission_method\": \"Physical sealed tender box at Corporate Bhavan\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e2",
+      "title": "Corrigenda & full-field amendment scan",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "has_corrigenda": 1,
+        "has_any_revision": 1,
+        "amendment_tender_ref": "NGTC/2026/CH-01",
+        "revised_submission_deadline": "09/01/2027",
+        "revised_bid_opening_date": "10/01/2027",
+        "revised_emd_amount": 95000,
+        "revised_performance_security": "3% of contract value",
+        "revised_turnover_or_experience": "Minimum Average Annual Turnover is revised to Rs. 70 Lakhs; Prior Experience is revised to Minimum 3 similar completed works in the last 5 years.",
+        "revised_technical_eligibility": "Valid Class-A HV Electrical License.",
+        "revised_required_documents": "In addition to original documents, bidders must submit a valid CEA Safety Clearance Certificate.",
+        "revised_submission_method": "Physical tender box is discontinued; submit strictly online via GeM / State e-Procurement Portal with Class-III DSC.",
+        "has_conflict_or_ambiguity": 0,
+        "has_missing_evidence": 0,
+        "amendment_summary": "Bid Submission Deadline is extended from 28 December 2026 at 15:00 hrs to 09 January 2027 at 15:00 hrs. Technical Bid Opening Date is revised to 10 January 2027 at 11:00 hrs. Earnest Money Deposit (EMD) is revised from Rs. 60,000 to Rs. 95,000. Performance Security is revised from 5% of contract value to 3% of contract value. Minimum Average Annual Turnover is revised to Rs. 70 Lakhs; Prior Experience is revised to Minimum 3 similar completed works in the last 5 years. Technical Eligibility is revised to Valid Class-A HV Electrical License. In addition to original documents, bidders must submit a valid CEA Safety Clearance Certificate. Physical tender box is discontinued; submit strictly online via GeM / State e-Procurement Portal with Class-III DSC."
+      },
+      "text": "{\"has_corrigenda\": 1, \"has_any_revision\": 1, \"amendment_tender_ref\": \"NGTC/2026/CH-01\", \"revised_submission_deadline\": \"09/01/2027\", \"revised_bid_opening_date\": \"10/01/2027\", \"revised_emd_amount\": 95000, \"revised_performance_security\": \"3% of contract value\", \"revised_turnover_or_experience\": \"Minimum Average Annual Turnover is revised to Rs. 70 Lakhs; Prior Experience is revised to Minimum 3 similar completed works in the last 5 years.\", \"revised_technical_eligibility\": \"Valid Class-A HV Electrical License.\", \"revised_required_documents\": \"In addition to original documents, bidders must submit a valid CEA Safety Clearance Certificate.\", \"revised_submission_method\": \"Physical tender box is discontinued; submit strictly online via GeM / State e-Procurement Portal with Class-III DSC.\", \"has_conflict_or_ambiguity\": 0, \"has_missing_evidence\": 0, \"amendment_summary\": \"Bid Submission Deadline is extended from 28 December 2026 at 15:00 hrs to 09 January 2027 at 15:00 hrs. Technical Bid Opening Date is revised to 10 January 2027 at 11:00 hrs. Earnest Money Deposit (EMD) is revised from Rs. 60,000 to Rs. 95,000. Performance Security is revised from 5% of contract value to 3% of contract value. Minimum Average Annual Turnover is revised to Rs. 70 Lakhs; Prior Experience is revised to Minimum 3 similar completed works in the last 5 years. Technical Eligibility is revised to Valid Class-A HV Electrical License. In addition to original documents, bidders must submit a valid CEA Safety Clearance Certificate. Physical tender box is discontinued; submit strictly online via GeM / State e-Procurement Portal with Class-III DSC.\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c1",
+      "title": "Tender integrity & precedence checks",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "e2_ok": true,
+        "ref_valid": true,
+        "corr_has_detail": true,
+        "needs_review": false
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r1",
+      "title": "Procurement officer triage",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    },
+    {
+      "id": "r2",
+      "title": "RESOLVED — Bid checklist ready",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    },
+    {
+      "id": "r3",
+      "title": "REVIEW REQUIRED — Human escalation",
+      "type": "review",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "r4",
+      "title": "INCOMPLETE — Missing document or failed extraction",
+      "type": "review",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    }
+  ]
+}

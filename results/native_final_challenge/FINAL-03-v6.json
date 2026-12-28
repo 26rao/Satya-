@@ -1,0 +1,213 @@
+{
+  "workflow": "SATYA v6 — Smart Tender Amendment Auditor",
+  "ranAt": "2026-12-28T10:25:09.970Z",
+  "decision": {
+    "outcome": {
+      "status": "reject",
+      "title": "Does not pass",
+      "summary": "3 of 10 checks failed: Corrigenda match original tender reference equals true; Corrigenda & full-field amendment scan: has_conflict_or_ambiguity is at most 0; Conflict, ambiguity, mismatch, or empty corrigendum equals false."
+    },
+    "rules": [
+      {
+        "id": "satya6_e1_ref",
+        "label": "Original tender baseline: tender_reference was read",
+        "status": "pass",
+        "detail": "Original tender baseline: tender_reference was read: WPDC/2026/CH-03."
+      },
+      {
+        "id": "satya6_e1_deadline",
+        "label": "Original tender baseline: submission_deadline was read",
+        "status": "pass",
+        "detail": "Original tender baseline: submission_deadline was read: 28/12/2026."
+      },
+      {
+        "id": "satya6_e1_emd",
+        "label": "Original tender baseline: emd_amount was read",
+        "status": "pass",
+        "detail": "Original tender baseline: emd_amount was read: 50,000."
+      },
+      {
+        "id": "satya6_e2_ran",
+        "label": "Corrigenda & full-field amendment scan: amendment_summary was read",
+        "status": "pass",
+        "detail": "Corrigenda & full-field amendment scan: amendment_summary was read: Corrigendum-1 (2026-12-20) sets EMD to Rs. 75,000 and postpones the bid submission deadline to the third week of January 2027 (exact date to be notified separately). Corrigendum-2 (2026-12-20) applies to Tender Ref: WPDC/2026/OTHER-99 and sets EMD to Rs. 1,15,000. The original tender (WPDC/2026/CH-03) lists EMD Rs. 50,000 and a 5% performance security, but neither is revised in the corrigenda; the tender reference number is mismatched between the original and the corrigenda, and the submission deadline is vague (postponed to a week).."
+      },
+      {
+        "id": "satya6_e2_ok",
+        "label": "Amendment scan completed equals true",
+        "status": "pass",
+        "detail": "Amendment scan completed is true."
+      },
+      {
+        "id": "satya6_ref_valid",
+        "label": "Corrigenda match original tender reference equals true",
+        "status": "fail",
+        "detail": "Corrigenda match original tender reference is false, not true."
+      },
+      {
+        "id": "satya6_corr_nonempty",
+        "label": "Corrigenda pages yielded amendment detail equals true",
+        "status": "pass",
+        "detail": "Corrigenda pages yielded amendment detail is true."
+      },
+      {
+        "id": "satya6_no_conflict",
+        "label": "Corrigenda & full-field amendment scan: has_conflict_or_ambiguity is at most 0",
+        "status": "fail",
+        "detail": "Corrigenda & full-field amendment scan: has_conflict_or_ambiguity is 1, not at most 0."
+      },
+      {
+        "id": "satya6_no_missing",
+        "label": "Corrigenda & full-field amendment scan: has_missing_evidence is at most 0",
+        "status": "pass",
+        "detail": "Corrigenda & full-field amendment scan: has_missing_evidence is 0, at most 0."
+      },
+      {
+        "id": "satya6_needs_review",
+        "label": "Conflict, ambiguity, mismatch, or empty corrigendum equals false",
+        "status": "fail",
+        "detail": "Conflict, ambiguity, mismatch, or empty corrigendum is true, not false."
+      }
+    ],
+    "figures": [
+      {
+        "label": "Amendment scan completed",
+        "value": "true"
+      },
+      {
+        "label": "Corrigenda match original tender reference",
+        "value": "false"
+      },
+      {
+        "label": "Corrigenda pages yielded amendment detail",
+        "value": "true"
+      },
+      {
+        "label": "Conflict, ambiguity, mismatch, or empty corrigendum",
+        "value": "true"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Tender & corrigenda bundle",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "e1",
+      "title": "Original tender baseline",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "tender_reference": "WPDC/2026/CH-03",
+        "issue_date": "15/11/2026",
+        "submission_deadline": "28/12/2026",
+        "bid_opening_date": "29/12/2026",
+        "emd_amount": 50000,
+        "performance_security": "5% of contract value",
+        "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+        "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+        "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+        "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+        "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+      },
+      "text": "{\"tender_reference\": \"WPDC/2026/CH-03\", \"issue_date\": \"15/11/2026\", \"submission_deadline\": \"28/12/2026\", \"bid_opening_date\": \"29/12/2026\", \"emd_amount\": 50000, \"performance_security\": \"5% of contract value\", \"minimum_turnover\": \"Rs. 25 Lakhs average annual turnover over last 3 financial years\", \"experience_requirement\": \"Minimum 2 similar completed works in the last 5 years\", \"technical_eligibility\": \"Valid Class-B Electrical / Civil Contractor Registration\", \"required_documents\": \"PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter\", \"submission_method\": \"Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "e2",
+      "title": "Corrigenda & full-field amendment scan",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "has_corrigenda": 1,
+        "has_any_revision": 1,
+        "amendment_tender_ref": "WPDC/2026/OTHER-99",
+        "revised_submission_deadline": null,
+        "revised_bid_opening_date": null,
+        "revised_emd_amount": 75000,
+        "revised_performance_security": null,
+        "revised_turnover_or_experience": null,
+        "revised_technical_eligibility": null,
+        "revised_required_documents": null,
+        "revised_submission_method": null,
+        "has_conflict_or_ambiguity": 1,
+        "has_missing_evidence": 0,
+        "amendment_summary": "Corrigendum-1 (2026-12-20) sets EMD to Rs. 75,000 and postpones the bid submission deadline to the third week of January 2027 (exact date to be notified separately). Corrigendum-2 (2026-12-20) applies to Tender Ref: WPDC/2026/OTHER-99 and sets EMD to Rs. 1,15,000. The original tender (WPDC/2026/CH-03) lists EMD Rs. 50,000 and a 5% performance security, but neither is revised in the corrigenda; the tender reference number is mismatched between the original and the corrigenda, and the submission deadline is vague (postponed to a week)."
+      },
+      "text": "{\"has_corrigenda\": 1, \"has_any_revision\": 1, \"amendment_tender_ref\": \"WPDC/2026/OTHER-99\", \"revised_submission_deadline\": null, \"revised_bid_opening_date\": null, \"revised_emd_amount\": 75000, \"revised_performance_security\": null, \"revised_turnover_or_experience\": null, \"revised_technical_eligibility\": null, \"revised_required_documents\": null, \"revised_submission_method\": null, \"has_conflict_or_ambiguity\": 1, \"has_missing_evidence\": 0, \"amendment_summary\": \"Corrigendum-1 (2026-12-20) sets EMD to Rs. 75,000 and postpones the bid submission deadline to the third week of January 2027 (exact date to be notified separately). Corrigendum-2 (2026-12-20) applies to Tender Ref: WPDC/2026/OTHER-99 and sets EMD to Rs. 1,15,000. The original tender (WPDC/2026/CH-03) lists EMD Rs. 50,000 and a 5% performance security, but neither is revised in the corrigenda; the tender reference number is mismatched between the original and the corrigenda, and the submission deadline is vague (postponed to a week).\"}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "c1",
+      "title": "Tender integrity & precedence checks",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "e2_ok": true,
+        "ref_valid": false,
+        "corr_has_detail": true,
+        "needs_review": true
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r1",
+      "title": "Procurement officer triage",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    },
+    {
+      "id": "r2",
+      "title": "RESOLVED — Bid checklist ready",
+      "type": "review",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    },
+    {
+      "id": "r3",
+      "title": "REVIEW REQUIRED — Human escalation",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    },
+    {
+      "id": "r4",
+      "title": "INCOMPLETE — Missing document or failed extraction",
+      "type": "review",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    }
+  ]
+}
