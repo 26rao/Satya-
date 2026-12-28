@@ -1,0 +1,40 @@
+{
+  "workflow": "satya-workflow-v6.json",
+  "cases_evaluated": 4,
+  "passed": 4,
+  "accuracy": 1.0,
+  "per_case": [
+    {
+      "case_id": "TEST-06",
+      "expected": "RESOLVED",
+      "predicted": "RESOLVED",
+      "pass": true,
+      "checks_outcome": "approve",
+      "file": "results/native_v6/TEST-06-v6.json"
+    },
+    {
+      "case_id": "TEST-07",
+      "expected": "RESOLVED",
+      "predicted": "RESOLVED",
+      "pass": true,
+      "checks_outcome": "approve",
+      "file": "results/native_v6/TEST-07-v6.json"
+    },
+    {
+      "case_id": "TEST-09",
+      "expected": "REVIEW REQUIRED",
+      "predicted": "REVIEW REQUIRED",
+      "pass": true,
+      "checks_outcome": "reject",
+      "file": "results/native_v6/TEST-09-v6.json"
+    },
+    {
+      "case_id": "TEST-10",
+      "expected": "REVIEW REQUIRED",
+      "predicted": "REVIEW REQUIRED",
+      "pass": true,
+      "checks_outcome": "reject",
+      "file": "results/native_v6/TEST-10-v6.json"
+    }
+  ]
+}
