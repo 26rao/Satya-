@@ -1,0 +1,57 @@
+{
+  "case_id": "FINAL-02",
+  "split": "native_final_challenge",
+  "title": "Amendment Time Machine (Sequential + Partial + Distractor)",
+  "tender_reference": "ERLA/2026/CH-02",
+  "expected_decision": "RESOLVED",
+  "bundle_pdf": "data/native_final_challenge/FINAL-02/FINAL-02_bundle.pdf",
+  "total_pages": 4,
+  "size_mb": 0.0057,
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": "06 January 2027 at 15:00 hrs",
+    "bid_opening_date": "07 January 2027 at 11:00 hrs",
+    "emd_amount": "Rs. 85,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [
+    {
+      "field_name": "submission_deadline",
+      "previous_value": "28 December 2026 at 15:00 hrs",
+      "revised_value": "06 January 2027 at 15:00 hrs",
+      "original_page": 1,
+      "amendment_page": 2
+    },
+    {
+      "field_name": "emd_amount",
+      "previous_value": "Rs. 50,000",
+      "revised_value": "Rs. 85,000",
+      "original_page": 1,
+      "amendment_page": 3
+    },
+    {
+      "field_name": "bid_opening_date",
+      "previous_value": "29 December 2026 at 11:00 hrs",
+      "revised_value": "07 January 2027 at 11:00 hrs",
+      "original_page": 1,
+      "amendment_page": 4
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_missing": []
+}

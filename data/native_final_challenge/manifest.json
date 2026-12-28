@@ -1,0 +1,38 @@
+{
+  "dataset": "SATYA-Native-Final-Challenge",
+  "note": "4 supplementary end-to-end bundles; does NOT replace mandatory 15-case test set.",
+  "cases": [
+    {
+      "case_id": "FINAL-01",
+      "title": "Complete Amendment Audit (All 9 Fields)",
+      "bundle_pdf": "data/native_final_challenge/FINAL-01/FINAL-01_bundle.pdf",
+      "total_pages": 3,
+      "size_mb": 0.0052,
+      "expected_decision": "RESOLVED"
+    },
+    {
+      "case_id": "FINAL-02",
+      "title": "Amendment Time Machine (Sequential + Partial + Distractor)",
+      "bundle_pdf": "data/native_final_challenge/FINAL-02/FINAL-02_bundle.pdf",
+      "total_pages": 4,
+      "size_mb": 0.0057,
+      "expected_decision": "RESOLVED"
+    },
+    {
+      "case_id": "FINAL-03",
+      "title": "Conflict Challenge (Same-Day Conflict + Ambiguous Date + Wrong Ref)",
+      "bundle_pdf": "data/native_final_challenge/FINAL-03/FINAL-03_bundle.pdf",
+      "total_pages": 3,
+      "size_mb": 0.0047,
+      "expected_decision": "REVIEW REQUIRED"
+    },
+    {
+      "case_id": "FINAL-04",
+      "title": "Missing Evidence Challenge (Omitted EMD + Missing Corrigendum-1 + Obscured Scan)",
+      "bundle_pdf": "data/native_final_challenge/FINAL-04/FINAL-04_bundle.pdf",
+      "total_pages": 3,
+      "size_mb": 0.0049,
+      "expected_decision": "INCOMPLETE"
+    }
+  ]
+}

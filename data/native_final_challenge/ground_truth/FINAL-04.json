@@ -1,0 +1,49 @@
+{
+  "case_id": "FINAL-04",
+  "split": "native_final_challenge",
+  "title": "Missing Evidence Challenge (Omitted EMD + Missing Corrigendum-1 + Obscured Scan)",
+  "tender_reference": "SMPB/2026/CH-04",
+  "expected_decision": "INCOMPLETE",
+  "bundle_pdf": "data/native_final_challenge/FINAL-04/FINAL-04_bundle.pdf",
+  "total_pages": 3,
+  "size_mb": 0.0049,
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": null,
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": null,
+    "performance_security": null,
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [],
+  "expected_conflicts": [
+    {
+      "field_name": "performance_security",
+      "reason": "Obscured value on page 3"
+    }
+  ],
+  "expected_missing": [
+    {
+      "field_name": "emd_amount",
+      "reason": "EMD omitted in Original Tender (Page 1)"
+    },
+    {
+      "field_name": "Corrigendum-1",
+      "reason": "Referenced on Page 2 but absent from bundle"
+    }
+  ]
+}

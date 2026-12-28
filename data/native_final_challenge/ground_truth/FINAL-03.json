@@ -1,0 +1,48 @@
+{
+  "case_id": "FINAL-03",
+  "split": "native_final_challenge",
+  "title": "Conflict Challenge (Same-Day Conflict + Ambiguous Date + Wrong Ref)",
+  "tender_reference": "WPDC/2026/CH-03",
+  "expected_decision": "REVIEW REQUIRED",
+  "bundle_pdf": "data/native_final_challenge/FINAL-03/FINAL-03_bundle.pdf",
+  "total_pages": 3,
+  "size_mb": 0.0047,
+  "original_requirements": {
+    "submission_deadline": "28 December 2026 at 15:00 hrs",
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": "Rs. 50,000",
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_current_requirements": {
+    "submission_deadline": null,
+    "bid_opening_date": "29 December 2026 at 11:00 hrs",
+    "emd_amount": null,
+    "performance_security": "5% of contract value",
+    "minimum_turnover": "Rs. 25 Lakhs average annual turnover over last 3 financial years",
+    "experience_requirement": "Minimum 2 similar completed works in the last 5 years",
+    "technical_eligibility": "Valid Class-B Electrical / Civil Contractor Registration",
+    "required_documents": "PAN Card, GST Registration Certificate, Audited Balance Sheets (3 yrs), Signed Tender Acceptance Letter",
+    "submission_method": "Online via State e-Procurement Portal with Class-III Digital Signature Certificate (DSC)"
+  },
+  "expected_changes": [],
+  "expected_conflicts": [
+    {
+      "field_name": "emd_amount",
+      "reason": "Same-day conflicting EMDs (Rs. 75,000 vs Rs. 1,15,000)"
+    },
+    {
+      "field_name": "submission_deadline",
+      "reason": "Ambiguous tentative postponement"
+    },
+    {
+      "field_name": "tender_reference",
+      "reason": "Page 3 references WPDC/2026/OTHER-99"
+    }
+  ],
+  "expected_missing": []
+}
