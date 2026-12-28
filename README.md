@@ -6,7 +6,7 @@
 
 Evidence-backed tender intelligence that transforms government tender amendments into verified requirement changes, bidder-specific consequences, and actionable preparation checklists.
 
-[Live Demo](https://satya-teal.vercel.app/) · [Architecture](ARCHITECTURE.md) · [Evaluation](#8-evaluation-and-benchmark-results) · [Native Workflow](workflow/satya-workflow-v6.json)
+[Live Application](https://satya-teal.vercel.app/) · [Watch Demo](https://drive.google.com/file/d/1gRg1W8-UNFgfmuDWI5lqQikg3mESuWwf/view?usp=sharing) · [Architecture](ARCHITECTURE.md) · [Evaluation](#8-evaluation-and-benchmark-results) · [Native Workflow](workflow/satya-workflow-v6.json)
 
 ![React 19](https://img.shields.io/badge/React-19-183B56?logo=react&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Python_3-183B56?logo=fastapi&logoColor=white)
